@@ -40,6 +40,8 @@ export interface StudentEnquiryInput {
   budgetRange?: string;
   additionalNotes?: string;
   agreedToPolicy?: boolean;
+  inquiryIntent?: 'tutor_only' | 'test_and_tutor';
+  preferredTestMode?: 'digital' | 'physical';
 }
 
 export interface TeacherApplicationInput {
@@ -126,6 +128,12 @@ export async function submitStudentEnquiry(
   }
   if (input.additionalNotes?.trim()) {
     payload.additionalNotes = input.additionalNotes.trim();
+  }
+  if (input.inquiryIntent) {
+    payload.inquiryIntent = input.inquiryIntent;
+  }
+  if (input.preferredTestMode) {
+    payload.preferredTestMode = input.preferredTestMode;
   }
 
   try {

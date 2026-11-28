@@ -41,7 +41,11 @@ export function formatInquirySummary(data: TutorEnquiryFormData): string {
 }
 
 export async function submitTutorEnquiry(
-  data: TutorEnquiryFormData
+  data: TutorEnquiryFormData,
+  options?: {
+    inquiryIntent?: "tutor_only" | "test_and_tutor";
+    preferredTestMode?: "digital" | "physical";
+  }
 ): Promise<SubmissionResult> {
   const locality =
     data.locality === "Patna (Other Locality)" && data.customLocality?.trim()
@@ -63,6 +67,8 @@ export async function submitTutorEnquiry(
     budgetRange: data.budgetRange,
     additionalNotes: data.additionalNotes?.trim(),
     agreedToPolicy: true,
+    inquiryIntent: options?.inquiryIntent || "tutor_only",
+    preferredTestMode: options?.preferredTestMode,
   });
 
   if (res.success) {

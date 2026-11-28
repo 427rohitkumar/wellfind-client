@@ -9,6 +9,8 @@ interface TutorEnquiryModalProps {
   onClose: () => void;
   initialClass?: string;
   initialLocality?: string;
+  inquiryIntent?: "tutor_only" | "test_and_tutor";
+  preferredTestMode?: "digital" | "physical";
 }
 
 export function TutorEnquiryModal({
@@ -16,6 +18,8 @@ export function TutorEnquiryModal({
   onClose,
   initialClass = "",
   initialLocality = "",
+  inquiryIntent = "tutor_only",
+  preferredTestMode,
 }: TutorEnquiryModalProps) {
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -153,8 +157,19 @@ export function TutorEnquiryModal({
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-[#35D0BA] animate-pulse" />
           <span className="text-xs sm:text-sm font-black text-[#101D36] tracking-tight uppercase">
-            Wellfind Academic — Home Tutor Enquiry
+            {inquiryIntent === "test_and_tutor"
+              ? "Wellfind Academic — Assessment Test + Tutor Enquiry"
+              : "Wellfind Academic — Home Tutor Enquiry"}
           </span>
+          {inquiryIntent === "test_and_tutor" && (
+            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D7F6F1] text-[#0A4D45] border border-[#35D0BA]/50">
+              {preferredTestMode === "digital"
+                ? "Online Test (₹49)"
+                : preferredTestMode === "physical"
+                ? "Offline Test (₹99)"
+                : "Test + Tutor"}
+            </span>
+          )}
         </div>
 
         <button
@@ -176,6 +191,8 @@ export function TutorEnquiryModal({
           onClose={onClose}
           initialClass={initialClass}
           initialLocality={initialLocality}
+          inquiryIntent={inquiryIntent}
+          preferredTestMode={preferredTestMode}
         />
       </div>
     </div>

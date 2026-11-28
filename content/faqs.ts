@@ -36,3 +36,31 @@ export const generalFaqs: FAQItem[] = [
   },
 ];
 
+export const assessmentFaqs: FAQItem[] = [
+  {
+    question: "Is this a pass/fail exam? Will my child feel pressured?",
+    answer:
+      "No, there is no pass or fail. The Wellfind Assessment is a stress-free diagnostic designed to understand how your child thinks, where their concepts stand today, and what teaching style helps them learn best.",
+  },
+  {
+    question: "What is the difference between the ₹49 Online Test and ₹99 Offline Test?",
+    answer:
+      "The ₹49 Online Test is conducted digitally from home with a structured evaluation of academic, IQ, creativity, and mental readiness. The ₹99 Offline Test includes an in-person visit by a Wellfind evaluator at your home for face-to-face observation of focus, confidence, and problem-solving approach.",
+  },
+  {
+    question: "Why does the test include Creativity, IQ, and Mental Level questions?",
+    answer:
+      "School marks alone do not show how a student learns. Two students with the same marks may need completely different teachers—one may need concept-building patience, while another needs faster logical challenges. Measuring all 4 dimensions helps us match the right teacher.",
+  },
+  {
+    question: "How does this test help in finding the best-fit teacher?",
+    answer:
+      "Once we know your child's current level, learning pace, and strengths, we share those insights with our matching team and the shortlisted teacher. Your teacher arrives prepared from Day 1—followed by a 2-day demo to verify the fit.",
+  },
+  {
+    question: "Which classes can take this assessment test?",
+    answer:
+      "Students from UKG to Class 10 across CBSE, ICSE, and Bihar State Board can take the assessment. Question difficulty and pattern are tailored to the student's current class.",
+  },
+];
+

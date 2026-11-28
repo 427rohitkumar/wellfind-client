@@ -8,6 +8,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 import { getWhatsAppUrl } from "@/config/site";
@@ -18,8 +19,11 @@ interface Slide {
   title: React.ReactNode;
   points: string[];
   ctaLabel: string;
-  /** "modal" opens the tutor enquiry modal; "whatsapp" opens WhatsApp with a prefilled message. */
-  cta: { type: "modal" } | { type: "whatsapp"; message: string };
+  /** "modal" opens the tutor enquiry modal; "whatsapp" opens WhatsApp; "link" navigates internally. */
+  cta:
+    | { type: "modal" }
+    | { type: "whatsapp"; message: string }
+    | { type: "link"; href: string };
   image: { src: string; alt: string; width: number; height: number };
   /** Slide background (solid, brand-tinted). */
   bg: string;
@@ -51,6 +55,28 @@ const SLIDES: Slide[] = [
     bg: "#101D36",
     fadeImage: true,
     // The whole student must stay visible on phones, so don't push this image off-screen.
+    mobileImageClass: "right-0 h-[76%]",
+  },
+  {
+    id: "student-assessment-test",
+    eyebrow: "Online ₹49 · Offline ₹99",
+    title: (
+      <>
+        Know Your Level Before{" "}
+        <span className="text-[#35D0BA]">Choosing a Tutor</span>
+      </>
+    ),
+    points: ["Academic", "Creativity", "IQ Level", "Mental Level & Best-Fit Match"],
+    ctaLabel: "Explore Assessment",
+    cta: { type: "link", href: "/assessment-test" },
+    image: {
+      src: "/assessment-test-banner.jpg",
+      alt: "Wellfind student holistic assessment test covering academic, creativity, IQ and mental level",
+      width: 1408,
+      height: 768,
+    },
+    bg: "#101D36",
+    fadeImage: true,
     mobileImageClass: "right-0 h-[76%]",
   },
   {
@@ -356,6 +382,11 @@ export function CampaignBannerSlider() {
                           {slide.ctaLabel}
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                         </a>
+                      ) : slide.cta.type === "link" ? (
+                        <Link href={slide.cta.href} className={ctaClass}>
+                          {slide.ctaLabel}
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+                        </Link>
                       ) : (
                         <a
                           href={href}

@@ -10,9 +10,14 @@ import React, {
 } from "react";
 import { TutorEnquiryModal } from "./TutorEnquiryModal";
 
+export type InquiryIntent = "tutor_only" | "test_and_tutor";
+export type PreferredTestMode = "digital" | "physical";
+
 interface OpenModalOptions {
   initialClass?: string;
   initialLocality?: string;
+  inquiryIntent?: InquiryIntent;
+  preferredTestMode?: PreferredTestMode;
 }
 
 interface TutorEnquiryModalContextType {
@@ -43,15 +48,21 @@ export function TutorEnquiryModalProvider({
   const [isOpen, setIsOpen] = useState(false);
   const [initialClass, setInitialClass] = useState("");
   const [initialLocality, setInitialLocality] = useState("");
+  const [inquiryIntent, setInquiryIntent] = useState<InquiryIntent>("tutor_only");
+  const [preferredTestMode, setPreferredTestMode] = useState<PreferredTestMode | undefined>(undefined);
 
   const openModal = useCallback((options?: OpenModalOptions) => {
-    if (options?.initialClass) setInitialClass(options.initialClass);
-    if (options?.initialLocality) setInitialLocality(options.initialLocality);
+    setInitialClass(options?.initialClass || "");
+    setInitialLocality(options?.initialLocality || "");
+    setInquiryIntent(options?.inquiryIntent || "tutor_only");
+    setPreferredTestMode(options?.preferredTestMode);
     setIsOpen(true);
   }, []);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
+    setInquiryIntent("tutor_only");
+    setPreferredTestMode(undefined);
   }, []);
 
   // Global delegated click listener for "Find Your Tutor" buttons
@@ -110,6 +121,8 @@ export function TutorEnquiryModalProvider({
         onClose={closeModal}
         initialClass={initialClass}
         initialLocality={initialLocality}
+        inquiryIntent={inquiryIntent}
+        preferredTestMode={preferredTestMode}
       />
     </TutorEnquiryModalContext.Provider>
   );

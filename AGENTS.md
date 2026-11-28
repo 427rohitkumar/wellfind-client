@@ -4,6 +4,8 @@ Public website: marketing, local SEO, student enquiry and teacher application fo
 
 Workspace map: `../AGENTS.md`. Find pages and files: Grep `../docs/index/website.md`.
 
+Before any feature, fix or issue: check saved audits in `../docs/audits/` (steps: "Audits" in `../AGENTS.md`).
+
 ## Layout
 
 ```

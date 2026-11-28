@@ -11,6 +11,7 @@ import { InquiryForm } from "@/components/inquiry/InquiryForm";
 import { WhatsAppCTA } from "@/components/inquiry/WhatsAppCTA";
 import { HowItWorksProcess } from "@/components/home/HowItWorksProcess";
 import { ManagedLearningJourneySection } from "@/components/home/ManagedLearningJourneySection";
+import { AssessmentTestSection } from "@/components/home/AssessmentTestSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { CampaignBannerSlider } from "@/components/home/CampaignBannerSlider";
 import { TrustMetricsSection } from "@/components/home/TrustMetricsSection";
@@ -76,6 +77,9 @@ export default function HomePage() {
 
       {/* SECTION 2: HOW IT WORKS (Visual 4-Step Student & Parent Journey) */}
       <HowItWorksProcess />
+
+      {/* SECTION 2B: OPTIONAL ASSESSMENT TEST SHOWCASE */}
+      <AssessmentTestSection />
 
       {/* SECTION 3: MANAGED ONE-TO-ONE EDUCATION MODEL */}
       <ManagedLearningJourneySection />

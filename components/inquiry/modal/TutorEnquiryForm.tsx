@@ -19,12 +19,16 @@ interface TutorEnquiryFormProps {
   onClose: () => void;
   initialClass?: string;
   initialLocality?: string;
+  inquiryIntent?: "tutor_only" | "test_and_tutor";
+  preferredTestMode?: "digital" | "physical";
 }
 
 export function TutorEnquiryForm({
   onClose,
   initialClass = "",
   initialLocality = "",
+  inquiryIntent = "tutor_only",
+  preferredTestMode,
 }: TutorEnquiryFormProps) {
   const [formData, setFormData] = useState<TutorEnquiryFormData>({
     ...INITIAL_FORM_DATA,
@@ -141,7 +145,10 @@ export function TutorEnquiryForm({
     setStepError(null);
 
     try {
-      const result = await submitTutorEnquiry(formData);
+      const result = await submitTutorEnquiry(formData, {
+        inquiryIntent,
+        preferredTestMode,
+      });
       setSubmissionResult(result);
 
       if (result.status === "success") {
