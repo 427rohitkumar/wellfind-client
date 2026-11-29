@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -10,7 +11,6 @@ import {
   Info,
   Loader2,
   Send,
-  UserRound,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { submitTeacherApplication } from "@/lib/api";
@@ -47,10 +47,12 @@ const SUBJECT_OPTIONS = [
 const QUALIFICATION_OPTIONS = [
   "12th Pass",
   "Diploma",
-  "Graduate (B.A. / B.Sc. / B.Com)",
+  "Graduate (General: B.A. / B.Sc. / B.Com)",
+  "Graduate (Vocational: BCA / B.Sc-IT / BBA / BBM)",
   "B.Tech / B.E.",
   "B.Ed",
   "Post Graduate (M.A. / M.Sc. / M.Com)",
+  "PGDM",
   "M.Tech / M.E.",
   "M.Ed",
   "PhD",
@@ -59,8 +61,10 @@ const QUALIFICATION_OPTIONS = [
 
 const EXPERIENCE_OPTIONS = [
   "Less than 1 year",
-  "1–3 years",
-  "3–5 years",
+  "1–2 years",
+  "2–3 years",
+  "3–4 years",
+  "4–5 years",
   "5+ years",
 ];
 
@@ -232,9 +236,15 @@ export function TeacherApplicationForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="rounded-3xl border border-[#D7E2EE] bg-white p-5 shadow-lg sm:p-8">
-      <div className="flex items-start gap-3 border-b border-[#D7E2EE] pb-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#D7F6F1] text-[#0F6F63]">
-          <UserRound className="h-5 w-5" />
+      <div className="flex items-center gap-3.5 border-b border-[#D7E2EE] pb-5">
+        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[#D7E2EE] bg-[#D7F6F1] shadow-sm">
+          <Image
+            src="/teacher-profile-avatar.jpg"
+            alt="Wellfind Academic Home Tutor"
+            width={56}
+            height={56}
+            className="h-full w-full object-cover"
+          />
         </div>
         <div>
           <h2 className="text-xl font-extrabold tracking-tight text-[#101D36]">Teacher profile form</h2>

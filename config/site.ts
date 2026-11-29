@@ -64,6 +64,7 @@ export const siteConfig: SiteConfig = {
     { title: "Classes", href: "/classes" },
     { title: "Assessment Test", href: "/assessment-test" },
     { title: "Teacher", href: "/join-as-teacher" },
+    { title: "Feedback", href: "/feedback" },
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
   ],

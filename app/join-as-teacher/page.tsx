@@ -10,9 +10,8 @@ import {
   ShieldCheck,
   UserRoundCheck,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { CONTACT_EMAIL, getWhatsAppUrl, siteConfig } from "@/config/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Badge } from "@/components/ui/Badge";
 import { TeacherApplicationForm } from "@/components/teacher/TeacherApplicationForm";
 
 export const metadata: Metadata = {
@@ -55,7 +54,38 @@ const teacherBenefits = [
   { title: "Clear introduction", description: "Parents and teachers discuss the fit before regular classes begin.", icon: CheckCircle2 },
 ];
 
+const refundSteps = [
+  {
+    number: "01",
+    title: "Pay the registration fee",
+    description: "After your profile is shortlisted, you pay ₹1,000. The registration is valid for one year.",
+  },
+  {
+    number: "02",
+    title: "Six months from approval",
+    description: "The 6-month period is counted from the date your teacher application is approved.",
+  },
+  {
+    number: "03",
+    title: "No class started? Request a refund",
+    description: "If no student class has started in those 6 months, send us your refund request by email or WhatsApp.",
+  },
+  {
+    number: "04",
+    title: "100% back in 7 working days",
+    description: "We return the full ₹1,000 to your UPI ID or bank account within 7 working days of your request.",
+  },
+];
+
+const refundConditions = [
+  "A student counts as given only when classes actually start. A shared requirement or an offer alone does not count.",
+  "You can still claim the refund if you declined a student offer and no class started within the 6 months.",
+  "The refund is 100% of the ₹1,000 registration fee.",
+];
+
 export default function JoinAsTeacherPage() {
+  const refundWhatsAppUrl = getWhatsAppUrl("Hello Wellfind Academic, I want to request a refund of my teacher registration fee.");
+
   return (
     <div className="flex flex-col">
       <section className="relative overflow-hidden border-b border-[#D7E2EE] bg-[#101D36] text-white">
@@ -65,10 +95,10 @@ export default function JoinAsTeacherPage() {
           <Breadcrumbs items={[{ label: "For Teachers" }]} className="mb-8 text-slate-300" />
           <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
             <div>
-              <Badge variant="subtle" size="md" className="border-[#35D0BA]/40 bg-[#1B2B47] text-[#B9F3E9]">
-                <UserRoundCheck className="mr-1 h-3.5 w-3.5 text-[#35D0BA]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#35D0BA]/40 bg-[#1B2B47] px-3.5 py-1.5 text-xs font-semibold text-[#B9F3E9]">
+                <UserRoundCheck className="h-3.5 w-3.5 text-[#35D0BA]" />
                 Teacher partner network
-              </Badge>
+              </span>
               <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[58px]">
                 Turn your teaching experience into the <span className="text-[#35D0BA]">right home-tuition opportunity.</span>
               </h1>
@@ -126,6 +156,52 @@ export default function JoinAsTeacherPage() {
         </div>
       </section>
 
+      <section id="registration-refund" className="scroll-mt-20 border-b border-[#D7E2EE] bg-white py-14 sm:py-18 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-[11px] font-black uppercase tracking-[0.14em] text-[#0F6F63]">Registration fee and refund</span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-[#101D36] sm:text-4xl">No class in 6 months? Get 100% of your fee back.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#53647D] sm:text-base">
+              The teacher registration fee is ₹1,000 for one year. If no student class starts within 6 months of your approval, you can claim a full refund.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {refundSteps.map((step) => (
+              <li key={step.number} className="rounded-2xl border border-[#D7E2EE] bg-[#F4F8FC] p-5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#101D36] text-xs font-black text-[#35D0BA]">{step.number}</span>
+                <h3 className="mt-4 text-base font-extrabold text-[#101D36]">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#53647D]">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-6 grid gap-6 rounded-2xl border border-[#35D0BA]/50 bg-[#D7F6F1]/50 p-5 sm:p-7 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+            <div>
+              <h3 className="text-base font-extrabold text-[#101D36]">Refund conditions</h3>
+              <ul className="mt-3 space-y-2.5">
+                {refundConditions.map((condition) => (
+                  <li key={condition} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#344054]">
+                    <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6F63]" />
+                    {condition}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-3">
+              {refundWhatsAppUrl && (
+                <a href={refundWhatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-[#101D36] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1B2B47]">
+                  Request refund on WhatsApp
+                </a>
+              )}
+              <a href={`mailto:${CONTACT_EMAIL}?subject=Teacher%20registration%20fee%20refund`} className="inline-flex items-center justify-center rounded-xl border border-[#101D36]/20 bg-white px-5 py-3 text-sm font-bold text-[#101D36] transition-colors hover:border-[#101D36]/50">
+                Email {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="teacher-application" className="scroll-mt-20 bg-[#EAF0F8] py-14 sm:py-18 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:px-8">
           <div className="lg:pt-8">
@@ -139,6 +215,9 @@ export default function JoinAsTeacherPage() {
                 <div key={item} className="flex items-center gap-2.5 text-sm font-semibold text-[#344054]"><CheckCircle2 className="h-4 w-4 shrink-0 text-[#35D0BA]" />{item}</div>
               ))}
             </div>
+            <a href="#registration-refund" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#0F6F63] underline underline-offset-4 hover:text-[#101D36]">
+              ₹1,000 registration fee and 100% refund terms <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </a>
           </div>
           <TeacherApplicationForm />
         </div>

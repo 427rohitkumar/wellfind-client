@@ -90,12 +90,13 @@ export default function TestPaymentCheckout({ token }: { token: string }) {
         currency,
         name: 'Wellfind Academic',
         description: `${modeLabel} Assessment Test Fee`,
+        image: 'https://wellfindacademic.com/icon-logo-wellfind-blue.png',
         order_id: orderId,
         notes: {
           testId: String(test.id),
           mode: test.mode,
         },
-        theme: { color: '#0f172a' },
+        theme: { color: '#101D36', backdrop_color: '#35D0BA' },
         modal: {
           ondismiss: () => setPaying(false),
         },
@@ -241,14 +242,23 @@ export default function TestPaymentCheckout({ token }: { token: string }) {
           This assessment test has been cancelled.
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={handlePay}
-          disabled={paying}
-          className="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3.5 text-base font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {paying ? 'Opening Razorpay…' : `Pay ₹${test.fee} Securely`}
-        </button>
+        <>
+          <button
+            type="button"
+            onClick={handlePay}
+            disabled={paying}
+            className="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3.5 text-base font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {paying ? 'Opening Razorpay…' : `Pay ₹${test.fee} Securely`}
+          </button>
+          {test.gatewayMode === 'test' && (
+            <div className="mt-4 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-3.5 text-xs text-amber-950 space-y-1.5">
+              <div className="font-semibold">Razorpay Test Mode Credentials (Test Only)</div>
+              <div>UPI ID: <code className="rounded bg-white px-1.5 py-0.5 font-mono">success@razorpay</code></div>
+              <div>Domestic Visa: <code className="rounded bg-white px-1.5 py-0.5 font-mono">4100 2800 0000 1007</code> · Exp <code className="rounded bg-white px-1.5 py-0.5 font-mono">12/29</code> · CVV <code className="rounded bg-white px-1.5 py-0.5 font-mono">123</code> · OTP <code className="rounded bg-white px-1.5 py-0.5 font-mono">123456</code></div>
+            </div>
+          )}
+        </>
       )}
 
       <p className="mt-4 text-center text-xs text-slate-500">

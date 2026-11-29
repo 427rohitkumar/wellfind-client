@@ -315,6 +315,7 @@ export interface PublicTestPayment {
   fee: number;
   status: string;
   paymentStatus: 'pending' | 'paid' | 'waived';
+  gatewayMode?: 'test' | 'live';
   paidAt: string | null;
   paymentReference: string | null;
   scheduledAt: string | null;
@@ -368,6 +369,161 @@ export async function verifyPublicTestPayment(
   return {
     success: !!body?.success && res.ok,
     message: body?.message || (res.ok ? 'Payment verified' : 'Payment verification failed.'),
+    data: body?.data,
+  };
+}
+
+export interface PublicStudentAddress {
+  id: number;
+  name: string;
+  studentClass: string;
+  locality: string;
+  customLocality: string | null;
+  fullAddress: string;
+  addressLandmark: string;
+  pincode: string;
+  addressUpdatedAt: string | null;
+}
+
+export async function getPublicStudentAddress(token: string): Promise<ApiResponse<PublicStudentAddress>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/student-address/${encodeURIComponent(token)}`, { cache: 'no-store' });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Loaded' : 'Address link not found or expired.'),
+    data: body?.data,
+  };
+}
+
+export async function submitPublicStudentAddress(
+  token: string,
+  payload: { fullAddress: string; addressLandmark?: string; pincode?: string },
+): Promise<ApiResponse<PublicStudentAddress>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/student-address/${encodeURIComponent(token)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Address saved.' : 'Could not save address.'),
+    data: body?.data,
+  };
+}
+
+export interface PublicProgressReport {
+  allocationId: number;
+  subject: string;
+  student: { name: string; studentClass: string; locality: string };
+  teacher: { name: string };
+  attendance: {
+    taughtCount: number;
+    missedCount: number;
+    totalConducted: number;
+    attendanceRate: number | null;
+    avgFocus: number | null;
+    homeworkDoneCount: number;
+  };
+  recentLogs: Array<{
+    day: string;
+    topic: string | null;
+    studentFocus: number | null;
+    homeworkDone: boolean | null;
+    behaviourNote: string | null;
+    skillsNote: string | null;
+  }>;
+  learningTargets: Array<{
+    title: string;
+    period: string;
+    targetDate: string | null;
+    status: string;
+    notes: string | null;
+  }>;
+  tests: Array<{
+    title: string;
+    period: string;
+    marks: number;
+    maxMarks: number | null;
+    feedback: string | null;
+    gradedAt: string | null;
+  }>;
+}
+
+export async function getPublicProgressReport(token: string): Promise<ApiResponse<PublicProgressReport>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/progress-reports/${encodeURIComponent(token)}`, { cache: 'no-store' });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Loaded' : 'Progress report not found or expired.'),
+    data: body?.data,
+  };
+}
+
+export interface PublicFeedbackByToken {
+  allocationId: number;
+  subject: string;
+  status: string;
+  student: { id: number; name: string; studentClass: string; locality: string } | null;
+  teacher: { name: string; primarySubject: string | null } | null;
+}
+
+export interface PublicFeedbackStudentLookup {
+  id: number;
+  name: string;
+  studentClass: string;
+  locality: string;
+  allocations: Array<{
+    allocationId: number;
+    subject: string;
+    status: string;
+    teacherName: string;
+  }>;
+}
+
+export async function getPublicFeedbackByToken(token: string): Promise<ApiResponse<PublicFeedbackByToken>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/teacher-feedback/${encodeURIComponent(token)}`, { cache: 'no-store' });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Loaded' : 'Feedback link not found or expired.'),
+    data: body?.data,
+  };
+}
+
+export async function lookupPublicFeedbackTargets(input: {
+  studentId?: string;
+  phoneNumber?: string;
+}): Promise<ApiResponse<{ students: PublicFeedbackStudentLookup[] }>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/teacher-feedback/lookup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Found' : 'No student or allocated teacher found.'),
+    data: body?.data,
+  };
+}
+
+export async function submitPublicFeedback(input: {
+  token?: string;
+  allocationId?: number;
+  rating: number;
+  satisfied: boolean;
+  message: string;
+}): Promise<ApiResponse<{ id: number; rating: number; satisfied: boolean; teacherName: string; studentName: string; subject: string }>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/teacher-feedback/submit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Thank you! Feedback submitted.' : 'Could not submit feedback.'),
     data: body?.data,
   };
 }

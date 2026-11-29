@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageCircle, ArrowUpRight } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
@@ -91,7 +91,16 @@ export function Header() {
         <div className="flex items-center justify-between h-16 sm:h-18 md:h-20">
           {/* Logo (Dark mode for navy header) */}
           <div className="flex-shrink-0">
-            <Logo variant="full" theme="dark" symbolSize={38} />
+            <Link href="/" className="inline-flex items-center focus:outline-none">
+              <Image
+                src="/horizontal-logo.png"
+                alt="Wellfind Academic"
+                width={190}
+                height={44}
+                className="h-9 w-auto object-contain sm:h-10"
+                priority
+              />
+            </Link>
           </div>
 
           {/* Desktop Navigation + CTA grouped on the right */}
