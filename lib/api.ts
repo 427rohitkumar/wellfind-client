@@ -308,3 +308,66 @@ export async function submitDataDeletionRequest(
     fieldErrors: Object.keys(errors).length ? errors : undefined,
   };
 }
+
+export interface PublicTestPayment {
+  id: number;
+  mode: 'physical' | 'digital';
+  fee: number;
+  status: string;
+  paymentStatus: 'pending' | 'paid' | 'waived';
+  paidAt: string | null;
+  paymentReference: string | null;
+  scheduledAt: string | null;
+  student: {
+    name: string;
+    studentClass: string;
+    subjects: string[];
+    locality?: string;
+  } | null;
+}
+
+export async function getPublicTestPayment(token: string): Promise<ApiResponse<PublicTestPayment>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/test-payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Loaded' : 'Payment link not found or expired.'),
+    data: body?.data,
+  };
+}
+
+export async function createPublicTestPaymentOrder(token: string): Promise<ApiResponse<{
+  orderId: string;
+  amount: number;
+  currency: string;
+  keyId: string;
+  test: PublicTestPayment;
+}>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/test-payments/${encodeURIComponent(token)}/order`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Order created' : 'Could not initiate payment.'),
+    data: body?.data,
+  };
+}
+
+export async function verifyPublicTestPayment(
+  token: string,
+  payload: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string },
+): Promise<ApiResponse<{ alreadyPaid: boolean; test: PublicTestPayment }>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/test-payments/${encodeURIComponent(token)}/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Payment verified' : 'Payment verification failed.'),
+    data: body?.data,
+  };
+}
