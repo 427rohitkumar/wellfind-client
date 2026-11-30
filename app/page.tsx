@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { generalFaqs } from "@/content/faqs";
-import { JsonLd, buildFaqJsonLd } from "@/components/JsonLd";
+import { JsonLd, buildFaqJsonLd, buildVideoJsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,6 +10,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { InquiryForm } from "@/components/inquiry/InquiryForm";
 import { WhatsAppCTA } from "@/components/inquiry/WhatsAppCTA";
 import { HowItWorksProcess } from "@/components/home/HowItWorksProcess";
+import { WellfindOverviewVideoSection } from "@/components/home/WellfindOverviewVideoSection";
 import { ManagedLearningJourneySection } from "@/components/home/ManagedLearningJourneySection";
 import { AssessmentTestSection } from "@/components/home/AssessmentTestSection";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -67,7 +68,20 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      <JsonLd data={buildFaqJsonLd(generalFaqs)} />
+      <JsonLd
+        data={[
+          buildFaqJsonLd(generalFaqs),
+          buildVideoJsonLd({
+            name: "Home Tuition in Patna | Wellfind Academic (Wellfind Patna) | UKG to Class 10",
+            description:
+              "Wellfind Academic offers managed one-to-one home tuition in Patna for UKG to Class 10. See how we evaluate teachers, match the right home tutor in Patna, and track every session.",
+            thumbnailUrl: "https://i.ytimg.com/vi/qfipP3Yv75Y/maxresdefault.jpg",
+            uploadDate: "2026-11-30T00:00:00+05:30",
+            contentUrl: "https://youtu.be/qfipP3Yv75Y",
+            embedUrl: "https://www.youtube.com/embed/qfipP3Yv75Y",
+          }),
+        ]}
+      />
 
       {/* SECTION 1: HERO (Pixel-Perfect Figma Reference Implementation) */}
       <HeroSection />
@@ -78,14 +92,17 @@ export default function HomePage() {
       {/* SECTION 2: HOW IT WORKS (Visual 4-Step Student & Parent Journey) */}
       <HowItWorksProcess />
 
-      {/* SECTION 2B: OPTIONAL ASSESSMENT TEST SHOWCASE */}
-      <AssessmentTestSection />
+      {/* SECTION 2A: ALL ABOUT WELLFIND OVERVIEW VIDEO */}
+      <WellfindOverviewVideoSection />
 
       {/* SECTION 3: MANAGED ONE-TO-ONE EDUCATION MODEL */}
       <ManagedLearningJourneySection />
 
       {/* SECTION 4: TRUST METRICS (Key Credibility Figures) */}
       <TrustMetricsSection />
+
+      {/* SECTION 4B: OPTIONAL ASSESSMENT TEST SHOWCASE */}
+      <AssessmentTestSection />
 
       {/* SECTION 5: PATNA LOCATIONS (Wellfind Teachers Active Across Patna) */}
       <PatnaLocationsSection />

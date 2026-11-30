@@ -5,47 +5,38 @@ import {
   ArrowRight,
   BookOpenCheck,
   CheckCircle2,
-  ClipboardList,
   MapPin,
-  ShieldCheck,
   UserRoundCheck,
 } from "lucide-react";
 import { CONTACT_EMAIL, getWhatsAppUrl, siteConfig } from "@/config/site";
+import { JsonLd, buildVideoJsonLd } from "@/components/JsonLd";
+import { AutoPlayYouTube3DPlayer } from "@/components/ui/AutoPlayYouTube3DPlayer";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TeacherApplicationForm } from "@/components/teacher/TeacherApplicationForm";
 
 export const metadata: Metadata = {
-  title: "Join as a Home Tutor in Patna | Wellfind Academic",
+  title: "Home Tutor & Teacher Job in Patna | Wellfind Academic",
   description:
-    "Share your teaching profile with Wellfind Academic and connect with suitable home-tuition requirements across Patna when available.",
+    "Looking for a home tutor or teacher job in Patna? Join Wellfind Academic's teacher partner network for verified one-to-one home tuition opportunities across Patna.",
+  keywords: [
+    "teacher job in patna",
+    "home tutor job in patna",
+    "wellfind teacher job",
+    "wellfind academic teacher",
+    "home tuition teacher vacancy in patna",
+    "part time teaching job in patna",
+    "join as a home tutor in patna",
+  ],
+  alternates: {
+    canonical: `${siteConfig.url}/join-as-teacher`,
+  },
   openGraph: {
-    title: "Join as a Home Tutor in Patna | Wellfind Academic",
+    title: "Home Tutor & Teacher Job in Patna | Wellfind Academic",
     description:
-      "Join the Wellfind Academic teacher network for suitable home-tuition opportunities across Patna.",
+      "Apply for Wellfind teacher jobs in Patna. Connect with verified one-to-one home tuition requirements across Patna.",
     url: `${siteConfig.url}/join-as-teacher`,
   },
 };
-
-const teacherSteps = [
-  {
-    number: "01",
-    title: "Share your profile",
-    description: "Tell us about your qualification, subjects, experience and preferred localities.",
-    icon: ClipboardList,
-  },
-  {
-    number: "02",
-    title: "We review the fit",
-    description: "We discuss your class, subject, travel and availability fit before sharing details.",
-    icon: ShieldCheck,
-  },
-  {
-    number: "03",
-    title: "Receive relevant enquiries",
-    description: "When a suitable requirement is available, we coordinate the next conversation.",
-    icon: BookOpenCheck,
-  },
-];
 
 const teacherBenefits = [
   { title: "Local enquiries", description: "Focus on home-tuition requirements within a practical travel radius.", icon: MapPin },
@@ -88,6 +79,17 @@ export default function JoinAsTeacherPage() {
 
   return (
     <div className="flex flex-col">
+      <JsonLd
+        data={buildVideoJsonLd({
+          name: "Teacher Job in Patna | Wellfind Teacher Job & Home Tutor Partner | Wellfind Academic",
+          description:
+            "Looking for a teacher job in Patna or home tutor job in Patna? Join Wellfind Academic's teacher partner network. Watch how Wellfind teacher onboarding, verification, and local student matching work.",
+          thumbnailUrl: "https://i.ytimg.com/vi/PtrALK-PVOY/maxresdefault.jpg",
+          uploadDate: "2026-11-30T00:00:00+05:30",
+          contentUrl: "https://youtu.be/PtrALK-PVOY",
+          embedUrl: "https://www.youtube.com/embed/PtrALK-PVOY",
+        })}
+      />
       <section className="relative overflow-hidden border-b border-[#D7E2EE] bg-[#101D36] text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#35D0BA]/15 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-[#5C8FE8]/10 blur-3xl" />
@@ -111,24 +113,12 @@ export default function JoinAsTeacherPage() {
               <p className="mt-3 text-xs text-slate-400">Profile review first. Suitable enquiry when available.</p>
             </div>
 
-            <div className="relative mx-auto w-full max-w-xl">
-              <div aria-hidden="true" className="absolute left-8 right-8 top-1/2 hidden border-t-2 border-dashed border-[#35D0BA]/40 sm:block" />
-              <div className="relative grid gap-3 sm:grid-cols-3 sm:gap-4">
-                {teacherSteps.map((step, index) => {
-                  const Icon = step.icon;
-                  return (
-                    <div key={step.number} className="relative rounded-3xl border border-white/10 bg-white/[0.08] p-4 backdrop-blur-sm sm:min-h-[210px] sm:p-5">
-                      <div className="flex items-center justify-between">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#35D0BA]/15 text-[#35D0BA]"><Icon className="h-5 w-5" /></div>
-                        <span className="text-xs font-black tracking-wider text-slate-400">{step.number}</span>
-                      </div>
-                      <h2 className="mt-6 text-sm font-extrabold text-white">{step.title}</h2>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-300">{step.description}</p>
-                      {index < teacherSteps.length - 1 && <ArrowRight aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#35D0BA] sm:block" />}
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="relative mx-auto w-full max-w-2xl">
+              <AutoPlayYouTube3DPlayer
+                videoId="PtrALK-PVOY"
+                title="Join Wellfind Academic as a Home Tutor in Patna"
+                theme="dark"
+              />
             </div>
           </div>
         </div>

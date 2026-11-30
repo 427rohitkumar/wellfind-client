@@ -127,3 +127,24 @@ export function buildServiceJsonLd(params: {
     },
   };
 }
+
+export function buildVideoJsonLd(params: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  contentUrl: string;
+  embedUrl: string;
+}): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: params.name,
+    description: params.description,
+    thumbnailUrl: [params.thumbnailUrl],
+    uploadDate: params.uploadDate,
+    contentUrl: params.contentUrl,
+    embedUrl: params.embedUrl,
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
