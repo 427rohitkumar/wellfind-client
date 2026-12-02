@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { AutoPlayYouTube3DPlayer } from "@/components/ui/AutoPlayYouTube3DPlayer";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 
 const pillars = [
@@ -39,20 +40,13 @@ export function AssessmentTestSection() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left: Video + 4 Pillars */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="relative w-full aspect-video rounded-xl bg-[#101D36] border border-[#E2EAF3] overflow-hidden shadow-sm">
-                <video
-                  src="/assessment-test-explainer.mp4"
-                  poster="/step-2-test.png"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                  className="w-full h-full object-cover"
-                  aria-label="Wellfind Academic Assessment Test explainer video"
+            {/* Left: YouTube Auto-Play on Scroll + 4 Pillars */}
+            <div className="lg:col-span-6 flex flex-col items-center">
+              <div className="w-full">
+                <AutoPlayYouTube3DPlayer
+                  videoId="Nf91NTCJ3_g"
+                  title="Wellfind Growth Checkup — Diagnostic Student Assessment"
+                  theme="light"
                 />
               </div>
 
@@ -84,7 +78,7 @@ export function AssessmentTestSection() {
             </div>
 
             {/* Right: Big Title + Emotion Line + Key Points + 2 Modes + Clean CTAs */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <div className="mb-2">
                 <span className="text-xs sm:text-sm font-semibold text-[#00A896]">
                   Diagnose first · Teach with clarity

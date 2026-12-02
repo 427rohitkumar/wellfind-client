@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { AutoPlayYouTube3DPlayer } from "@/components/ui/AutoPlayYouTube3DPlayer";
 import { Accordion } from "@/components/ui/Accordion";
 import { WhatsAppCTA } from "@/components/inquiry/WhatsAppCTA";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -165,22 +166,11 @@ export function AssessmentTestDetailView() {
 
             {/* Hero Video Card */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl bg-white border border-[#D7E2EE] p-2 sm:p-2.5 shadow-lg">
-                <div className="relative w-full aspect-video rounded-xl bg-[#101D36] overflow-hidden">
-                  <video
-                    src="/assessment-test-explainer.mp4"
-                    poster="/step-2-test.png"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="metadata"
-                    className="w-full h-full object-cover"
-                    aria-label="Wellfind Academic Assessment Test explainer video"
-                  />
-                </div>
-              </div>
+              <AutoPlayYouTube3DPlayer
+                videoId="Nf91NTCJ3_g"
+                title="Wellfind Growth Checkup — Diagnostic Student Assessment"
+                theme="light"
+              />
             </div>
           </div>
         </div>
