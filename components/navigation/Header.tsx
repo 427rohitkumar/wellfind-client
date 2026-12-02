@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Menu, X, MessageCircle, ArrowUpRight, ChevronDown, Baby, GraduationCap, ClipboardCheck, Info, Phone, MessageSquareHeart, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
@@ -48,6 +48,10 @@ function isNavActive(itemTitle: string, itemHref: string, currentPath: string | 
     return normPath === "/classes" || normPath.startsWith("/classes/");
   }
 
+  if (titleLower === "about us") {
+    return normPath === "/about" || normPath.startsWith("/about/");
+  }
+
   // 4. Teacher tab: active on /join-as-teacher and any nested /join-as-teacher/*
   if (titleLower === "teacher" || titleLower === "teachers") {
     return (
@@ -70,8 +74,19 @@ function isNavActive(itemTitle: string, itemHref: string, currentPath: string | 
   return normPath === normHref || normPath.startsWith(`${normHref}/`);
 }
 
+/** Dropdown icon and tile colour per link. */
+const MENU_ART: Record<string, { icon: LucideIcon; tone: string }> = {
+  "/kids": { icon: Baby, tone: "bg-[#FFE9E9] text-[#C2413B]" },
+  "/classes": { icon: GraduationCap, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
+  "/assessment-test": { icon: ClipboardCheck, tone: "bg-[#FFF1D6] text-[#8A5A00]" },
+  "/about": { icon: Info, tone: "bg-[#E8EEFB] text-[#1E3A8A]" },
+  "/contact": { icon: Phone, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
+  "/feedback": { icon: MessageSquareHeart, tone: "bg-[#FFE9E9] text-[#C2413B]" },
+};
+
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
   const whatsappUrl = getWhatsAppUrl();
   const { openModal } = useTutorEnquiryModal();
@@ -83,7 +98,9 @@ export function Header() {
   // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      setOpenGroup(null);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -108,27 +125,85 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation + CTA grouped on the right */}
-          <div className="hidden xl:flex items-center gap-1 lg:gap-1.5">
+          <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
             <nav
               aria-label="Main Navigation"
               className="flex items-center space-x-1 lg:space-x-1.5"
             >
               {siteConfig.navigation.map((item) => {
-                const isActive = isNavActive(item.title, item.href, pathname);
+                const linkClass = (active: boolean) =>
+                  `px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-medium whitespace-nowrap transition-all duration-150 ${
+                    active
+                      ? "text-white bg-[#1B2B47] shadow-2xs font-semibold"
+                      : "text-slate-300 hover:text-white hover:bg-[#1B2B47]/60"
+                  }`;
 
+                if (!item.children) {
+                  const href = item.href ?? "/";
+                  const isActive = isNavActive(item.title, href, pathname);
+                  return (
+                    <Link key={item.title} href={href} aria-current={isActive ? "page" : undefined} className={linkClass(isActive)}>
+                      {item.title}
+                    </Link>
+                  );
+                }
+
+                const isOpen = openGroup === item.title;
+                const groupActive = item.children.some((child) => isNavActive(child.title, child.href, pathname));
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all duration-150 ${
-                      isActive
-                        ? "text-white bg-[#1B2B47] shadow-2xs font-semibold"
-                        : "text-slate-300 hover:text-white hover:bg-[#1B2B47]/60"
-                    }`}
+                  <div
+                    key={item.title}
+                    className="relative"
+                    onMouseEnter={() => setOpenGroup(item.title)}
+                    onMouseLeave={() => setOpenGroup(null)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) setOpenGroup(null);
+                    }}
                   >
-                    {item.title}
-                  </Link>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenGroup(item.title)}
+                      className={`${linkClass(groupActive)} inline-flex items-center gap-1 cursor-pointer`}
+                    >
+                      {item.title}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                    </button>
+                    {/* Always in the DOM so crawlers see the links */}
+                    <div
+                      className={`absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 transition-all duration-200 motion-reduce:transition-none ${
+                        isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                      }`}
+                    >
+                      <span aria-hidden="true" className="absolute left-1/2 top-1.5 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" />
+                      <ul className="relative space-y-1 rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-black/5">
+                        {item.children.map((child) => {
+                          const isActive = isNavActive(child.title, child.href, pathname);
+                          const art = MENU_ART[child.href];
+                          return (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                onClick={() => setOpenGroup(null)}
+                                aria-current={isActive ? "page" : undefined}
+                                className={`flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#EAF0F8] ${isActive ? "bg-[#EAF0F8]" : ""}`}
+                              >
+                                {art && (
+                                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${art.tone}`}>
+                                    <art.icon className="h-5 w-5" aria-hidden="true" />
+                                  </span>
+                                )}
+                                <span className="flex flex-col">
+                                  <span className="text-sm font-bold text-[#101D36]">{child.title}</span>
+                                  <span className="text-xs text-[#53647D]">{child.description}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
                 );
               })}
             </nav>
@@ -153,7 +228,7 @@ export function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center xl:hidden">
+          <div className="flex items-center md:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -176,26 +251,38 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="xl:hidden border-b border-[#1E3154] bg-[#101D36] shadow-xl px-4 pt-3 pb-6 space-y-3"
+          className="md:hidden border-b border-[#1E3154] bg-[#101D36] shadow-xl px-4 pt-3 pb-6 space-y-3"
         >
           <div className="flex flex-col space-y-1">
             {siteConfig.navigation.map((item) => {
-              const isActive = isNavActive(item.title, item.href, pathname);
+              const links = item.children ?? [{ title: item.title, href: item.href ?? "/" }];
 
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors duration-150 ${
-                    isActive
-                      ? "bg-[#1B2B47] text-white font-semibold"
-                      : "text-slate-300 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {item.title}
-                </Link>
+                <div key={item.title} className="flex flex-col space-y-1">
+                  {item.children && (
+                    <p className="px-3.5 pt-2 text-xs font-bold uppercase tracking-wider text-[#35D0BA]">
+                      {item.title}
+                    </p>
+                  )}
+                  {links.map((link) => {
+                    const isActive = isNavActive(link.title, link.href, pathname);
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors duration-150 ${
+                          isActive
+                            ? "bg-[#1B2B47] text-white font-semibold"
+                            : "text-slate-300 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        {link.title}
+                      </Link>
+                    );
+                  })}
+                </div>
               );
             })}
           </div>

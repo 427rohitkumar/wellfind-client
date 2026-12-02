@@ -123,18 +123,18 @@ function KidsCta({ location }: { location: string }) {
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full whitespace-nowrap bg-[#FF6B6B] px-4 sm:px-6 py-3 font-extrabold text-[#101D36] shadow-lg transition-transform hover:scale-105"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full whitespace-nowrap bg-[#25D366] px-4 py-2 text-sm font-bold text-white shadow-md hover:bg-[#20BA59] sm:min-h-12 sm:gap-2 sm:px-6 sm:py-3 sm:text-base transition-transform hover:scale-105"
         >
-          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           WhatsApp karein
         </a>
       )}
       {phone && (
         <a
           href={phone}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#101D36] bg-white whitespace-nowrap px-4 sm:px-6 py-3 font-extrabold text-[#101D36] transition-transform hover:scale-105"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-[#101D36] bg-white whitespace-nowrap px-4 py-2 text-sm font-bold text-[#101D36] sm:min-h-12 sm:gap-2 sm:px-6 sm:py-3 sm:text-base transition-transform hover:scale-105"
         >
-          <Phone className="h-5 w-5" aria-hidden="true" />
+          <Phone className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           Call karein
         </a>
       )}

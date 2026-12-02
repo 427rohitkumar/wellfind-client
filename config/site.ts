@@ -23,9 +23,11 @@ export interface SiteConfig {
     address: string | null;
     leadEndpoint: string | null;
   };
+  /** An entry with `children` is a dropdown group; otherwise it is a link. */
   navigation: Array<{
     title: string;
-    href: string;
+    href?: string;
+    children?: Array<{ title: string; href: string; description: string }>;
   }>;
   serviceAreas: Array<{
     name: string;
@@ -61,13 +63,23 @@ export const siteConfig: SiteConfig = {
   },
   navigation: [
     { title: "Home", href: "/" },
-    { title: "Classes", href: "/classes" },
-    { title: "Kids", href: "/kids" },
-    { title: "Assessment Test", href: "/assessment-test" },
+    {
+      title: "Programs",
+      children: [
+        { title: "Kids", href: "/kids", description: "Nursery, LKG aur UKG" },
+        { title: "Classes", href: "/classes", description: "Class-wise home tuition" },
+        { title: "Assessment Test", href: "/assessment-test", description: "Bachche ka level jaanein" },
+      ],
+    },
     { title: "Teacher", href: "/join-as-teacher" },
-    { title: "Feedback", href: "/feedback" },
-    { title: "About", href: "/about" },
-    { title: "Contact", href: "/contact" },
+    {
+      title: "About",
+      children: [
+        { title: "About Us", href: "/about", description: "Wellfind ke baare mein" },
+        { title: "Contact", href: "/contact", description: "Humse baat karein" },
+        { title: "Feedback", href: "/feedback", description: "Apni raay batayein" },
+      ],
+    },
   ],
   serviceAreas: [
     {
