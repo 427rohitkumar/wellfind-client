@@ -123,14 +123,14 @@ export function AssessmentTestDetailView() {
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5">
               <Badge variant="subtle" size="md" className="mb-3">
-                Optional Pre-Tutor Assessment
+                Wellfind Growth Checkup
               </Badge>
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#101D36] leading-tight">
-                Know Your Level.{" "}
-                <span className="text-[#00A896]">Get the Best-Fit Teacher.</span>
+                Wellfind{" "}
+                <span className="text-[#00A896]">Growth Checkup.</span>
               </h1>
               <p className="mt-3 text-base sm:text-lg text-[#53647D]">
-                Not mandatory — you can skip it anytime, or take it to see where you stand and match the right tutor.
+                Just like a doctor checks before prescribing, we understand your child&apos;s strengths and gaps before matching the right tutor — or skip it anytime.
               </p>
 
               {/* Mode Pills */}

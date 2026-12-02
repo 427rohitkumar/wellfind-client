@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
+  CheckCircle2,
   Compass,
   Laptop,
   MapPin,
@@ -33,7 +34,7 @@ export function AssessmentTestSection() {
           {/* Top-right edge label bar */}
           <div className="absolute top-0 right-0 rounded-bl-2xl bg-[#D7F6F1] border-b border-l border-[#35D0BA]/60 px-4 py-2 sm:px-6 sm:py-2.5 shadow-xs">
             <span className="text-xs sm:text-sm font-extrabold tracking-wide text-[#0A4D45]">
-              Optional Pre-Tutor Test
+              Optional Growth Checkup
             </span>
           </div>
 
@@ -82,22 +83,34 @@ export function AssessmentTestSection() {
               </div>
             </div>
 
-            {/* Right: Short Heading + 2 Modes + Clean CTAs */}
+            {/* Right: Big Title + Emotion Line + Key Points + 2 Modes + Clean CTAs */}
             <div className="lg:col-span-7">
-              <div className="mb-2.5">
+              <div className="mb-2">
                 <span className="text-xs sm:text-sm font-semibold text-[#00A896]">
-                  Not mandatory · Best for right teacher match
+                  Diagnose first · Teach with clarity
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#101D36]">
-                Know Your Level.{" "}
-                <span className="text-[#00A896]">Get the Best-Fit Teacher.</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#101D36]">
+                Wellfind <span className="text-[#00A896]">Growth Checkup</span>
               </h2>
 
-              <p className="mt-2 text-sm sm:text-base text-[#53647D]">
-                Take a quick 4-part test before teacher assignment — or skip it anytime.
+              <p className="mt-2.5 text-sm sm:text-base font-medium text-[#344054] leading-relaxed">
+                Just like a doctor checks before prescribing, we understand your child&apos;s strengths, gaps, and learning pace before matching the right home tutor.
               </p>
+
+              <ul className="mt-3.5 space-y-1.5 text-xs sm:text-sm text-[#53647D]">
+                {[
+                  "Checks Academic basics, IQ, Creativity & Focus in 4 simple parts",
+                  "Gives your tutor a clear roadmap so every class builds real confidence",
+                  "Completely optional — book a checkup or skip it anytime",
+                ].map((pt) => (
+                  <li key={pt} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#00A896] mt-0.5" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
 
               {/* 2 Compact Mode Cards */}
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -107,7 +120,7 @@ export function AssessmentTestSection() {
                       <Laptop className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[#101D36]">Online Test</p>
+                      <p className="text-sm font-bold text-[#101D36]">Online Checkup</p>
                       <p className="text-xs text-[#53647D]">Digital · From home</p>
                     </div>
                   </div>
@@ -120,7 +133,7 @@ export function AssessmentTestSection() {
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-white">Offline Test</p>
+                      <p className="text-sm font-bold text-white">Offline Checkup</p>
                       <p className="text-xs text-slate-300">In-person · At home</p>
                     </div>
                   </div>
@@ -139,7 +152,7 @@ export function AssessmentTestSection() {
                   size="md"
                   onClick={() => openModal({ inquiryIntent: "test_and_tutor" })}
                 >
-                  Book Test / Find Tutor
+                  Book Checkup / Find Tutor
                 </Button>
               </div>
             </div>

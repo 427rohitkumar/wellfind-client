@@ -39,6 +39,8 @@ export interface InquiryFormData {
   locality: string;
   customLocality?: string;
   budgetRange: string;
+  board: string;
+  customBoard?: string;
   subjects: string;
   customSubject?: string;
   preferredTiming: string;
@@ -53,6 +55,7 @@ export interface InquiryFormErrors {
   locality?: string;
   customLocality?: string;
   budgetRange?: string;
+  board?: string;
   subjects?: string;
   customSubject?: string;
   preferredTiming?: string;
@@ -74,6 +77,13 @@ export const BUDGET_OPTIONS = [
   "₹4,000 – ₹6,500 / month",
   "₹6,500 – ₹9,000 / month",
   "₹9,000+ / month (Senior/Specialist)",
+];
+
+export const BOARD_OPTIONS = [
+  "CBSE",
+  "Bihar Board",
+  "ICSE",
+  "Other",
 ];
 
 const SUBJECT_OPTIONS = [
@@ -111,6 +121,8 @@ function getInitialData(
     locality: initialLocality,
     customLocality: "",
     budgetRange: "₹4,000 – ₹6,500 / month",
+    board: "",
+    customBoard: "",
     subjects: "",
     customSubject: "",
     preferredTiming: "",
@@ -192,6 +204,10 @@ export function InquiryForm({
         nextErrors.customLocality = "Please specify your locality in Patna";
         firstInvalidField = "inquiry-customLocality";
       }
+      if (!formData.board) {
+        nextErrors.board = "Please select your child's school board";
+        firstInvalidField = firstInvalidField || "inquiry-board";
+      }
     }
 
     if (step === 5 && !formData.studentGender) {
@@ -248,11 +264,16 @@ export function InquiryForm({
   };
 
   const formatSummaryText = (): string => {
+    const boardLabel =
+      formData.board === "Other" && formData.customBoard?.trim()
+        ? `Other (${formData.customBoard.trim()})`
+        : formData.board;
     return [
       "*Wellfind Academic Tuition Inquiry*",
       `Student: ${formData.parentName.trim()}`,
       `Phone: ${formData.phoneNumber.trim()}`,
       `Class: ${formData.studentClass}`,
+      boardLabel ? `Board: ${boardLabel}` : null,
       `Locality: ${formData.locality}${formData.customLocality ? ` (${formData.customLocality})` : ""}`,
       `Budget Range: ${formData.budgetRange}`,
       `Subjects: ${formData.subjects.trim()}`,
@@ -296,6 +317,17 @@ export function InquiryForm({
         subjectsArray.push(formData.customSubject.trim());
       }
 
+      const boardLabel =
+        formData.board === "Other" && formData.customBoard?.trim()
+          ? `Other (${formData.customBoard.trim()})`
+          : formData.board;
+      const notesWithBoard = [
+        boardLabel ? `Board: ${boardLabel}` : null,
+        formData.additionalNotes.trim() || null,
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
       const res = await submitStudentEnquiry({
         name: formData.parentName.trim(),
         parentName: formData.parentName.trim(),
@@ -309,7 +341,7 @@ export function InquiryForm({
         customSubject: formData.customSubject?.trim() || undefined,
         preferredTiming: formData.preferredTiming.trim() || "Flexible",
         budgetRange: formData.budgetRange || "₹4,000 – ₹6,500 / month",
-        additionalNotes: formData.additionalNotes.trim() || undefined,
+        additionalNotes: notesWithBoard || undefined,
         agreedToPolicy: true,
       });
 
@@ -601,9 +633,49 @@ export function InquiryForm({
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="inquiry-additionalNotes" className="mb-1.5 block text-sm font-bold text-[#101D36]">Any preference for the tutor? <span className="text-xs font-normal text-[#53647D]">(optional)</span></label>
-                    <textarea id="inquiry-additionalNotes" rows={2} value={formData.additionalNotes} onChange={(event) => updateField("additionalNotes", event.target.value)} placeholder="e.g. CBSE board, female tutor preferred, homework support" className={`${inputClass} h-auto resize-none py-3`} />
+                  {/* School Board (mandatory) */}
+                  <div id="inquiry-board" tabIndex={-1} className="outline-none">
+                    <label className="mb-2 block text-sm font-bold text-[#101D36]">
+                      School board <span className="text-red-500">*</span> <span className="text-xs font-normal text-[#53647D]">(select one)</span>
+                    </label>
+                    <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="School board">
+                      {BOARD_OPTIONS.map((board) => {
+                        const isSelected = formData.board === board;
+                        return (
+                          <button
+                            type="button"
+                            key={board}
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => updateField("board", board)}
+                            className={`flex items-center justify-between rounded-xl border p-3.5 text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                              isSelected
+                                ? "border-[#35D0BA] bg-[#EAF8F6] text-[#101D36] ring-2 ring-[#35D0BA]/30 shadow-xs"
+                                : "border-[#D7E2EE] bg-white text-[#344054] hover:bg-[#F4F8FC] hover:border-[#B8CCE0]"
+                            }`}
+                          >
+                            <span>{board}</span>
+                            {isSelected && (
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#35D0BA]">
+                                <Check className="h-3 w-3 text-[#101D36]" strokeWidth={3} />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {renderError("board")}
+                    {formData.board === "Other" && (
+                      <div className="mt-2.5">
+                        <input
+                          type="text"
+                          value={formData.customBoard || ""}
+                          onChange={(event) => updateField("customBoard", event.target.value)}
+                          placeholder="Specify board name (optional)"
+                          className={inputClass}
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
               </fieldset>
