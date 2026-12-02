@@ -62,6 +62,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { title: "Home", href: "/" },
     { title: "Classes", href: "/classes" },
+    { title: "Kids", href: "/kids" },
     { title: "Assessment Test", href: "/assessment-test" },
     { title: "Teacher", href: "/join-as-teacher" },
     { title: "Feedback", href: "/feedback" },

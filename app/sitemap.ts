@@ -35,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: LAST_UPDATED,
   }));
 
+  const kidsPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/kids`, changeFrequency: "weekly", priority: 0.9, images: [`${baseUrl}/kids/og.jpg`] },
+    { url: `${baseUrl}/kids/contact`, changeFrequency: "monthly", priority: 0.7 },
+  ].map((entry) => ({ ...(entry as MetadataRoute.Sitemap[number]), lastModified: new Date("2026-12-03") }));
+
   // Programmatic locality pages: /home-tutor-in-[locality]-patna
   const seoLocalityPages: MetadataRoute.Sitemap = SEO_LOCALITIES.map((item) => ({
     url: `${baseUrl}${getSeoLocalityPath(item.slug)}`,
@@ -71,6 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...kidsPages,
     ...seoLocalityPages,
     ...seoClassPages,
     ...activeLocalityPages,

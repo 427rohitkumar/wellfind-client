@@ -82,6 +82,14 @@ export function Footer() {
                   All Classes (UKG to 10)
                 </Link>
               </li>
+              <li className="col-span-2">
+                <Link
+                  href="/kids"
+                  className="text-slate-300 hover:text-[#35D0BA] transition-colors"
+                >
+                  Wellfind Kids (Nursery, LKG, UKG)
+                </Link>
+              </li>
             </ul>
           </div>
 

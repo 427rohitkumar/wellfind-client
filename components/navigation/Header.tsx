@@ -75,6 +75,10 @@ export function Header() {
   const pathname = usePathname();
   const whatsappUrl = getWhatsAppUrl();
   const { openModal } = useTutorEnquiryModal();
+  // On Wellfind Kids pages the header CTA goes to the Kids enquiry page, not the Academic tutor modal.
+  const isKids = pathname === "/kids" || pathname?.startsWith("/kids/");
+  const ctaHref = isKids ? "/kids/contact" : "/contact/#inquire";
+  const ctaLabel = isKids ? "Kids Enquiry" : "Find a Tutor";
 
   // Close on Escape key
   useEffect(() => {
@@ -104,7 +108,7 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation + CTA grouped on the right */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
+          <div className="hidden xl:flex items-center gap-1 lg:gap-1.5">
             <nav
               aria-label="Main Navigation"
               className="flex items-center space-x-1 lg:space-x-1.5"
@@ -134,21 +138,22 @@ export function Header() {
 
             {/* CTA */}
             <Link
-              href="/contact/#inquire"
-              data-open-tutor-modal="true"
+              href={ctaHref}
+              data-open-tutor-modal={isKids ? undefined : "true"}
               onClick={(e) => {
+                if (isKids) return;
                 e.preventDefault();
                 openModal();
               }}
               className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-[#35D0BA] text-[#101D36] text-xs lg:text-sm font-bold hover:bg-[#2fc4af] transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#35D0BA] shrink-0"
             >
-              <span>Find a Tutor</span>
+              <span>{ctaLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.5} />
             </Link>
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center xl:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -171,7 +176,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden border-b border-[#1E3154] bg-[#101D36] shadow-xl px-4 pt-3 pb-6 space-y-3"
+          className="xl:hidden border-b border-[#1E3154] bg-[#101D36] shadow-xl px-4 pt-3 pb-6 space-y-3"
         >
           <div className="flex flex-col space-y-1">
             {siteConfig.navigation.map((item) => {
@@ -199,16 +204,17 @@ export function Header() {
             <Button
               variant="accent"
               size="lg"
-              href="/contact/#inquire"
-              data-open-tutor-modal="true"
+              href={ctaHref}
+              data-open-tutor-modal={isKids ? undefined : "true"}
               onClick={(e) => {
-                e?.preventDefault();
                 setMobileMenuOpen(false);
+                if (isKids) return;
+                e?.preventDefault();
                 openModal();
               }}
               className="w-full justify-center"
             >
-              <span>Find a Tutor</span>
+              <span>{ctaLabel}</span>
               <ArrowUpRight className="w-4 h-4 ml-1" />
             </Button>
             {whatsappUrl && (
