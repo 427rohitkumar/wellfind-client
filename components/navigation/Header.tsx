@@ -95,9 +95,9 @@ export function Header() {
               <Image
                 src="/horizontal-logo.png"
                 alt="Wellfind Academic"
-                width={190}
-                height={44}
-                className="h-9 w-auto object-contain sm:h-10"
+                width={240}
+                height={56}
+                className="h-11 w-auto object-contain sm:h-12 md:h-[52px]"
                 priority
               />
             </Link>
