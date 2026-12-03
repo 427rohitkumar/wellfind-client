@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/assessment-test",
+        destination: "/student-growth-checkup",
+        permanent: true,
+      },
+      {
         source: "/home-tuition/patna/",
         destination: "/patna",
         permanent: true,

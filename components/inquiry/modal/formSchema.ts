@@ -6,6 +6,8 @@ export interface TutorEnquiryFormData {
   locality: string;
   customLocality?: string;
   budgetRange: string;
+  board: string;
+  customBoard?: string;
   parentName: string;
   studentGender: "male" | "female" | "other" | "";
   preferredTeacherGender: "male" | "female" | "any";
@@ -28,6 +30,8 @@ export const INITIAL_FORM_DATA: TutorEnquiryFormData = {
   locality: "",
   customLocality: "",
   budgetRange: "₹4,000 – ₹6,500 / month",
+  board: "",
+  customBoard: "",
   parentName: "",
   studentGender: "",
   preferredTeacherGender: "any",
@@ -92,6 +96,13 @@ export const BUDGET_OPTIONS = [
   "₹9,000+ / month (Senior/Specialist)",
 ];
 
+export const BOARD_OPTIONS = [
+  "CBSE",
+  "Bihar Board",
+  "ICSE",
+  "Other",
+];
+
 /**
  * Validates fields on a specific step.
  * Returns null if valid, or an error message.
@@ -147,6 +158,13 @@ export function validateStep(
           step: 4,
           field: "customLocality",
           message: "Kripya apna locality name likhiye.",
+        };
+      }
+      if (!data.board || !data.board.trim()) {
+        return {
+          step: 4,
+          field: "board",
+          message: "Please select your child's school board (CBSE, Bihar Board, ICSE, or Other).",
         };
       }
       return null;

@@ -78,7 +78,7 @@ function isNavActive(itemTitle: string, itemHref: string, currentPath: string | 
 const MENU_ART: Record<string, { icon: LucideIcon; tone: string }> = {
   "/kids": { icon: Baby, tone: "bg-[#FFE9E9] text-[#C2413B]" },
   "/classes": { icon: GraduationCap, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
-  "/assessment-test": { icon: ClipboardCheck, tone: "bg-[#FFF1D6] text-[#8A5A00]" },
+  "/student-growth-checkup": { icon: ClipboardCheck, tone: "bg-[#FFF1D6] text-[#8A5A00]" },
   "/about": { icon: Info, tone: "bg-[#E8EEFB] text-[#1E3A8A]" },
   "/contact": { icon: Phone, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
   "/feedback": { icon: MessageSquareHeart, tone: "bg-[#FFE9E9] text-[#C2413B]" },

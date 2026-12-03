@@ -20,10 +20,16 @@ export function formatInquirySummary(data: TutorEnquiryFormData): string {
       ? `Patna (${data.customLocality.trim()})`
       : data.locality;
 
+  const boardLabel =
+    data.board === "Other" && data.customBoard?.trim()
+      ? `Other (${data.customBoard.trim()})`
+      : data.board;
+
   return [
     `🎓 *Wellfind Academic — Home Tutor Enquiry*`,
     `----------------------------------------`,
     `• *Student Class*: ${data.studentClass}`,
+    boardLabel ? `• *School Board*: ${boardLabel}` : null,
     `• *Required Subjects*: ${subjectsList.join(", ") || "All Subjects"}`,
     `• *Preferred Timing*: ${data.preferredTiming}`,
     `• *Residential Area*: ${localityText}`,
@@ -52,6 +58,17 @@ export async function submitTutorEnquiry(
       ? data.customLocality.trim()
       : data.locality;
 
+  const boardLabel =
+    data.board === "Other" && data.customBoard?.trim()
+      ? `Other (${data.customBoard.trim()})`
+      : data.board;
+  const combinedNotes = [
+    boardLabel ? `Board: ${boardLabel}` : "",
+    data.additionalNotes?.trim() || "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
   const res = await submitStudentEnquiry({
     parentName: data.parentName.trim(),
     name: data.parentName.trim(),
@@ -65,7 +82,7 @@ export async function submitTutorEnquiry(
     customSubject: data.customSubject?.trim(),
     preferredTiming: data.preferredTiming,
     budgetRange: data.budgetRange,
-    additionalNotes: data.additionalNotes?.trim(),
+    additionalNotes: combinedNotes || undefined,
     agreedToPolicy: true,
     inquiryIntent: options?.inquiryIntent || "tutor_only",
     preferredTestMode: options?.preferredTestMode,

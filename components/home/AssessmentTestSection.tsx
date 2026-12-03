@@ -137,7 +137,7 @@ export function AssessmentTestSection() {
 
               {/* Clean CTAs */}
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Button variant="accent" size="md" href="/assessment-test">
+                <Button variant="accent" size="md" href="/student-growth-checkup">
                   How It Works
                   <ArrowRight className="w-4 h-4" />
                 </Button>

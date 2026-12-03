@@ -68,7 +68,7 @@ const SLIDES: Slide[] = [
     ),
     points: ["Academic", "Creativity", "IQ Level", "Mental Level & Best-Fit Match"],
     ctaLabel: "Explore Assessment",
-    cta: { type: "link", href: "/assessment-test" },
+    cta: { type: "link", href: "/student-growth-checkup" },
     image: {
       src: "/assessment-test-banner.jpg",
       alt: "Wellfind student holistic assessment test covering academic, creativity, IQ and mental level",

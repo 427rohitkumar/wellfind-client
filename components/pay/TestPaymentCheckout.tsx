@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   createPublicTestPaymentOrder,
@@ -160,110 +161,140 @@ export default function TestPaymentCheckout({ token }: { token: string }) {
   const isCancelled = test.status === 'cancelled';
 
   return (
-    <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
-        <div>
-          <span className="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
-            Wellfind Academic
-          </span>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900">Assessment Test Payment</h1>
-          <p className="mt-1 text-sm text-slate-600">{modeLabel}</p>
+    <div className="mx-auto max-w-lg overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/5">
+      {/* Branded Wellfind Header */}
+      <div className="bg-gradient-to-br from-[#0B1E36] via-[#101D36] to-[#162B4D] px-6 py-5 text-white sm:px-8 sm:py-6">
+        <div className="flex items-center justify-between gap-4">
+          <Image
+            src="/horizontal-logo.png"
+            alt="Wellfind Academic"
+            width={164}
+            height={40}
+            className="h-9 w-auto object-contain"
+            priority
+          />
+          <div className="text-right">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-teal-200/80">
+              Test Fee
+            </div>
+            <div className="text-3xl font-extrabold leading-tight text-[#35D0BA]">
+              ₹{test.fee}
+            </div>
+          </div>
         </div>
-        <div className="text-right">
-          <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Test Fee</div>
-          <div className="text-2xl font-extrabold text-slate-900">₹{test.fee}</div>
+        <div className="mt-4 border-t border-white/10 pt-4">
+          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Assessment Test Payment
+          </h1>
+          <p className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">{modeLabel}</p>
         </div>
       </div>
 
-      <dl className="mt-5 space-y-3 text-sm">
-        {test.student?.name && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Student</dt>
-            <dd className="font-semibold text-slate-900">{test.student.name}</dd>
-          </div>
-        )}
-        {test.student?.studentClass && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Class</dt>
-            <dd className="font-medium text-slate-900">{test.student.studentClass}</dd>
-          </div>
-        )}
-        {test.student?.subjects?.length ? (
-          <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Subjects</dt>
-            <dd className="text-right font-medium text-slate-900">{test.student.subjects.join(', ')}</dd>
-          </div>
-        ) : null}
-        {test.student?.locality && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Locality</dt>
-            <dd className="font-medium text-slate-900">{test.student.locality}</dd>
-          </div>
-        )}
-        <div className="flex justify-between gap-4">
-          <dt className="text-slate-500">Payment Status</dt>
-          <dd className="font-semibold capitalize text-slate-900">{test.paymentStatus}</dd>
-        </div>
-      </dl>
-
-      {error && (
-        <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      {successMsg && (
-        <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {successMsg}
-        </div>
-      )}
-
-      {isPaid ? (
-        <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-900">
-          <p className="font-semibold">Payment Received</p>
-          {test.paidAt && (
-            <p className="mt-1 text-emerald-800">
-              Paid on {new Date(test.paidAt).toLocaleString('en-IN')}
-            </p>
-          )}
-          {test.paymentReference && (
-            <p className="mt-1 font-mono text-xs text-emerald-800">Ref: {test.paymentReference}</p>
-          )}
-          <p className="mt-2 text-emerald-800">
-            Our team will schedule your assessment test and share details on WhatsApp.
-          </p>
-        </div>
-      ) : isWaived ? (
-        <div className="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
-          This assessment test fee has been waived by Wellfind Academic.
-        </div>
-      ) : isCancelled ? (
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-          This assessment test has been cancelled.
-        </div>
-      ) : (
-        <>
-          <button
-            type="button"
-            onClick={handlePay}
-            disabled={paying}
-            className="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3.5 text-base font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {paying ? 'Opening Razorpay…' : `Pay ₹${test.fee} Securely`}
-          </button>
-          {test.gatewayMode === 'test' && (
-            <div className="mt-4 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-3.5 text-xs text-amber-950 space-y-1.5">
-              <div className="font-semibold">Razorpay Test Mode Credentials (Test Only)</div>
-              <div>UPI ID: <code className="rounded bg-white px-1.5 py-0.5 font-mono">success@razorpay</code></div>
-              <div>Domestic Visa: <code className="rounded bg-white px-1.5 py-0.5 font-mono">4100 2800 0000 1007</code> · Exp <code className="rounded bg-white px-1.5 py-0.5 font-mono">12/29</code> · CVV <code className="rounded bg-white px-1.5 py-0.5 font-mono">123</code> · OTP <code className="rounded bg-white px-1.5 py-0.5 font-mono">123456</code></div>
+      <div className="p-6 sm:p-8">
+        <dl className="divide-y divide-slate-100 text-sm">
+          {test.student?.name && (
+            <div className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+              <dt className="text-slate-500">Student</dt>
+              <dd className="font-semibold text-[#0B1E36]">{test.student.name}</dd>
             </div>
           )}
-        </>
-      )}
+          {test.student?.studentClass && (
+            <div className="flex items-center justify-between gap-4 py-2.5">
+              <dt className="text-slate-500">Class</dt>
+              <dd className="font-medium text-slate-900">{test.student.studentClass}</dd>
+            </div>
+          )}
+          {test.student?.subjects?.length ? (
+            <div className="flex items-center justify-between gap-4 py-2.5">
+              <dt className="text-slate-500">Subjects</dt>
+              <dd className="text-right font-medium text-slate-900">{test.student.subjects.join(', ')}</dd>
+            </div>
+          ) : null}
+          {test.student?.locality && (
+            <div className="flex items-center justify-between gap-4 py-2.5">
+              <dt className="text-slate-500">Locality</dt>
+              <dd className="font-medium text-slate-900">{test.student.locality}</dd>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-4 py-2.5 last:pb-0">
+            <dt className="text-slate-500">Payment Status</dt>
+            <dd>
+              <span
+                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${
+                  isPaid
+                    ? 'border-teal-200 bg-teal-50 text-teal-800'
+                    : isWaived
+                      ? 'border-sky-200 bg-sky-50 text-sky-800'
+                      : isCancelled
+                        ? 'border-slate-200 bg-slate-100 text-slate-700'
+                        : 'border-amber-200 bg-amber-50 text-amber-800'
+                }`}
+              >
+                {test.paymentStatus}
+              </span>
+            </dd>
+          </div>
+        </dl>
 
-      <p className="mt-4 text-center text-xs text-slate-500">
-        Powered by Razorpay · UPI, Cards, NetBanking &amp; Wallets accepted
-      </p>
+        {error && (
+          <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        {successMsg && (
+          <div className="mt-5 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
+            {successMsg}
+          </div>
+        )}
+
+        {isPaid ? (
+          <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50/70 p-4 text-sm text-teal-950">
+            <p className="font-semibold">Payment Received</p>
+            {test.paidAt && (
+              <p className="mt-1 text-teal-900">
+                Paid on {new Date(test.paidAt).toLocaleString('en-IN')}
+              </p>
+            )}
+            {test.paymentReference && (
+              <p className="mt-1 font-mono text-xs text-teal-900">Ref: {test.paymentReference}</p>
+            )}
+            <p className="mt-2 text-teal-900">
+              Our team will schedule your assessment test and share details on WhatsApp.
+            </p>
+          </div>
+        ) : isWaived ? (
+          <div className="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+            This assessment test fee has been waived by Wellfind Academic.
+          </div>
+        ) : isCancelled ? (
+          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+            This assessment test has been cancelled.
+          </div>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={handlePay}
+              disabled={paying}
+              className="mt-6 w-full cursor-pointer rounded-xl bg-[#35D0BA] px-5 py-3.5 text-base font-extrabold text-[#0B1E36] shadow-md shadow-teal-500/20 transition hover:bg-[#29B8A3] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {paying ? 'Opening Razorpay…' : `Pay ₹${test.fee} Securely`}
+            </button>
+            {test.gatewayMode === 'test' && (
+              <div className="mt-4 space-y-1.5 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-3.5 text-xs text-amber-950">
+                <div className="font-semibold">Razorpay Test Mode Credentials (Test Only)</div>
+                <div>UPI ID: <code className="rounded bg-white px-1.5 py-0.5 font-mono">success@razorpay</code></div>
+                <div>Domestic Visa: <code className="rounded bg-white px-1.5 py-0.5 font-mono">4100 2800 0000 1007</code> · Exp <code className="rounded bg-white px-1.5 py-0.5 font-mono">12/29</code> · CVV <code className="rounded bg-white px-1.5 py-0.5 font-mono">123</code> · OTP <code className="rounded bg-white px-1.5 py-0.5 font-mono">123456</code></div>
+              </div>
+            )}
+          </>
+        )}
+
+        <p className="mt-4 text-center text-xs text-slate-500">
+          Powered by Razorpay · UPI, Cards, NetBanking &amp; Wallets accepted
+        </p>
+      </div>
     </div>
   );
 }

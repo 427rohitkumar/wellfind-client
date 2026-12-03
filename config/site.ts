@@ -63,20 +63,15 @@ export const siteConfig: SiteConfig = {
   },
   navigation: [
     { title: "Home", href: "/" },
-    {
-      title: "Programs",
-      children: [
-        { title: "Kids", href: "/kids", description: "Nursery, LKG aur UKG" },
-        { title: "Classes", href: "/classes", description: "Class-wise home tuition" },
-        { title: "Assessment Test", href: "/assessment-test", description: "Bachche ka level jaanein" },
-      ],
-    },
+    { title: "Kids", href: "/kids" },
+    { title: "Classes", href: "/classes" },
+    { title: "Growth Checkup", href: "/student-growth-checkup" },
     { title: "Teacher", href: "/join-as-teacher" },
+    { title: "Contact", href: "/contact" },
     {
       title: "About",
       children: [
         { title: "About Us", href: "/about", description: "Wellfind ke baare mein" },
-        { title: "Contact", href: "/contact", description: "Humse baat karein" },
         { title: "Feedback", href: "/feedback", description: "Apni raay batayein" },
       ],
     },

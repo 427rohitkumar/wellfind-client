@@ -20,6 +20,7 @@ import {
   TIMING_OPTIONS,
   LOCALITY_OPTIONS,
   BUDGET_OPTIONS,
+  BOARD_OPTIONS,
 } from "./formSchema";
 
 interface FormStepRendererProps {
@@ -417,6 +418,52 @@ export function FormStepRenderer({
                   );
                 })}
               </div>
+            </div>
+
+            {/* Which Board (mandatory) */}
+            <div id="board" tabIndex={-1} className="mt-4 outline-none">
+              <label className="block text-xs font-bold text-[#101D36] uppercase tracking-wider mb-1.5">
+                Which Board <span className="text-red-500">*</span> <span className="text-[#53647D] lowercase font-normal">(select one)</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Which Board">
+                {BOARD_OPTIONS.map((board) => {
+                  const isSelected = formData.board === board;
+                  return (
+                    <button
+                      type="button"
+                      key={board}
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => onChange({ board })}
+                      className={`px-3 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                        isSelected
+                          ? "border-[#35D0BA] bg-[#EAF8F6] text-[#101D36] ring-2 ring-[#35D0BA]/30 shadow-xs"
+                          : "border-[#D7E2EE] bg-white text-[#344054] hover:bg-[#F4F8FC] hover:border-[#B8CCE0]"
+                      } ${errorField === "board" && !formData.board ? "border-red-400 bg-red-50/50" : ""}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>{board}</span>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#0F6F63] stroke-[3]" />}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              {errorField === "board" && (
+                <p className="text-xs text-red-600 font-semibold mt-1.5 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                  Please select your child&apos;s school board.
+                </p>
+              )}
+              {formData.board === "Other" && (
+                <input
+                  type="text"
+                  value={formData.customBoard || ""}
+                  onChange={(e) => onChange({ customBoard: e.target.value })}
+                  placeholder="Specify board name (optional)"
+                  className="mt-2 w-full rounded-xl border border-[#D7E2EE] bg-white px-3.5 py-2.5 text-sm text-[#101D36] placeholder-[#94A3B8] focus:border-[#35D0BA] focus:outline-none focus:ring-2 focus:ring-[#35D0BA]/20"
+                />
+              )}
             </div>
           </div>
         </div>
