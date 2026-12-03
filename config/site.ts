@@ -64,8 +64,13 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { title: "Home", href: "/" },
     { title: "Kids", href: "/kids" },
-    { title: "Classes", href: "/classes" },
-    { title: "Growth Checkup", href: "/student-growth-checkup" },
+    {
+      title: "Programs",
+      children: [
+        { title: "Classes", href: "/classes", description: "Class-wise home tuition" },
+        { title: "Growth Checkup", href: "/student-growth-checkup", description: "Bachche ka level jaanein" },
+      ],
+    },
     { title: "Teacher", href: "/join-as-teacher" },
     { title: "Contact", href: "/contact" },
     {
