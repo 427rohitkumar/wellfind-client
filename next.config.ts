@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteConfig } from "./config/site";
 import { getAllSeoSlugs } from "./data/seo-locations";
 
 const nextConfig: NextConfig = {
@@ -30,6 +31,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // wellfindkids.com is held for the brand only: every address on it goes to the Kids page.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(www\\.)?wellfindkids\\.com" }],
+        destination: `${siteConfig.url}/kids`,
+        permanent: true,
+      },
       // UKG moved from Academic classes to Wellfind Kids.
       { source: "/classes/ukg", destination: "/kids", permanent: true },
       {

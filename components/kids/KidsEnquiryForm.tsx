@@ -77,9 +77,33 @@ const EMPTY = {
   agreed: false,
 };
 
-export function KidsEnquiryForm() {
-  const [data, setData] = useState(EMPTY);
-  const [step, setStep] = useState(0);
+interface KidsEnquiryFormProps {
+  initialClass?: string;
+  initialLocality?: string;
+  /** Set when an academic form hands over after its own class step: this form then starts at "School". */
+  onBackToClass?: (studentClass: string) => void;
+  onClose?: () => void;
+}
+
+function getInitialData(initialClass: string, initialLocality: string): typeof EMPTY {
+  const listed = !initialLocality || LOCALITY_OPTIONS.includes(initialLocality);
+  return {
+    ...EMPTY,
+    studentClass: initialClass,
+    locality: listed ? initialLocality : OTHER_LOCALITY,
+    customLocality: listed ? "" : initialLocality,
+  };
+}
+
+export function KidsEnquiryForm({
+  initialClass = "",
+  initialLocality = "",
+  onBackToClass,
+  onClose,
+}: KidsEnquiryFormProps = {}) {
+  const [data, setData] = useState(() => getInitialData(initialClass, initialLocality));
+  const firstStep = onBackToClass ? 1 : 0;
+  const [step, setStep] = useState(firstStep);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -160,6 +184,11 @@ export function KidsEnquiryForm() {
         <p className="mt-2 text-[#344054]">
           {data.childName.trim()} ke liye aapki enquiry mil gayi hai. Hum aapse sampark karenge.
         </p>
+        {onClose && (
+          <button type="button" onClick={onClose} className="mt-6 inline-flex min-h-12 cursor-pointer items-center rounded-full bg-[#FF6B6B] px-6 font-extrabold text-[#101D36]">
+            Band karein
+          </button>
+        )}
       </div>
     );
   }
@@ -266,7 +295,8 @@ export function KidsEnquiryForm() {
           type="button"
           onClick={() => {
             setError("");
-            setStep(step - 1);
+            if (step === firstStep) onBackToClass?.(data.studentClass);
+            else setStep(step - 1);
           }}
           disabled={step === 0 || sending}
           className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 font-bold text-[#101D36] disabled:invisible"

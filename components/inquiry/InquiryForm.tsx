@@ -20,7 +20,8 @@ import {
   Send,
   User,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, isKidsClass } from "@/config/site";
+import { KidsEnquiryHandover } from "@/components/kids/KidsEnquiryHandover";
 import { submitStudentEnquiry } from "@/lib/api";
 import { trackTutorFormStep, trackTutorLeadSubmitted } from "@/lib/analytics";
 
@@ -148,6 +149,7 @@ export function InquiryForm({
   >("idle");
   const [submitErrorMessage, setSubmitErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [kidsMode, setKidsMode] = useState(false);
 
   const updateField = (field: keyof InquiryFormData, value: string) => {
     setFormData((previous) => ({ ...previous, [field]: value }));
@@ -256,6 +258,11 @@ export function InquiryForm({
       selectedClass: formData.studentClass,
       selectedLocality: formData.locality,
     });
+    // Nursery, LKG and UKG continue with the Wellfind Kids questions.
+    if (currentStep === 1 && isKidsClass(formData.studentClass)) {
+      setKidsMode(true);
+      return;
+    }
     if (currentStep < TOTAL_STEPS) moveToStep(currentStep + 1, "forward");
   };
 
@@ -386,6 +393,21 @@ export function InquiryForm({
         {errors[field]}
       </p>
     ) : null;
+
+  if (kidsMode) {
+    return (
+      <div id="inquiry-form-card" data-inquiry-form="true" data-no-modal="true" className={className}>
+        <KidsEnquiryHandover
+          studentClass={formData.studentClass}
+          initialLocality={formData.locality}
+          onBackToClass={(studentClass) => {
+            updateField("studentClass", studentClass);
+            setKidsMode(false);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div

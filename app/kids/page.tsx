@@ -70,6 +70,7 @@ const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Wellfind Kids",
+  brand: { "@type": "Brand", name: "Wellfind Kids", alternateName: "WellfindKids" },
   serviceType: "Play-based home learning for Nursery, LKG and UKG",
   audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Nursery, LKG and UKG children" },
   description: DESCRIPTION,

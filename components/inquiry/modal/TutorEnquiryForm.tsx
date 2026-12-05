@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CheckCircle2, MessageCircle, RotateCcw } from "lucide-react";
 import { FormProgressIndicator } from "./FormProgressIndicator";
 import { FormNavigation } from "./FormNavigation";
@@ -13,6 +13,8 @@ import {
 } from "./formSchema";
 import { submitTutorEnquiry, SubmissionResult } from "./enquiryService";
 import { Button } from "@/components/ui/Button";
+import { isKidsClass } from "@/config/site";
+import { KidsEnquiryHandover } from "@/components/kids/KidsEnquiryHandover";
 import { trackTutorFormStep, trackTutorLeadSubmitted } from "@/lib/analytics";
 
 interface TutorEnquiryFormProps {
@@ -21,6 +23,7 @@ interface TutorEnquiryFormProps {
   initialLocality?: string;
   inquiryIntent?: "tutor_only" | "test_and_tutor";
   preferredTestMode?: "digital" | "physical";
+  onKidsModeChange?: (kidsMode: boolean) => void;
 }
 
 export function TutorEnquiryForm({
@@ -29,6 +32,7 @@ export function TutorEnquiryForm({
   initialLocality = "",
   inquiryIntent = "tutor_only",
   preferredTestMode,
+  onKidsModeChange,
 }: TutorEnquiryFormProps) {
   const [formData, setFormData] = useState<TutorEnquiryFormData>({
     ...INITIAL_FORM_DATA,
@@ -42,6 +46,12 @@ export function TutorEnquiryForm({
   const [stepError, setStepError] = useState<{ field: string; message: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
+
+  const [kidsMode, setKidsMode] = useState(false);
+
+  useEffect(() => {
+    onKidsModeChange?.(kidsMode);
+  }, [kidsMode, onKidsModeChange]);
 
   const totalSteps = 6;
   const formContainerRef = useRef<HTMLDivElement>(null);
@@ -93,6 +103,11 @@ export function TutorEnquiryForm({
       selectedClass: formData.studentClass,
       selectedLocality: formData.locality,
     });
+    // Nursery, LKG and UKG continue with the Wellfind Kids questions.
+    if (currentStep === 1 && isKidsClass(formData.studentClass)) {
+      setKidsMode(true);
+      return;
+    }
     if (currentStep < totalSteps) {
       goToStep(currentStep + 1, "forward");
     }
@@ -246,6 +261,22 @@ export function TutorEnquiryForm({
           <RotateCcw className="w-3 h-3" />
           <span>Submit another inquiry</span>
         </button>
+      </div>
+    );
+  }
+
+  if (kidsMode) {
+    return (
+      <div className="w-full max-w-2xl mx-auto px-4 py-6 select-text">
+        <KidsEnquiryHandover
+          studentClass={formData.studentClass}
+          initialLocality={formData.locality}
+          onBackToClass={(studentClass) => {
+            handleFieldChange({ studentClass });
+            setKidsMode(false);
+          }}
+          onClose={onClose}
+        />
       </div>
     );
   }
