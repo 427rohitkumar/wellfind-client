@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Baby, Check, GraduationCap } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -13,6 +14,11 @@ const DIVISIONS = [
       "Our own learning kit: play, stories, colours and songs",
       "Pencil grip, first writing and good habits",
     ],
+    image: {
+      src: "/kids/moment-play.jpg",
+      alt: "Teacher Didi and a young child learning shapes and colours through play at home",
+      className: "object-cover",
+    },
     href: "/kids",
     cta: "Explore Wellfind Kids",
     icon: Baby,
@@ -28,6 +34,11 @@ const DIVISIONS = [
       "2-day demo, structured classes and weekly practice",
       "CBSE, ICSE and Bihar Board",
     ],
+    image: {
+      src: "/class-6-to-8.png",
+      alt: "Smiling school student holding books, ready for Class 1 to 10 home tuition",
+      className: "object-contain object-bottom pt-3",
+    },
     href: "/classes",
     cta: "Explore Academic Classes",
     icon: GraduationCap,
@@ -49,6 +60,15 @@ export function DivisionsSection() {
         <div className="grid gap-5 md:grid-cols-2">
           {DIVISIONS.map(({ icon: Icon, ...division }) => (
             <article key={division.name} className={`flex flex-col rounded-3xl border p-6 sm:p-8 ${division.card}`}>
+              <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl bg-white">
+                <Image
+                  src={division.image.src}
+                  alt={division.image.alt}
+                  fill
+                  sizes="(min-width: 1152px) 480px, (min-width: 768px) 45vw, 90vw"
+                  className={division.image.className}
+                />
+              </div>
               <div className="flex items-center gap-4">
                 <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${division.tile}`}>
                   <Icon className="h-7 w-7" aria-hidden="true" />
@@ -77,6 +97,7 @@ export function DivisionsSection() {
             </article>
           ))}
         </div>
+        <p className="mt-4 text-center text-xs text-[#53647D]">Images are illustrative.</p>
       </div>
     </section>
   );
