@@ -85,7 +85,7 @@ export default function HomePage() {
           buildVideoJsonLd({
             name: "Wellfind Growth Checkup | Diagnostic Student Assessment (Online ₹49 / Offline ₹99) | Wellfind Academic",
             description:
-              "Just like a doctor checks before prescribing, Wellfind Growth Checkup diagnoses your child's Academic basics, IQ, Creativity, and Focus before matching the right home tutor in Patna.",
+              "Just like a doctor checks before prescribing, Wellfind Growth Checkup checks your child's Academic basics, logical reasoning, Creativity, and Focus before matching the right home tutor in Patna.",
             thumbnailUrl: "https://i.ytimg.com/vi/Nf91NTCJ3_g/maxresdefault.jpg",
             uploadDate: "2026-12-02T00:00:00+05:30",
             contentUrl: "https://youtu.be/Nf91NTCJ3_g",

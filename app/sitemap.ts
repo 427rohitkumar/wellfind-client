@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/patna`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/student-growth-checkup`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/classes`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/study-material`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/join-as-teacher`, changeFrequency: "monthly", priority: 0.65 },

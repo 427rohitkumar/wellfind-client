@@ -25,6 +25,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 import { AssessmentFeedbackSection } from "@/components/assessment/AssessmentFeedbackSection";
 import { assessmentFaqs } from "@/content/faqs";
+import { IQ_SECTION_NOTE, IQ_SECTION_TAG } from "@/content/assessment";
 
 const fourPillars = [
   {
@@ -47,7 +48,7 @@ const fourPillars = [
   },
   {
     title: "IQ Level",
-    tag: "Logic & pattern speed",
+    tag: IQ_SECTION_TAG,
     questionStyle: "“What comes next & why?”",
     howItFinds: "Measures logical reasoning, sequences & problem speed.",
     icon: Brain,
@@ -225,6 +226,10 @@ export function AssessmentTestDetailView() {
               );
             })}
           </div>
+
+          <p className="mt-5 text-center text-xs text-[#53647D] leading-relaxed max-w-3xl mx-auto">
+            {IQ_SECTION_NOTE}
+          </p>
         </div>
       </section>
 

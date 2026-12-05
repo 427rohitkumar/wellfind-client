@@ -50,7 +50,7 @@ export const assessmentFaqs: FAQItem[] = [
   {
     question: "Why does the test include Creativity, IQ, and Mental Level questions?",
     answer:
-      "School marks alone do not show how a student learns. Two students with the same marks may need completely different teachers—one may need concept-building patience, while another needs faster logical challenges. Measuring all 4 dimensions helps us match the right teacher.",
+      "School marks alone do not show how a student learns. Two students with the same marks may need completely different teachers—one may need concept-building patience, while another needs faster logical challenges. Measuring all 4 dimensions helps us match the right teacher. The IQ Level part is Wellfind's own educational reasoning assessment (logic, patterns and problem solving), not a standardised psychological IQ test, and it does not give an IQ score or any diagnosis.",
   },
   {
     question: "How does this test help in finding the best-fit teacher?",

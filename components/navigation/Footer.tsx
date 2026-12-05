@@ -95,6 +95,14 @@ export function Footer() {
               </li>
               <li className="col-span-2">
                 <Link
+                  href="/study-material"
+                  className="text-slate-300 hover:text-[#35D0BA] transition-colors"
+                >
+                  Study Material: Notes &amp; Videos
+                </Link>
+              </li>
+              <li className="col-span-2">
+                <Link
                   href="/kids"
                   className="text-slate-300 hover:text-[#35D0BA] transition-colors"
                 >

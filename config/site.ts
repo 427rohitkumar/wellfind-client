@@ -83,6 +83,7 @@ export const siteConfig: SiteConfig = {
       children: [
         { title: "Academic Classes", href: "/classes", description: "Class 1 se 10 home tuition" },
         { title: "Growth Checkup", href: "/student-growth-checkup", description: "Bachche ka level jaanein" },
+        { title: "Study Material", href: "/study-material", description: "Class 1 se 10 notes aur videos" },
       ],
     },
     { title: "Teacher", href: "/join-as-teacher" },

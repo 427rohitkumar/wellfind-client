@@ -14,11 +14,12 @@ import {
 import { Button } from "@/components/ui/Button";
 import { AutoPlayYouTube3DPlayer } from "@/components/ui/AutoPlayYouTube3DPlayer";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
+import { IQ_SECTION_NOTE, IQ_SECTION_TAG } from "@/content/assessment";
 
 const pillars = [
   { title: "Academic", tag: "Concept basics", icon: BookOpen, tone: "bg-[#D7F6F1] text-[#0A4D45]" },
   { title: "Creativity", tag: "Thinking style", icon: Sparkles, tone: "bg-[#FEF3C7] text-[#92400E]" },
-  { title: "IQ Level", tag: "Logic & speed", icon: Brain, tone: "bg-[#E6EEFA] text-[#101D36]" },
+  { title: "IQ Level", tag: IQ_SECTION_TAG, icon: Brain, tone: "bg-[#E6EEFA] text-[#101D36]" },
   { title: "Mental Level", tag: "Focus & pace", icon: Compass, tone: "bg-[#FCE7F3] text-[#831843]" },
 ];
 
@@ -67,7 +68,7 @@ export function AssessmentTestSection() {
                         <p className="text-xs font-bold text-[#101D36] truncate">
                           {item.title}
                         </p>
-                        <p className="text-[11px] text-[#53647D] truncate">
+                        <p className="text-[11px] leading-snug text-[#53647D]">
                           {item.tag}
                         </p>
                       </div>
@@ -75,6 +76,9 @@ export function AssessmentTestSection() {
                   );
                 })}
               </div>
+              <p className="mt-2.5 w-full text-[11px] leading-relaxed text-[#53647D]">
+                {IQ_SECTION_NOTE}
+              </p>
             </div>
 
             {/* Right: Big Title + Emotion Line + Key Points + 2 Modes + Clean CTAs */}

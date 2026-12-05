@@ -191,3 +191,52 @@ body {
 body:has(#announcement-bar) {
   --announcement-h: 2.25rem;
 }
+
+/* Study notes: HTML written in the CRM editor */
+.study-note { color: #1f2a44; line-height: 1.75; overflow-wrap: anywhere; }
+.study-note h2 { font-size: 1.35rem; font-weight: 700; color: #101D36; margin: 1.6rem 0 .6rem; }
+.study-note h3 { font-size: 1.12rem; font-weight: 700; color: #101D36; margin: 1.3rem 0 .5rem; }
+.study-note h4 { font-weight: 700; color: #101D36; margin: 1rem 0 .35rem; }
+.study-note p { margin: 0 0 .85rem; }
+.study-note ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 .85rem; }
+.study-note ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 .85rem; }
+.study-note a { color: #0F766E; text-decoration: underline; }
+.study-note img { max-width: 100%; height: auto; border-radius: .5rem; margin: .5rem 0; }
+.study-note blockquote { margin: 0 0 1rem; padding: .65rem 1rem; border-left: 3px solid #35D0BA; background: #F0FDFA; }
+.study-note pre { white-space: pre-wrap; background: #101D36; color: #E2E8F0; padding: .85rem 1rem; border-radius: .6rem; margin: 0 0 1rem; font-size: .86em; line-height: 1.6; }
+.study-note code { font-family: ui-monospace, Consolas, monospace; }
+.study-note :not(pre) > code { background: #F1F5F9; padding: .05rem .3rem; border-radius: .25rem; font-size: .9em; }
+.study-note p:empty::before { content: '\00a0'; }
+.study-note hr { border: 0; border-top: 2px solid #E2E8F0; margin: 1.25rem 0; }
+.study-note mark { color: inherit; padding: 0 .12em; border-radius: .2em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.study-note ul[data-type="taskList"] { list-style: none; padding-left: .15rem; }
+.study-note li[data-type="taskItem"] { display: flex; gap: .5rem; align-items: flex-start; }
+.study-note li[data-type="taskItem"]::before { content: '\2610'; }
+.study-note li[data-type="taskItem"][data-checked="true"]::before { content: '\2611'; }
+.study-note li p { margin-bottom: .3rem; }
+.study-note td p, .study-note th p { margin: 0; }
+.study-note img[data-size="small"] { width: 35%; min-width: min(220px, 100%); }
+.study-note img[data-size="medium"] { width: 60%; min-width: min(280px, 100%); }
+.study-note img[data-align="center"] { display: block; margin-left: auto; margin-right: auto; }
+.study-note img[data-align="right"] { display: block; margin-left: auto; }
+.study-note table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1rem; }
+.study-note td, .study-note th { border: 1px solid #CBD5E1; padding: .4rem .65rem; text-align: left; vertical-align: top; min-width: 3rem; }
+.study-note th { background: #F1F5F9; }
+
+.print-only { display: none; }
+
+/* Printing a study note: only the note, on plain paper */
+@media print {
+  .no-print, body:has(.study-print) > :not(main) { display: none !important; }
+  .print-only { display: inline; }
+  p.print-only { display: block; }
+  body:has(.study-print) { background: #fff; display: block; }
+  .study-print .study-sheet { border: 0; border-radius: 0; padding: 0; margin: 0; }
+  .study-note { color: #000; font-size: 11.5pt; line-height: 1.55; }
+  .study-note table { display: table; width: 100%; overflow: visible; }
+  .study-note pre { background: #fff; color: #000; border: 1px solid #bbb; }
+  .study-note h2, .study-note h3, .study-note h4 { break-after: avoid; }
+  .study-note img, .study-note tr, .study-note blockquote { break-inside: avoid; }
+}
+
+@page { margin: 15mm 13mm; }
