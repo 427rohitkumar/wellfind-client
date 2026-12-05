@@ -40,6 +40,8 @@ export interface SiteConfig {
     slug: string;
     href: string;
     category: "pre-primary" | "primary" | "middle" | "secondary";
+    /** Nursery to UKG are Wellfind Kids; Class 1 to 10 are Wellfind Academic. */
+    division: "kids" | "academic";
   }>;
 }
 
@@ -48,11 +50,11 @@ export const siteConfig: SiteConfig = {
   shortName: "Wellfind",
   tagline: "One-to-One Education, Managed by Wellfind",
   subTagline:
-    "UKG se Class 10 tak apne bachche ki class, subject aur location ke according suitable home tutor dhoondhein.",
+    "Nursery se Class 10 tak: chhote bachchon ke liye Wellfind Kids aur Class 1 se 10 ke liye Wellfind Academic, Patna mein.",
   description:
-    "One-to-One Home Education from UKG to Class 10. Teachers deliver the education, but Wellfind maintains the quality.",
+    "Managed one-to-one home learning in Patna: Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.wellfindacademic.com",
-  ogImage: "https://www.wellfindacademic.com/OG-Image.png",
+  ogImage: "https://www.wellfindacademic.com/OG-Image-v2.png",
   contact: {
     // Single source of truth for contact details (do not hardcode elsewhere).
     phone: CONTACT_PHONE_DISPLAY,
@@ -67,7 +69,7 @@ export const siteConfig: SiteConfig = {
     {
       title: "Programs",
       children: [
-        { title: "Classes", href: "/classes", description: "Class-wise home tuition" },
+        { title: "Academic Classes", href: "/classes", description: "Class 1 se 10 home tuition" },
         { title: "Growth Checkup", href: "/student-growth-checkup", description: "Bachche ka level jaanein" },
       ],
     },
@@ -168,19 +170,29 @@ export const siteConfig: SiteConfig = {
     },
   ],
   classes: [
-    { label: "UKG", slug: "ukg", href: "/classes/ukg", category: "pre-primary" },
-    { label: "Class 1", slug: "class-1", href: "/classes/class-1", category: "primary" },
-    { label: "Class 2", slug: "class-2", href: "/classes/class-2", category: "primary" },
-    { label: "Class 3", slug: "class-3", href: "/classes/class-3", category: "primary" },
-    { label: "Class 4", slug: "class-4", href: "/classes/class-4", category: "primary" },
-    { label: "Class 5", slug: "class-5", href: "/classes/class-5", category: "primary" },
-    { label: "Class 6", slug: "class-6", href: "/classes/class-6", category: "middle" },
-    { label: "Class 7", slug: "class-7", href: "/classes/class-7", category: "middle" },
-    { label: "Class 8", slug: "class-8", href: "/classes/class-8", category: "middle" },
-    { label: "Class 9", slug: "class-9", href: "/classes/class-9", category: "secondary" },
-    { label: "Class 10", slug: "class-10", href: "/classes/class-10", category: "secondary" },
+    { label: "Nursery", slug: "nursery", href: "/kids", category: "pre-primary", division: "kids" },
+    { label: "LKG", slug: "lkg", href: "/kids", category: "pre-primary", division: "kids" },
+    { label: "UKG", slug: "ukg", href: "/kids", category: "pre-primary", division: "kids" },
+    { label: "Class 1", slug: "class-1", href: "/classes/class-1", category: "primary", division: "academic" },
+    { label: "Class 2", slug: "class-2", href: "/classes/class-2", category: "primary", division: "academic" },
+    { label: "Class 3", slug: "class-3", href: "/classes/class-3", category: "primary", division: "academic" },
+    { label: "Class 4", slug: "class-4", href: "/classes/class-4", category: "primary", division: "academic" },
+    { label: "Class 5", slug: "class-5", href: "/classes/class-5", category: "primary", division: "academic" },
+    { label: "Class 6", slug: "class-6", href: "/classes/class-6", category: "middle", division: "academic" },
+    { label: "Class 7", slug: "class-7", href: "/classes/class-7", category: "middle", division: "academic" },
+    { label: "Class 8", slug: "class-8", href: "/classes/class-8", category: "middle", division: "academic" },
+    { label: "Class 9", slug: "class-9", href: "/classes/class-9", category: "secondary", division: "academic" },
+    { label: "Class 10", slug: "class-10", href: "/classes/class-10", category: "secondary", division: "academic" },
   ],
 };
+
+export const kidsClasses = siteConfig.classes.filter((item) => item.division === "kids");
+export const academicClasses = siteConfig.classes.filter((item) => item.division === "academic");
+
+/** Nursery, LKG and UKG belong to Wellfind Kids (same rule as the API). */
+export function isKidsClass(studentClass: string): boolean {
+  return /^(nursery|lkg|ukg)$/i.test(studentClass.trim());
+}
 
 export function getWhatsAppUrl(customMessage?: string): string | null {
   if (!siteConfig.contact.whatsapp) return null;

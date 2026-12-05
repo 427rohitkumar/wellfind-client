@@ -28,10 +28,10 @@ export const locationsData: Record<string, LocalityData> = {
     slug: "patna",
     name: "Patna",
     parentCity: "Patna",
-    metaTitle: "Home Tuition in Patna (UKG to Class 10) | Wellfind Academic",
+    metaTitle: "Home Tuition in Patna (Class 1 to 10) | Wellfind Academic",
     metaDescription:
-      "Looking for a home tutor in Patna? Wellfind Academic helps parents connect with suitable home tutors for UKG to Class 10 across Patna's primary residential areas.",
-    h1: "Home Tuition in Patna for UKG to Class 10",
+      "Looking for a home tutor in Patna? Wellfind Academic helps parents connect with suitable home tutors for Class 1 to 10 across Patna's primary residential areas.",
+    h1: "Home Tuition in Patna for Class 1 to 10",
     tagline:
       "Connect with suitable home tutors across Patna according to your child's class, board, and location.",
     neighborhoodOverview:
@@ -44,7 +44,7 @@ export const locationsData: Record<string, LocalityData> = {
       "English Grammar & Literature",
       "Social Science (History, Civics, Geography)",
       "Hindi & Sanskrit",
-      "All-Subject Foundation (UKG to Class 5)",
+      "All-Subject Foundation (Class 1 to 5)",
     ],
     keyNeighborhoods: [
       "Kankarbagh",
@@ -71,7 +71,7 @@ export const locationsData: Record<string, LocalityData> = {
       {
         question: "Which classes do you support across Patna?",
         answer:
-          "Wellfind Academic assists parents looking for home tutors from UKG through Class 10 across CBSE, ICSE, and State Board curricula.",
+          "Wellfind Academic assists parents looking for home tutors from Class 1 through Class 10 across CBSE, ICSE, and State Board curricula. Nursery, LKG and UKG come under Wellfind Kids.",
       },
       {
         question: "How does Wellfind Academic identify suitable tutors in Patna?",
@@ -109,7 +109,7 @@ export const locationsData: Record<string, LocalityData> = {
     parentCity: "Patna",
     metaTitle: "Home Tuition in Kankarbagh, Patna | Wellfind Academic",
     metaDescription:
-      "Looking for a home tutor in Kankarbagh, Patna? Share your child's class, subject and schedule requirements with Wellfind Academic for UKG to Class 10.",
+      "Looking for a home tutor in Kankarbagh, Patna? Share your child's class, subject and schedule requirements with Wellfind Academic for Class 1 to 10.",
     h1: "Looking for a Home Tutor in Kankarbagh, Patna?",
     tagline:
       "Experienced home tuition assistance across PC Colony, Lohia Nagar, Doctors Colony, and surrounding Kankarbagh sectors.",
@@ -153,7 +153,7 @@ export const locationsData: Record<string, LocalityData> = {
       {
         question: "Do you have tutors for primary classes in Kankarbagh?",
         answer:
-          "Yes, we support UKG through Class 5 for all-subject coaching, focusing on basic literacy, numeracy, and disciplined homework completion.",
+          "Yes, we support Class 1 through Class 5 for all-subject coaching, focusing on basic literacy, numeracy, and disciplined homework completion.",
       },
       {
         question: "How quickly can a tutor be arranged in Kankarbagh?",
@@ -176,7 +176,7 @@ export const locationsData: Record<string, LocalityData> = {
       "Danapur is an important historic satellite township and western sub-district contiguous with the Patna urban agglomeration along Bailey Road and the Khagaul corridor.",
     metaTitle: "Home Tuition in Danapur, Patna | Wellfind Academic",
     metaDescription:
-      "Need a home tutor in Danapur, Saguna Mor, or Khagaul Road? Wellfind Academic helps parents arrange suitable tutors for UKG to Class 10.",
+      "Need a home tutor in Danapur, Saguna Mor, or Khagaul Road? Wellfind Academic helps parents arrange suitable tutors for Class 1 to 10.",
     h1: "Home Tuition in Danapur & Saguna Mor, Patna",
     tagline:
       "Reliable home tutoring for school students in Danapur Cantt, Saguna Mor, RPS Mor, and Khagaul Road.",
@@ -241,7 +241,7 @@ export const locationsData: Record<string, LocalityData> = {
     parentCity: "Patna",
     metaTitle: "Home Tuition in Boring Road, Patna | Wellfind Academic",
     metaDescription:
-      "Looking for a qualified home tutor in Boring Road, Patna? Wellfind Academic helps parents find suitable tutors for UKG to Class 10.",
+      "Looking for a qualified home tutor in Boring Road, Patna? Wellfind Academic helps parents find suitable tutors for Class 1 to 10.",
     h1: "Home Tuition in Boring Road, Patna",
     tagline:
       "Personalized, distraction-free home coaching along Boring Road, Canal Road, Sri Krishna Puri, and Anandpuri.",
@@ -306,7 +306,7 @@ export const locationsData: Record<string, LocalityData> = {
     parentCity: "Patna",
     metaTitle: "Home Tuition in Raja Bazar, Patna | Wellfind Academic",
     metaDescription:
-      "Find a reliable home tutor in Raja Bazar, Patna. Wellfind Academic connects parents with teachers for UKG to Class 10 across Bailey Road and Jagdeo Path.",
+      "Find a reliable home tutor in Raja Bazar, Patna. Wellfind Academic connects parents with teachers for Class 1 to 10 across Bailey Road and Jagdeo Path.",
     h1: "Home Tuition in Raja Bazar & Bailey Road, Patna",
     tagline:
       "Convenient, trustworthy home tuition for students in Raja Bazar, Jagdeo Path, Ashiana Mor, and Samanpura.",
@@ -319,7 +319,7 @@ export const locationsData: Record<string, LocalityData> = {
       "General Science & Biology/Chemistry/Physics",
       "English Reading, Writing & Grammar",
       "Social Sciences",
-      "All-Subject Primary Mentorship (UKG-Class 5)",
+      "All-Subject Primary Mentorship (Class 1-5)",
     ],
     keyNeighborhoods: [
       "Jagdeo Path",
@@ -350,7 +350,7 @@ export const locationsData: Record<string, LocalityData> = {
       {
         question: "Can we find female teachers for younger students in Raja Bazar?",
         answer:
-          "Parents often request female tutors for pre-primary and primary children. Where available, we prioritize matching your specific tutor profile preference.",
+          "Parents often request female tutors for primary children. Where available, we prioritize matching your specific tutor profile preference.",
       },
       {
         question: "How do you help monitor student progress?",
@@ -371,7 +371,7 @@ export const locationsData: Record<string, LocalityData> = {
     parentCity: "Patna",
     metaTitle: "Home Tuition in Hartali Mor, Patna | Wellfind Academic",
     metaDescription:
-      "Looking for a home tutor near Hartali Mor, Patna? Wellfind Academic helps families arrange personalized home tutoring for UKG to Class 10.",
+      "Looking for a home tutor near Hartali Mor, Patna? Wellfind Academic helps families arrange personalized home tutoring for Class 1 to 10.",
     h1: "Home Tuition near Hartali Mor, Patna",
     tagline:
       "Reliable home tutoring across Hartali Mor, Bailey Road central, Boring Canal Road link, and Secretariat vicinity.",

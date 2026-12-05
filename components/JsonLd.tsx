@@ -42,6 +42,17 @@ export function buildOrganizationJsonLd(): JsonLdObject {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_SCHEMA,
     priceRange: "₹₹",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Home learning divisions",
+      itemListElement: [
+        ["Wellfind Kids", "Play-based home learning for Nursery, LKG and UKG", "/kids"],
+        ["Wellfind Academic", "One-to-one home tuition for Class 1 to 10", "/classes"],
+      ].map(([name, description, path]) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, description, url: abs(path) },
+      })),
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: SEO_CITY,

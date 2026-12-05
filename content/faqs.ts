@@ -7,7 +7,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: "Which classes and boards does Wellfind Academic support?",
     answer:
-      "We help parents find home tutors for students from UKG through Class 10 across CBSE, ICSE, and Bihar State Board curricula. Support covers all primary subjects as well as specialized middle and secondary school subjects.",
+      "We work in two divisions. Wellfind Kids is play-based home learning for Nursery, LKG and UKG. Wellfind Academic is one-to-one home tuition for Class 1 to 10 across CBSE, ICSE, and Bihar State Board curricula.",
   },
   {
     question: "How do I request a home tutor for my child?",
@@ -60,7 +60,7 @@ export const assessmentFaqs: FAQItem[] = [
   {
     question: "Which classes can take this assessment test?",
     answer:
-      "Students from UKG to Class 10 across CBSE, ICSE, and Bihar State Board can take the assessment. Question difficulty and pattern are tailored to the student's current class.",
+      "Wellfind Academic students from Class 1 to 10 across CBSE, ICSE, and Bihar State Board can take the assessment. Question difficulty and pattern are tailored to the student's current class. Nursery, LKG and UKG (Wellfind Kids) do not have this test step.",
   },
 ];
 

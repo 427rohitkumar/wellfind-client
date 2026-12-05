@@ -11,7 +11,8 @@ import {
   Target,
 } from "lucide-react";
 import type { ClassData } from "@/content/classes";
-import { siteConfig } from "@/config/site";
+import { academicClasses, siteConfig } from "@/config/site";
+import { AcademicManagementSection } from "@/components/classes/AcademicManagementSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -138,6 +139,8 @@ export function ClassView({ data }: ClassViewProps) {
         </div>
       </section>
 
+      <AcademicManagementSection subject={data.name} />
+
       <section className="border-b border-[#D7E2EE] bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,.9fr)] lg:px-8">
           <div>
@@ -240,8 +243,8 @@ export function ClassView({ data }: ClassViewProps) {
               View all classes <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-11">
-            {siteConfig.classes.map((cls) => (
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-10">
+            {academicClasses.map((cls) => (
               <Link
                 key={cls.slug}
                 href={cls.href}
@@ -256,6 +259,12 @@ export function ClassView({ data }: ClassViewProps) {
               </Link>
             ))}
           </div>
+          <p className="mt-5 text-sm text-[#53647D]">
+            Nursery, LKG or UKG?{" "}
+            <Link href="/kids" className="font-bold text-[#0F6F63] underline">
+              See Wellfind Kids
+            </Link>
+          </p>
         </div>
       </section>
 

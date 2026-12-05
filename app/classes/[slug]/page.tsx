@@ -6,7 +6,6 @@ import { ClassView } from "@/components/classes/ClassView";
 import { siteConfig } from "@/config/site";
 
 const validClassSlugs = [
-  "ukg",
   "class-1",
   "class-2",
   "class-3",

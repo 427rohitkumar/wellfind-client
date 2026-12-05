@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "How to delete your Wellfind Academic account and personal data: delete from the Wellfind Academic app or send a request on this page. Learn what is deleted and what is kept.",
   alternates: { canonical: `${siteConfig.url}/delete-account` },
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Delete your account and data | Wellfind Academic",
     description: "Delete your Wellfind Academic account or request deletion of your personal data.",
     url: `${siteConfig.url}/delete-account`,

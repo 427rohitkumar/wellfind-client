@@ -1,7 +1,7 @@
 export interface ClassData {
   slug: string;
   name: string;
-  stage: "Pre-Primary" | "Primary" | "Middle School" | "Secondary";
+  stage: "Primary" | "Middle School" | "Secondary";
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -18,58 +18,6 @@ export interface ClassData {
 }
 
 export const classesData: Record<string, ClassData> = {
-  ukg: {
-    slug: "ukg",
-    name: "UKG (Upper Kindergarten)",
-    stage: "Pre-Primary",
-    metaTitle: "UKG Home Tuition in Patna | Wellfind Academic",
-    metaDescription:
-      "Find patient, caring home tutors for UKG in Patna. Build phonics, early numeracy, handwriting, and joyful learning habits at home with Wellfind Academic.",
-    h1: "Home Tuition for UKG Students in Patna",
-    summary:
-      "Upper Kindergarten is a foundational year where children transition from informal play to structured early literacy and numeracy. A patient home tutor helps your child develop confidence in reading, writing, and numbers in a gentle, encouraging environment.",
-    curriculumFocus:
-      "Phonics, two- and three-letter word blending, English & Hindi alphabet formation, number counting (1-100), simple addition/subtraction concepts, and conversational confidence.",
-    keySubjects: [
-      "English (Phonics, Sight Words & Reading)",
-      "Mathematics (Number Sense & Basic Shapes)",
-      "Hindi (Swar, Vyanjan & Word Formation)",
-      "General Awareness & Environmental Sensitivity",
-      "Handwriting & Fine Motor Skills",
-    ],
-    learningOutcomes: [
-      "Comfortable phonics decoding and beginner reading habits.",
-      "Clear number recognition, counting, and simple comparisons.",
-      "Proper pencil grip and neat letter formation.",
-      "Positive attitude towards daily learning routines.",
-    ],
-    parentConcernsAddressed: [
-      "Child easily gets distracted during homework.",
-      "Difficulty remembering letters or phonetic sounds.",
-      "Reluctance to write or slow handwriting.",
-      "Building a steady routine before entering Class 1.",
-    ],
-    teachingApproach:
-      "Interactive, patient, and activity-blended learning using flashcards, storytelling, and structured daily practice to keep young learners engaged without pressure.",
-    faqs: [
-      {
-        question: "How long should a tuition session be for a UKG child?",
-        answer:
-          "For UKG learners, 45 to 60 minutes per session is generally optimal to match their natural attention span and ensure learning remains joyful.",
-      },
-      {
-        question: "Do you have tutors specialized in early childhood instruction?",
-        answer:
-          "Yes, we recommend tutors with patience and experience in early childhood education who know how to engage young children gently.",
-      },
-      {
-        question: "Can the tutor assist with school worksheets and diary tasks?",
-        answer:
-          "Yes, tutors routinely guide children through their daily school worksheets and homework while reinforcing underlying concepts.",
-      },
-    ],
-  },
-
   "class-1": {
     slug: "class-1",
     name: "Class 1",

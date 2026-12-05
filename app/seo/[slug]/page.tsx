@@ -35,7 +35,7 @@ function buildPageMeta(parsed: ParsedSeoSlug) {
     const { name, slug } = parsed.data;
     return {
       title: `Home Tutor in ${name}, ${SEO_CITY} | Wellfind Academic`,
-      description: `Find verified one-to-one home tutors in ${name}, ${SEO_CITY} for UKG to Class 10 (CBSE, ICSE, Bihar Board). Managed tutor matching, demo class and follow-up by Wellfind Academic.`,
+      description: `Find verified one-to-one home tutors in ${name}, ${SEO_CITY} for Class 1 to 10 (CBSE, ICSE, Bihar Board). Managed tutor matching, demo class and follow-up by Wellfind Academic.`,
       path: getSeoLocalityPath(slug),
     };
   }

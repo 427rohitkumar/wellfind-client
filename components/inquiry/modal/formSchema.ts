@@ -41,7 +41,9 @@ export const INITIAL_FORM_DATA: TutorEnquiryFormData = {
 };
 
 export const CLASS_OPTIONS = [
-  { label: "UKG", category: "Pre-Primary" },
+  { label: "Nursery", category: "Wellfind Kids" },
+  { label: "LKG", category: "Wellfind Kids" },
+  { label: "UKG", category: "Wellfind Kids" },
   { label: "Class 1", category: "Primary" },
   { label: "Class 2", category: "Primary" },
   { label: "Class 3", category: "Primary" },

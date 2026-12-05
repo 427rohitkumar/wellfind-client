@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, kidsClasses, academicClasses } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { useTutorEnquiryModal } from "./modal/TutorEnquiryModalContext";
 
@@ -48,11 +48,18 @@ export function CompactInquiryEntry({
             onChange={(e) => setSelectedClass(e.target.value)}
             className="w-full px-3.5 py-3 rounded-lg border border-[#D7E2EE] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#35D0BA]/50 focus:border-[#35D0BA] text-[#344054]"
           >
-            <option value="">Student&apos;s Class (UKG–10)</option>
-            {siteConfig.classes.map((cls) => (
-              <option key={cls.slug} value={cls.label}>
-                {cls.label}
-              </option>
+            <option value="">Student&apos;s Class (Nursery–10)</option>
+            {[
+              { label: "Wellfind Kids", items: kidsClasses },
+              { label: "Wellfind Academic", items: academicClasses },
+            ].map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.items.map((cls) => (
+                  <option key={cls.slug} value={cls.label}>
+                    {cls.label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

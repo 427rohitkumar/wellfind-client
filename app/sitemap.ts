@@ -11,7 +11,7 @@ import {
 
 // Bump when page content meaningfully changes. A fixed date is more honest for
 // crawlers than "now", which would flag every URL as modified on every request.
-const LAST_UPDATED = new Date("2026-11-21");
+const LAST_UPDATED = new Date("2026-12-05");
 
 // URLs are emitted WITHOUT a trailing slash: proxy.ts 308-redirects trailing-slash
 // URLs, and canonical tags use the same slash-less form.
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const kidsPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/kids`, changeFrequency: "weekly", priority: 0.9, images: [`${baseUrl}/kids/og.jpg`] },
     { url: `${baseUrl}/kids/contact`, changeFrequency: "monthly", priority: 0.7 },
-  ].map((entry) => ({ ...(entry as MetadataRoute.Sitemap[number]), lastModified: new Date("2026-12-03") }));
+  ].map((entry) => ({ ...(entry as MetadataRoute.Sitemap[number]), lastModified: new Date("2026-12-05") }));
 
   // Programmatic locality pages: /home-tutor-in-[locality]-patna
   const seoLocalityPages: MetadataRoute.Sitemap = SEO_LOCALITIES.map((item) => ({

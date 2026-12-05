@@ -22,7 +22,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Wellfind Academic | Managed One-to-One Education",
+    default: "Home Tuition in Patna, Nursery to Class 10 | Wellfind Academic",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -30,7 +30,8 @@ export const metadata: Metadata = {
     "home tuition in Patna",
     "home tutor in Patna",
     "one-to-one education",
-    "UKG to Class 10 tuition",
+    "Class 1 to 10 home tuition Patna",
+    "Wellfind Kids",
     "managed home education",
     "Wellfind Academic",
   ],
@@ -50,25 +51,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    title: "Wellfind Academic | Managed One-to-One Education",
+    title: "Home Tuition in Patna, Nursery to Class 10 | Wellfind Academic",
     description:
-      "Quality-managed one-to-one home education for UKG to Class 10 in Patna. The right teacher, structured learning, and progress you can see.",
+      "Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10: managed one-to-one home learning in Patna.",
     siteName: siteConfig.name,
     images: [
       {
-        url: "https://www.wellfindacademic.com/OG-Image.png",
+        url: "https://www.wellfindacademic.com/OG-Image-v2.png",
         width: 1741,
         height: 908,
-        alt: "Wellfind Academic — managed one-to-one education for children from UKG to Class 10.",
+        alt: "Wellfind Kids (Nursery, LKG, UKG) and Wellfind Academic (Class 1 to 10): home learning in Patna.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wellfind Academic | Managed One-to-One Education",
-    description:
-      "Quality-managed one-to-one home education for UKG to Class 10 in Patna. The right teacher, structured learning, and progress you can see.",
-    images: ["https://www.wellfindacademic.com/OG-Image.png"],
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
   },
   icons: {
     icon: "/favicon.ico",

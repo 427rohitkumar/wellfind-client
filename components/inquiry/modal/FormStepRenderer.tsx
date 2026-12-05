@@ -1,5 +1,6 @@
 "use client";
 
+import { isKidsClass } from "@/config/site";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -103,6 +104,12 @@ export function FormStepRenderer({
               );
             })}
           </div>
+
+          {isKidsClass(formData.studentClass) && (
+            <p className="text-xs text-[#0F6F63] font-semibold mt-2.5">
+              Wellfind Kids: Nursery, LKG aur UKG ke liye entry test nahin hota.
+            </p>
+          )}
 
           {errorField === "studentClass" && (
             <p className="text-xs text-red-600 font-semibold mt-2.5 flex items-center gap-1.5">

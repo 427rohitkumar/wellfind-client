@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   BookOpen,
-  GraduationCap,
   UsersRound,
   ChartNoAxesCombined,
   FlaskConical,
@@ -14,7 +13,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-type AcademicTabId = "ukg" | "primary" | "middle" | "secondary";
+type AcademicTabId = "primary" | "middle" | "secondary";
 
 interface SubjectItem {
   name: string;
@@ -36,54 +35,6 @@ interface AcademicLevelContent {
 }
 
 const ACADEMIC_LEVELS: AcademicLevelContent[] = [
-  {
-    id: "ukg",
-    tabTitle: "UKG",
-    tabSubtitle: "Pre-Primary",
-    tabIcon: GraduationCap,
-    heading: "UKG – Key Learning Areas",
-    description:
-      "Build a strong foundation with fun and engaging learning in essential subjects.",
-    ageAppropriateText:
-      "Concepts designed to match the learning pace and understanding of UKG students.",
-    subjects: [
-      {
-        name: "English",
-        description: "Phonics, vocabulary, reading and writing basics.",
-        iconType: "book",
-        accent: "blue",
-        href: "/classes/ukg/",
-      },
-      {
-        name: "Mathematics",
-        description: "Numbers, counting, shapes and basic math concepts.",
-        iconType: "math",
-        accent: "mint",
-        href: "/classes/ukg/",
-      },
-      {
-        name: "Science",
-        description: "Explore the world with simple and fun concepts.",
-        iconType: "flask",
-        accent: "orange",
-        href: "/classes/ukg/",
-      },
-      {
-        name: "Hindi",
-        description: "Varnamala, words, reading and writing practice.",
-        iconType: "hindi",
-        accent: "purple",
-        href: "/classes/ukg/",
-      },
-      {
-        name: "Environmental Studies",
-        description: "Learn about our surroundings, nature and everyday life.",
-        iconType: "globe",
-        accent: "pink",
-        href: "/classes/ukg/",
-      },
-    ],
-  },
   {
     id: "primary",
     tabTitle: "Class 1 to 5",
@@ -332,7 +283,7 @@ function getAccentStyles(accent: SubjectItem["accent"]) {
 }
 
 export function SubjectsWeCoverSection() {
-  const [activeTab, setActiveTab] = useState<AcademicTabId>("ukg");
+  const [activeTab, setActiveTab] = useState<AcademicTabId>("primary");
 
   const currentLevel =
     ACADEMIC_LEVELS.find((l) => l.id === activeTab) || ACADEMIC_LEVELS[0];
@@ -501,10 +452,10 @@ export function SubjectsWeCoverSection() {
               {/* Decorative Illustration: Stacked Books, Stationery, and Plant */}
               <div className="mt-4 sm:mt-5 flex items-center justify-center">
                 <Image
-                  src="/books-plant-stationery.png"
+                  src="/books-plant-stationery-v2.png"
                   alt="Age-appropriate learning materials: books and stationery"
                   width={245}
-                  height={122}
+                  height={98}
                   className="w-full h-auto object-contain max-w-[240px] select-none pointer-events-none"
                 />
               </div>

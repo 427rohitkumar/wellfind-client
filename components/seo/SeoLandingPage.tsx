@@ -45,7 +45,6 @@ const HOW_IT_WORKS: Array<[string, string]> = [
 ];
 
 function classLinkLabel(slug: string): string {
-  if (slug === "ukg") return "UKG";
   return slug.replace("class-", "Class ");
 }
 
@@ -58,9 +57,9 @@ export function SeoLandingPage(props: SeoLandingPageProps) {
   const path = locality ? getSeoLocalityPath(slug) : getSeoClassPath(slug);
 
   const h1 = locality
-    ? `Verified Home Tutors in ${name}, ${SEO_CITY} (UKG to Class 10)`
+    ? `Verified Home Tutors in ${name}, ${SEO_CITY} (Class 1 to 10)`
     : classPage?.kind === "board"
-      ? `Verified ${name} Home Tutors in ${SEO_CITY} (UKG to Class 10)`
+      ? `Verified ${name} Home Tutors in ${SEO_CITY} (Class 1 to 10)`
       : `Verified ${classPage?.h1 ?? name} in ${SEO_CITY}`;
 
   const breadcrumbLabel = locality ? `Home Tutor in ${name}` : `${name} Home Tutor`;
@@ -200,6 +199,9 @@ export function SeoLandingPage(props: SeoLandingPageProps) {
                       {item.name} Home Tutor
                     </Link>
                   ))}
+                  <Link href="/kids" className={linkChip}>
+                    Wellfind Kids (Nursery, LKG, UKG)
+                  </Link>
                 </div>
               </div>
             </>

@@ -99,7 +99,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       "Kendriya Vidyalaya",
     ],
     localIntro:
-      "Kankarbagh is a large, densely settled colony area where many families look for reliable academic support beyond the school day. Wellfind Academic connects Kankarbagh parents with verified home tutors for UKG to Class 10, so your child gets focused one-to-one attention inside the home they already study in.",
+      "Kankarbagh is a large, densely settled colony area where many families look for reliable academic support beyond the school day. Wellfind Academic connects Kankarbagh parents with verified home tutors for Class 1 to 10, so your child gets focused one-to-one attention inside the home they already study in.",
     localFaqs: [
       {
         question: "Which parts of Kankarbagh do your home tutors cover?",
@@ -188,7 +188,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       {
         question: "Which subjects are available for Bailey Road students?",
         answer:
-          "Mathematics, Science, English, Hindi, Social Science, Sanskrit and Computer for UKG to Class 10, as well as all-subject support for younger classes.",
+          "Mathematics, Science, English, Hindi, Social Science, Sanskrit and Computer for Class 1 to 10, as well as all-subject support for younger classes.",
       },
     ],
     neighbors: ["boring-road", "patliputra", "rajapull", "kankarbagh"],
@@ -210,7 +210,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       "Loyola High School",
     ],
     localIntro:
-      "Patliputra Colony is a quieter, well-planned residential area where parents tend to prefer personal, home-based learning over crowded batches. Wellfind Academic matches Patliputra families with verified tutors for UKG to Class 10 and keeps the tutoring process managed and transparent from the first demo class onward.",
+      "Patliputra Colony is a quieter, well-planned residential area where parents tend to prefer personal, home-based learning over crowded batches. Wellfind Academic matches Patliputra families with verified tutors for Class 1 to 10 and keeps the tutoring process managed and transparent from the first demo class onward.",
     localFaqs: [
       {
         question: "Are tutors available inside Patliputra Colony and nearby blocks?",
@@ -223,7 +223,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
           "You can mention a tutor gender preference and any teaching-style needs in the enquiry form. We try to match them wherever availability allows.",
       },
       {
-        question: "Do you help with early classes like UKG to Class 3?",
+        question: "Do you help with early classes like Class 1 to Class 3?",
         answer:
           "Yes. Early-class tutors focus on reading, writing, basic mathematics and building study habits through patient, activity-based teaching.",
       },
@@ -284,7 +284,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       "Carmel High School",
     ],
     localIntro:
-      "Kadamkuan sits close to the old city and Gandhi Maidan, where lanes are narrow and travel for students can be tiring. Home tuition removes that stress, and Wellfind Academic helps Kadamkuan families find verified one-to-one tutors for UKG to Class 10 who can come to Nala Road, Sahityakar Colony and nearby areas.",
+      "Kadamkuan sits close to the old city and Gandhi Maidan, where lanes are narrow and travel for students can be tiring. Home tuition removes that stress, and Wellfind Academic helps Kadamkuan families find verified one-to-one tutors for Class 1 to 10 who can come to Nala Road, Sahityakar Colony and nearby areas.",
     localFaqs: [
       {
         question: "Can tutors reach narrow lanes around Nala Road and Sahityakar Colony?",
@@ -358,7 +358,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       "DAV Public School",
     ],
     localIntro:
-      "Phulwari Sharif is growing quickly along AIIMS Road, and many new families are still looking for trusted tutors nearby. Wellfind Academic helps Phulwari Sharif parents find verified one-to-one home tutors for UKG to Class 10, with managed matching, a demo class and follow-up instead of a one-off referral.",
+      "Phulwari Sharif is growing quickly along AIIMS Road, and many new families are still looking for trusted tutors nearby. Wellfind Academic helps Phulwari Sharif parents find verified one-to-one home tutors for Class 1 to 10, with managed matching, a demo class and follow-up instead of a one-off referral.",
     localFaqs: [
       {
         question: "Do you have tutors near AIIMS Patna Road?",
@@ -395,7 +395,7 @@ export const SEO_LOCALITIES: SeoLocality[] = [
       "Loyola High School",
     ],
     localIntro:
-      "Rajapull connects central Patna with the Bailey Road corridor, and parents here usually want convenient, time-efficient tuition. Wellfind Academic matches verified home tutors for Rajapull families across UKG to Class 10, so your child studies at home in a calm environment with a teacher chosen for their class and subjects.",
+      "Rajapull connects central Patna with the Bailey Road corridor, and parents here usually want convenient, time-efficient tuition. Wellfind Academic matches verified home tutors for Rajapull families across Class 1 to 10, so your child studies at home in a calm environment with a teacher chosen for their class and subjects.",
     localFaqs: [
       {
         question: "Is Rajapull covered by Wellfind home tutors?",
@@ -461,7 +461,7 @@ export const SEO_CLASS_PAGES: SeoClassPage[] = [
     kind: "board",
     h1: "CBSE Home Tutors",
     intro:
-      "CBSE follows the NCERT syllabus, with a strong focus on concept clarity, application-based questions and regular assessments. Wellfind Academic matches Patna parents with verified one-to-one tutors who teach strictly to the CBSE pattern from UKG to Class 10.",
+      "CBSE follows the NCERT syllabus, with a strong focus on concept clarity, application-based questions and regular assessments. Wellfind Academic matches Patna parents with verified one-to-one tutors who teach strictly to the CBSE pattern from Class 1 to 10.",
     focusPoints: [
       "NCERT-aligned lesson plans and chapter-wise revision",
       "Practice with CBSE-style sample papers and application questions",
@@ -515,7 +515,7 @@ export const SEO_CLASS_PAGES: SeoClassPage[] = [
       {
         question: "Is ICSE tuition available for primary classes too?",
         answer:
-          "Yes. We support UKG to Class 10 across boards, including ICSE-pattern schools, depending on tutor availability.",
+          "Yes. We support Class 1 to 10 across boards, including ICSE-pattern schools, depending on tutor availability. Nursery, LKG and UKG come under Wellfind Kids.",
       },
     ],
   },
@@ -650,19 +650,19 @@ export const SEO_CLASS_PAGES: SeoClassPage[] = [
     ],
   },
   {
-    slug: "primary-ukg-to-5",
-    name: "Primary (UKG to Class 5)",
+    slug: "primary-class-1-to-5",
+    name: "Primary (Class 1 to 5)",
     kind: "class",
-    h1: "Primary Home Tutors (UKG to Class 5)",
+    h1: "Primary Home Tutors (Class 1 to 5)",
     intro:
-      "Young learners need patience, encouragement and a gentle pace. Wellfind Academic matches Patna parents with verified home tutors for UKG to Class 5 who make reading, writing and basic Maths enjoyable and build the habits children need for later classes.",
+      "Young learners need patience, encouragement and a gentle pace. Wellfind Academic matches Patna parents with verified home tutors for Class 1 to 5 who make reading, writing and basic Maths enjoyable and build the habits children need for later classes.",
     focusPoints: [
       "Reading, writing and phonics for early learners",
       "Basic Maths, tables and number sense through simple activities",
       "Homework help and daily revision routines",
       "Regular feedback so parents stay informed",
     ],
-    relatedClassSlugs: ["ukg", "class-1", "class-3", "class-5"],
+    relatedClassSlugs: ["class-1", "class-3", "class-5"],
     faqs: [
       {
         question: "How long should a primary class tuition session be?",
@@ -670,9 +670,9 @@ export const SEO_CLASS_PAGES: SeoClassPage[] = [
           "Younger children usually do best with shorter sessions of about an hour, with short breaks. The tutor and parent agree on timing together.",
       },
       {
-        question: "Do you provide tutors for UKG?",
+        question: "What about Nursery, LKG and UKG?",
         answer:
-          "Yes. UKG tutors focus on alphabets, early reading, numbers and drawing skills through gentle, play-based teaching.",
+          "Nursery, LKG and UKG are handled by Wellfind Kids, our play-based home learning for younger children.",
       },
       {
         question: "Can parents be present during the session?",

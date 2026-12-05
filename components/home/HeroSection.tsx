@@ -18,7 +18,7 @@ export interface HeroSectionProps {
 
 export function HeroSection({
   title,
-  description = "Wellfind Academic provides managed one-to-one home education for students from UKG to Class 10.",
+  description = "Managed one-to-one home learning in Patna: Wellfind Kids for Nursery to UKG, Wellfind Academic for Class 1 to 10.",
   ctaText = "Find Your Tutor",
   ctaHref = "/contact/#inquire",
   secondaryCtaText = "Explore Classes",

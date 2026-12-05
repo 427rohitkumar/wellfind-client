@@ -33,10 +33,11 @@ import teachersHeroImg from "@/public/theachers-group-img.png";
 import progressMeetingImg from "@/public/Student-Progress-Meeting.png";
 
 export const metadata: Metadata = {
-  title: "About Wellfind Academic | Managed One-to-One Home Education in Patna",
+  title: { absolute: "About Wellfind Academic | Managed One-to-One Home Education in Patna" },
   description:
-    "Wellfind Academic provides managed one-to-one home education for students from UKG to Class 10 in Patna. The right teacher, structured learning, and progress you can see.",
+    "Wellfind Academic runs two divisions in Patna: Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10.",
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "About Wellfind Academic | Managed One-to-One Home Education in Patna",
     description:
       "Teachers deliver the education, but Wellfind maintains the quality. Learn about our structured approach to home tuition in Patna.",
@@ -172,7 +173,7 @@ const TEACHER_STANDARDS = [
   {
     title: "Subject & Class Level Suitability",
     description:
-      "Educators are aligned with their specific mastery—foundational literacy for UKG, general subjects for primary, or specialized Math and Science for secondary.",
+      "Educators are aligned with their specific mastery—Teacher Didi for Wellfind Kids, general subjects for primary, or specialized Math and Science for secondary.",
     icon: BookOpen,
   },
   {
@@ -203,16 +204,16 @@ const TEACHER_STANDARDS = [
 
 const STUDENT_STAGES = [
   {
-    level: "Pre-Primary",
-    classRange: "UKG",
-    focus: "Foundational Curiosity & Early Habits",
+    level: "Wellfind Kids",
+    classRange: "Nursery, LKG, UKG",
+    focus: "Play-Based Learning & Early Habits",
     description:
-      "Building early phonics, number sense, pencil grip, listening discipline, and gentle study habit formation in a stress-free home setting.",
+      "Play-based learning at home with Teacher Didi and our own learning kit: early letters and numbers, pencil grip, writing and good habits.",
     subjects: ["English Phonics", "Early Math", "Environmental Basics", "Hindi Varnamala"],
     accent: "border-[#35D0BA]/50 bg-[#F0FCF9]",
   },
   {
-    level: "Primary School",
+    level: "Academic · Primary",
     classRange: "Classes 1 to 5",
     focus: "Core Concept Clarity & Daily Discipline",
     description:
@@ -221,7 +222,7 @@ const STUDENT_STAGES = [
     accent: "border-[#60A5FA]/40 bg-[#F4F8FF]",
   },
   {
-    level: "Middle School",
+    level: "Academic · Middle",
     classRange: "Classes 6 to 8",
     focus: "Analytical Thinking & Subject Depth",
     description:
@@ -230,7 +231,7 @@ const STUDENT_STAGES = [
     accent: "border-[#F59E0B]/40 bg-[#FFFDF5]",
   },
   {
-    level: "Secondary School",
+    level: "Academic · Secondary",
     classRange: "Classes 9 & 10",
     focus: "Curriculum Rigor & Board Preparation",
     description:
@@ -296,7 +297,7 @@ export default function AboutPage() {
               {/* Supporting Copy */}
               <p className="text-base sm:text-lg text-[#53647D] leading-relaxed max-w-2xl font-normal">
                 Wellfind Academic provides managed one-to-one home education for students from
-                UKG to Class 10. We help families find suitable teachers and coordinate the learning
+                Nursery to Class 10, through Wellfind Kids and Wellfind Academic. We help families find suitable teachers and coordinate the learning
                 journey through structured academic support, regular communication, and progress tracking.
               </p>
 
@@ -339,7 +340,7 @@ export default function AboutPage() {
               {/* Quick Trust Highlights */}
               <div className="pt-3 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#53647D]">
                 <span className="flex items-center gap-1.5 font-medium text-[#101D36]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#00897B]" /> UKG to Class 10
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#00897B]" /> Nursery to Class 10
                 </span>
                 <span className="flex items-center gap-1.5 font-medium text-[#101D36]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#00897B]" /> CBSE · ICSE · State Board
@@ -788,7 +789,7 @@ export default function AboutPage() {
             </Badge>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#101D36] tracking-tight">
-              One-to-One Home Education from UKG to Class 10
+              Wellfind Kids and Wellfind Academic: Nursery to Class 10
             </h2>
 
             <p className="text-sm sm:text-base text-[#53647D] leading-relaxed">
@@ -840,6 +841,16 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+
+          <p className="mt-6 text-center text-sm text-[#53647D]">
+            <Link href="/kids" className="font-bold text-[#0F6F63] underline">
+              Wellfind Kids (Nursery, LKG, UKG)
+            </Link>
+            {" · "}
+            <Link href="/classes" className="font-bold text-[#0F6F63] underline">
+              Wellfind Academic (Class 1 to 10)
+            </Link>
+          </p>
 
           {/* Patna Localities Coverage Banner */}
           <div className="mt-12 max-w-5xl mx-auto p-6 rounded-3xl bg-[#F8FAFC] border border-[#D7E2EE]">
@@ -986,7 +997,7 @@ export default function AboutPage() {
               <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
                 <span>Managed One-to-One Home Education</span>
                 <span>·</span>
-                <span>UKG to Class 10 (CBSE, ICSE, State Boards)</span>
+                <span>Nursery to Class 10 (CBSE, ICSE, State Boards)</span>
                 <span>·</span>
                 <span>Across Residential Patna</span>
               </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import TutorFeedbackForm from '@/components/feedback/TutorFeedbackForm';
 
 export const metadata: Metadata = {
-  title: 'Parent & Student Feedback | Wellfind Academic',
+  title: 'Parent & Student Feedback',
   description: 'Share feedback or rating for your allocated Wellfind Academic home tutor using your Student ID or phone number.',
 };
 

@@ -344,7 +344,8 @@ export function TeacherApplicationForm() {
               <div className="relative">
                 <select id="teacher-classes" value={formData.classes} onChange={(event) => updateField("classes", event.target.value)} className={`${inputClass} appearance-none pr-10 ${!formData.classes ? "text-[#53647D]/70" : ""}`}>
                   <option value="">Select class level</option>
-                  <option value="UKG–Class 5">UKG–Class 5</option>
+                  <option value="Nursery–UKG">Nursery–UKG (Wellfind Kids)</option>
+                  <option value="Class 1–5">Class 1–5</option>
                   <option value="Class 6–8">Class 6–8</option>
                   <option value="Class 9–10">Class 9–10</option>
                   <option value="Multiple levels">Multiple levels</option>

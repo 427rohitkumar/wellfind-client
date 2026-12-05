@@ -15,7 +15,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TeacherApplicationForm } from "@/components/teacher/TeacherApplicationForm";
 
 export const metadata: Metadata = {
-  title: "Home Tutor & Teacher Job in Patna | Wellfind Academic",
+  title: "Home Tutor & Teacher Job in Patna",
   description:
     "Looking for a home tutor or teacher job in Patna? Join Wellfind Academic's teacher partner network for verified one-to-one home tuition opportunities across Patna.",
   keywords: [
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/join-as-teacher`,
   },
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Home Tutor & Teacher Job in Patna | Wellfind Academic",
     description:
       "Apply for Wellfind teacher jobs in Patna. Connect with verified one-to-one home tuition requirements across Patna.",
@@ -201,7 +202,7 @@ export default function JoinAsTeacherPage() {
               This is a teacher-side enquiry. It helps us understand your strengths, preferred classes and practical travel area before we coordinate any introduction.
             </p>
             <div className="mt-7 space-y-3">
-              {["UKG to Class 10 requirements", "Patna and surrounding localities", "Parent introduction before regular classes"].map((item) => (
+              {["Nursery to Class 10 requirements", "Patna and surrounding localities", "Parent introduction before regular classes"].map((item) => (
                 <div key={item} className="flex items-center gap-2.5 text-sm font-semibold text-[#344054]"><CheckCircle2 className="h-4 w-4 shrink-0 text-[#35D0BA]" />{item}</div>
               ))}
             </div>

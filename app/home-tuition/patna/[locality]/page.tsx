@@ -25,12 +25,13 @@ export async function generateMetadata({
   if (!data) return {};
 
   return {
-    title: data.metaTitle,
+    title: { absolute: data.metaTitle },
     description: data.metaDescription,
     alternates: {
       canonical: `${siteConfig.url}/patna/${slug}`,
     },
     openGraph: {
+      images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
       title: data.metaTitle,
       description: data.metaDescription,
       url: `${siteConfig.url}/patna/${slug}`,

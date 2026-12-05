@@ -5,16 +5,17 @@ import { AssessmentTestDetailView } from "@/components/assessment/AssessmentTest
 import { assessmentFaqs } from "@/content/faqs";
 
 export const metadata: Metadata = {
-  title: "Wellfind Student Growth Checkup (Online ₹49 / Offline ₹99) | Wellfind Academic",
+  title: "Wellfind Student Growth Checkup (Online ₹49 / Offline ₹99)",
   description:
     "Just like a doctor checks before prescribing, Wellfind Student Growth Checkup evaluates Academic, Creativity, IQ, and Mental Focus to match the best-fit home tutor in Patna.",
   alternates: {
     canonical: "https://www.wellfindacademic.com/student-growth-checkup",
   },
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Wellfind Student Growth Checkup | Diagnose First, Teach With Clarity",
     description:
-      "Online ₹49 & Offline ₹99 diagnostic student growth checkup covering Academic, Creativity, IQ, and Mental Focus for UKG to Class 10 students in Patna.",
+      "Online ₹49 & Offline ₹99 diagnostic student growth checkup covering Academic, Creativity, IQ, and Mental Focus for Class 1 to 10 students in Patna.",
     url: "https://www.wellfindacademic.com/student-growth-checkup",
     type: "website",
   },

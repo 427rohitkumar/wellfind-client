@@ -8,10 +8,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Wellfind Academic",
+  title: "Terms & Conditions",
   description:
     "Read the Wellfind Academic Terms & Conditions for parents, students and teachers using our home-tuition matching platform.",
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Terms & Conditions | Wellfind Academic",
     description:
       "The terms that apply when you use Wellfind Academic as a parent, student or teacher.",
@@ -25,7 +26,7 @@ const SECTIONS: Array<{ title: string; body: React.ReactNode }> = [
     body: (
       <p>
         Wellfind Academic is a managed one-to-one home-tuition platform for
-        students from UKG to Class 10. We connect families with teachers who
+        students from Nursery to Class 10. We connect families with teachers who
         have been reviewed by our team. These terms apply to everyone who uses
         our website, submits an enquiry or applies to teach with us.
       </p>

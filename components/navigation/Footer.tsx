@@ -26,7 +26,7 @@ export function Footer() {
               “{siteConfig.tagline}”
             </p>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
-              One-to-One Home Education from UKG to Class 10. Teachers deliver the education, but Wellfind maintains the quality.
+              Wellfind Kids for Nursery, LKG and UKG. Wellfind Academic for Class 1 to 10. Teachers deliver the education, but Wellfind maintains the quality.
             </p>
 
           </div>
@@ -79,7 +79,7 @@ export function Footer() {
                   href="/classes"
                   className="text-slate-300 hover:text-[#35D0BA] transition-colors"
                 >
-                  All Classes (UKG to 10)
+                  Academic: Class 1 to 10
                 </Link>
               </li>
               <li className="col-span-2">

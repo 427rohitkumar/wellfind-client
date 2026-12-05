@@ -14,6 +14,7 @@ import { WellfindOverviewVideoSection } from "@/components/home/WellfindOverview
 import { ManagedLearningJourneySection } from "@/components/home/ManagedLearningJourneySection";
 import { AssessmentTestSection } from "@/components/home/AssessmentTestSection";
 import { HeroSection } from "@/components/home/HeroSection";
+import { DivisionsSection } from "@/components/home/DivisionsSection";
 import { CampaignBannerSlider } from "@/components/home/CampaignBannerSlider";
 import { TrustMetricsSection } from "@/components/home/TrustMetricsSection";
 import { ProgressTrackingSection } from "@/components/home/ProgressTrackingSection";
@@ -24,15 +25,16 @@ import { TeacherNetworkPreviewSection } from "@/components/home/TeacherNetworkPr
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Wellfind Academic | Managed One-to-One Education",
+    absolute: "Home Tuition in Patna, Nursery to Class 10 | Wellfind Academic",
   },
   description:
-    "Find the right teacher for your child with Wellfind Academic. Quality-managed one-to-one home education for UKG to Class 10 in Patna, with structured learning and progress coordination.",
+    "Managed one-to-one home learning in Patna: Wellfind Kids for Nursery, LKG & UKG and Wellfind Academic for Class 1 to 10 (CBSE, ICSE, Bihar Board).",
   keywords: [
     "home tuition in Patna",
     "home tutor in Patna",
     "one-to-one education",
-    "UKG to Class 10 tuition",
+    "Class 1 to 10 home tuition Patna",
+    "Wellfind Kids",
     "managed home education",
     "Wellfind Academic",
   ],
@@ -43,25 +45,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://www.wellfindacademic.com/",
-    title: "Wellfind Academic | Managed One-to-One Education",
+    title: "Home Tuition in Patna, Nursery to Class 10 | Wellfind Academic",
     description:
-      "Quality-managed one-to-one home education for UKG to Class 10 in Patna. The right teacher, structured learning, and progress you can see.",
+      "Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10: managed one-to-one home learning in Patna.",
     siteName: "Wellfind Academic",
     images: [
       {
-        url: "https://www.wellfindacademic.com/OG-Image.png",
+        url: "https://www.wellfindacademic.com/OG-Image-v2.png",
         width: 1741,
         height: 908,
-        alt: "Wellfind Academic — managed one-to-one education for children from UKG to Class 10.",
+        alt: "Wellfind Kids (Nursery, LKG, UKG) and Wellfind Academic (Class 1 to 10): home learning in Patna.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wellfind Academic | Managed One-to-One Education",
+    title: "Home Tuition in Patna, Nursery to Class 10 | Wellfind Academic",
     description:
-      "Quality-managed one-to-one home education for UKG to Class 10 in Patna. The right teacher, structured learning, and progress you can see.",
-    images: ["https://www.wellfindacademic.com/OG-Image.png"],
+      "Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10: managed one-to-one home learning in Patna.",
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
   },
 };
 
@@ -72,9 +74,9 @@ export default function HomePage() {
         data={[
           buildFaqJsonLd(generalFaqs),
           buildVideoJsonLd({
-            name: "Home Tuition in Patna | Wellfind Academic (Wellfind Patna) | UKG to Class 10",
+            name: "Home Tuition in Patna | Wellfind Academic (Wellfind Patna)",
             description:
-              "Wellfind Academic offers managed one-to-one home tuition in Patna for UKG to Class 10. See how we evaluate teachers, match the right home tutor in Patna, and track every session.",
+              "Wellfind Academic offers managed one-to-one home tuition in Patna. See how we evaluate teachers, match the right home tutor in Patna, and track every session.",
             thumbnailUrl: "https://i.ytimg.com/vi/qfipP3Yv75Y/maxresdefault.jpg",
             uploadDate: "2026-11-30T00:00:00+05:30",
             contentUrl: "https://youtu.be/qfipP3Yv75Y",
@@ -94,6 +96,9 @@ export default function HomePage() {
 
       {/* SECTION 1: HERO (Pixel-Perfect Figma Reference Implementation) */}
       <HeroSection />
+
+      {/* SECTION 1A: THE TWO DIVISIONS */}
+      <DivisionsSection />
 
       {/* CAMPAIGN BANNER SLIDER (Board Exam 2027, Coding & AI, AI Video Editing) */}
       <CampaignBannerSlider />

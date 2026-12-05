@@ -26,6 +26,8 @@ import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/components/Json
 import {
   KIDS_WHATSAPP_MESSAGE,
   kidsFaqs,
+  kidsSteps,
+  ukgAreas,
   kidsOgImage,
   kidsPhotos,
   kidsVideo,
@@ -69,6 +71,7 @@ const serviceJsonLd = {
   "@type": "Service",
   name: "Wellfind Kids",
   serviceType: "Play-based home learning for Nursery, LKG and UKG",
+  audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Nursery, LKG and UKG children" },
   description: DESCRIPTION,
   url: `${siteConfig.url}/kids`,
   image: `${siteConfig.url}${kidsOgImage.url}`,
@@ -263,6 +266,21 @@ export default function WellfindKidsPage() {
         </ol>
       </section>
 
+      <section id="kids-manage" aria-labelledby="manage-title" className={`${section} bg-white`}>
+        <h2 id="manage-title" className={heading}>Nursery, LKG, UKG: hum kaise manage karte hain</h2>
+        <ol className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kidsSteps.map((step, i) => (
+            <li key={step.title} className="rounded-3xl bg-[#FFF9F0] p-6 text-center">
+              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE08A] text-lg font-extrabold text-[#101D36]">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 text-lg font-extrabold text-[#101D36]">{step.title}</h3>
+              <p className="mt-2 text-sm text-[#344054]">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section id="kids-video" aria-labelledby="video-title" className={`${section} bg-[#101D36]`}>
         <h2 id="video-title" className="text-center text-3xl font-extrabold text-white sm:text-4xl">
           Ek jhalak
@@ -321,6 +339,18 @@ export default function WellfindKidsPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="ukg" aria-labelledby="ukg-title" className={`${section} scroll-mt-20`}>
+        <h2 id="ukg-title" className={heading}>UKG: Class 1 ki taiyaari</h2>
+        <ul className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-2">
+          {ukgAreas.map((area) => (
+            <li key={area.subject} className="rounded-2xl bg-white p-5 shadow-sm sm:last:col-span-2">
+              <h3 className="font-extrabold text-[#101D36]">{area.subject}</h3>
+              <p className="mt-1 text-sm text-[#344054]">{area.detail}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="kids-habits" aria-labelledby="habits-title" className={section}>
@@ -383,7 +413,7 @@ export default function WellfindKidsPage() {
           <h2 id="cta-title" className={heading}>Padhai se pehla rishta, pyaar ka</h2>
           <KidsCta location="kids_final" />
           <p className="font-semibold text-[#101D36]">
-            Class 1 se 10?{" "}
+            Bachcha Class 1 se 10 mein hai?{" "}
             <Link href="/classes" className="underline">Wellfind Academic dekhein</Link>
           </p>
           <p className="text-xs text-[#344054]">Tasveerein sirf samjhane ke liye hain (illustrative images).</p>

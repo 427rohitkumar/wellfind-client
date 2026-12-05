@@ -15,7 +15,7 @@ import { siteConfig } from "@/config/site";
 const FEATURE_ITEMS = [
   {
     icon: BookOpen,
-    title: "UKG to Class 10",
+    title: "Class 1 to 10",
     subtitle: "Class-wise learning support",
   },
   {
@@ -50,7 +50,7 @@ export function ClassesHeroSection() {
         "@type": "ListItem",
         position: 2,
         name: "Classes",
-        item: `${siteConfig.url}/classes/`,
+        item: `${siteConfig.url}/classes`,
       },
     ],
   };
@@ -109,11 +109,16 @@ export function ClassesHeroSection() {
 
               {/* Main Heading */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[50px] font-black text-[#101D36] tracking-tight leading-[1.14]">
-                Home Tuition for UKG to <br className="hidden sm:inline" />
-                Class 10 <span className="text-[#00897B]">in Patna</span>
+                Home Tuition for Class 1 <br className="hidden sm:inline" />
+                to 10 <span className="text-[#00897B]">in Patna</span>
               </h1>
 
               {/* Description */}
+              <p className="mt-3 text-sm font-bold uppercase tracking-wider text-[#0F6F63]">
+                Wellfind Academic ·{" "}
+                <Link href="/kids" className="underline">Nursery, LKG, UKG: Wellfind Kids</Link>
+              </p>
+
               <p className="mt-4 sm:mt-5 text-base sm:text-lg lg:text-[18px] text-[#53647D] leading-relaxed max-w-[620px]">
                 We help parents find suitable home tutors for their child based
                 on class, subject, learning needs, location, and preferred
@@ -157,8 +162,8 @@ export function ClassesHeroSection() {
             <div className="lg:col-span-5 xl:col-span-6 relative flex items-center justify-center lg:justify-end">
               <div className="relative w-full max-w-[680px] lg:max-w-none flex items-center justify-center">
                 <Image
-                  src="/class-page-hero-section-image.png"
-                  alt="Home tuition for UKG to Class 10 in Patna"
+                  src="/class-page-hero-class-1-10.png"
+                  alt="Home tuition for Class 1 to 10 in Patna"
                   width={1644}
                   height={957}
                   priority

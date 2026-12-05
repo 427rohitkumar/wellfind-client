@@ -20,10 +20,11 @@ import { ContactFormWithParams } from "@/components/inquiry/ContactFormWithParam
 import { ContactHeroSection } from "@/components/contact/ContactHeroSection";
 
 export const metadata: Metadata = {
-  title: "Contact Wellfind Academic | Home Tuition Inquiries in Patna",
+  title: { absolute: "Contact Wellfind Academic | Home Tuition Inquiries in Patna" },
   description:
-    "Get in touch with Wellfind Academic to request a home tutor for UKG to Class 10 in Patna. Submit requirements online or connect via WhatsApp.",
+    "Get in touch with Wellfind Academic for Wellfind Kids (Nursery to UKG) or a Class 1 to 10 home tutor in Patna. Submit requirements online or connect via WhatsApp.",
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Contact Wellfind Academic | Home Tuition Inquiries in Patna",
     description:
       "Get in touch with Wellfind Academic to request a home tutor in Patna.",

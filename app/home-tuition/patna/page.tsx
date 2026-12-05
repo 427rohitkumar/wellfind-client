@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/patna`,
   },
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: locality.metaTitle,
     description: locality.metaDescription,
     url: `${siteConfig.url}/patna`,

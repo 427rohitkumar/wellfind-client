@@ -34,10 +34,14 @@ export default function NotFound() {
         <div className="pt-4 border-t border-[#D7E2EE] text-xs text-[#53647D]">
           Looking for a specific grade?{" "}
           <Link
-            href="/classes/"
+            href="/classes"
             className="text-[#101D36] font-semibold underline hover:text-[#0F6F63]"
           >
-            Browse UKG to Class 10
+            Browse Class 1 to 10
+          </Link>{" "}
+          or{" "}
+          <Link href="/kids" className="text-[#101D36] font-semibold underline hover:text-[#0F6F63]">
+            Wellfind Kids
           </Link>
         </div>
       </div>

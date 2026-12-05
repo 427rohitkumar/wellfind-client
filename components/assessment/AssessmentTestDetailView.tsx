@@ -69,7 +69,7 @@ const approvalSteps = [
   {
     step: "01",
     title: "Grade-Calibrated Design",
-    tag: "Tailored for UKG to Class 10 (CBSE, ICSE & State Board) — never one-size-fits-all.",
+    tag: "Tailored for Class 1 to 10 (CBSE, ICSE & State Board) — never one-size-fits-all.",
     icon: SlidersHorizontal,
   },
   {

@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // UKG moved from Academic classes to Wellfind Kids.
+      { source: "/classes/ukg", destination: "/kids", permanent: true },
+      {
+        source: "/primary-ukg-to-5-home-tutor-patna",
+        destination: "/primary-class-1-to-5-home-tutor-patna",
+        permanent: true,
+      },
       {
         source: "/assessment-test",
         destination: "/student-growth-checkup",

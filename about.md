@@ -2,7 +2,7 @@
 
 ## What Is This Project?
 
-**Wellfind Academic** is a Next.js 16 marketing and lead-generation website built for **home tuition tutoring services in Patna, Bihar, India**. It helps parents discover, evaluate, and inquire about qualified home tutors for their children — from UKG (Upper Kindergarten) through Class 10 — across CBSE, ICSE, and Bihar State Board curricula.
+**Wellfind Academic** is a Next.js 16 marketing and lead-generation website built for **home tuition tutoring services in Patna, Bihar, India**. It helps parents discover, evaluate, and inquire about qualified home tutors for their children — in two divisions, Wellfind Kids (Nursery, LKG, UKG) and Wellfind Academic (Class 1 to 10) — across CBSE, ICSE, and Bihar State Board curricula.
 
 The project is bootstrapped with `create-next-app` and uses:
 
@@ -32,7 +32,7 @@ Wellfind Academic simplifies the tutor discovery process by:
 ### Brand Positioning
 
 - **Tagline:** *"Apne Bachche Ke Liye, Sahi Teacher Chuniye."* (For Your Child, Choose the Right Teacher.)
-- **Sub-tagline:** Find a suitable home tutor for your child's class, subject, and location from UKG to Class 10.
+- **Sub-tagline:** Find a suitable home tutor for your child's class, subject, and location from Nursery to Class 10.
 - **Business model:** Marketing and lead-generation platform — not a tutoring marketplace, not a teacher-management application, and not a payment processing system.
 - **Primary market:** Patna, Bihar, India (service areas: Kankarbagh, Danapur, Boring Road, Raja Bazar, Hartali Mor, Patna Central)
 - **Target audience:** Parents and guardians looking for home tuition; secondary audience includes teachers interested in connecting with student requirements
@@ -41,7 +41,7 @@ Wellfind Academic simplifies the tutor discovery process by:
 
 1. **Homepage** — Hero section, How It Works (4-step journey), Trust Metrics, Patna service locations, Progress Tracking, Teachers section, FAQs, and an embedded inquiry form
 2. **About Page** — Mission, philosophy, service areas, boards served, and direct inquiry/ WhatsApp CTA
-3. **Class Pages** (UKG–Class 10) — Board-specific curriculum focus, key subjects, learning outcomes, and teaching approach for each grade
+3. **Wellfind Kids** (`/kids`: Nursery, LKG, UKG) and **Class Pages** (Class 1–10) — Board-specific curriculum focus, key subjects, learning outcomes, and teaching approach for each grade
 4. **Locality Pages** — Local SEO–optimized pages for Kankarbagh, Danapur, Boring Road, Raja Bazar, and Hartali Mor with neighborhood context and landmarks
 5. **Contact Page** — Inquiry form with WhatsApp and phone CTA integration
 6. **Inquiry System** — Multi-step tutor enquiry form with validation, progress tracking, and modal-based submission

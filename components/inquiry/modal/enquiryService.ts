@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site";
+import { siteConfig, isKidsClass } from "@/config/site";
 import { TutorEnquiryFormData } from "./formSchema";
 import { submitStudentEnquiry } from "@/lib/api";
 
@@ -84,8 +84,9 @@ export async function submitTutorEnquiry(
     budgetRange: data.budgetRange,
     additionalNotes: combinedNotes || undefined,
     agreedToPolicy: true,
-    inquiryIntent: options?.inquiryIntent || "tutor_only",
-    preferredTestMode: options?.preferredTestMode,
+    // Wellfind Kids (Nursery, LKG, UKG) has no assessment test step in the CRM.
+    inquiryIntent: isKidsClass(data.studentClass) ? "tutor_only" : options?.inquiryIntent || "tutor_only",
+    preferredTestMode: isKidsClass(data.studentClass) ? undefined : options?.preferredTestMode,
   });
 
   if (res.success) {

@@ -10,7 +10,7 @@ import {
   Building,
 } from "lucide-react";
 import { LocalityData } from "@/content/locations";
-import { siteConfig } from "@/config/site";
+import { academicClasses, siteConfig } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -234,11 +234,11 @@ export function LocalityView({ data }: LocalityViewProps) {
           <SectionHeading
             eyebrow="Curriculum Options"
             title={`Classes Available in ${data.name}`}
-            description="We support students from UKG to Class 10 across CBSE, ICSE, and Bihar State Board schools."
+            description="Wellfind Academic covers Class 1 to 10 across CBSE, ICSE, and Bihar State Board schools. Nursery, LKG and UKG come under Wellfind Kids."
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {siteConfig.classes.map((cls) => (
+            {[...academicClasses, { slug: "kids", href: "/kids", label: "Wellfind Kids", category: "Nursery–UKG" }].map((cls) => (
               <Link
                 key={cls.slug}
                 href={cls.href}

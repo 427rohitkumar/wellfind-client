@@ -8,10 +8,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Wellfind Academic",
+  title: "Privacy Policy",
   description:
     "Read the Wellfind Academic Privacy Policy. Learn how we handle parent inquiry information responsibly, minimize data collection, and protect family privacy.",
   openGraph: {
+    images: ["https://www.wellfindacademic.com/OG-Image-v2.png"],
     title: "Privacy Policy | Wellfind Academic",
     description:
       "Learn how Wellfind Academic handles parent and student inquiry data responsibly.",
@@ -63,7 +64,7 @@ export default function PrivacyPolicyPage() {
               <ul className="list-disc pl-5 space-y-1.5 text-[#53647D]">
                 <li>Parent or guardian name.</li>
                 <li>Contact phone number (for WhatsApp or voice communication).</li>
-                <li>Student&apos;s academic grade (UKG to Class 10).</li>
+                <li>Student&apos;s academic grade (Nursery to Class 10).</li>
                 <li>Preferred locality or neighborhood in Patna.</li>
                 <li>Subject(s) requiring academic support.</li>
                 <li>Optional notes, preferred session days, or timing preferences.</li>

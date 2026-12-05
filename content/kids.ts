@@ -35,6 +35,23 @@ export const kidsOgImage = {
 export const KIDS_WHATSAPP_MESSAGE =
   "Namaste! Mujhe Wellfind Kids (Nursery / LKG / UKG) ke baare mein jaankari chahiye.";
 
+/** How a Wellfind Kids enquiry is handled (no assessment test step for these classes). */
+export const kidsSteps = [
+  { title: "Aap batayein", text: "Form, WhatsApp ya phone se bachche ki class (Nursery, LKG ya UKG) aur apna area." },
+  { title: "Hum baat karte hain", text: "Hamari team aapse sampark karke zaroorat aur sahi time samajhti hai." },
+  { title: "Koi entry test nahin", text: "Chhote bachchon ke liye assessment test ka step nahin hota." },
+  { title: "Teacher Didi ghar par", text: "Teacher Didi aapke ghar par, hamari learning kit ke saath sikhati hain." },
+];
+
+/** UKG learning areas (the content of the earlier /classes/ukg page). */
+export const ukgAreas = [
+  { subject: "English", detail: "Phonics, do aur teen akshar ke shabd, sight words aur reading" },
+  { subject: "Maths", detail: "1 se 100 tak ginti, number sense, aakar, aasaan jod aur ghatav" },
+  { subject: "Hindi", detail: "Swar, vyanjan aur shabd banana" },
+  { subject: "Aas-paas ki duniya", detail: "General awareness aur paryavaran ki samajh" },
+  { subject: "Likhawat", detail: "Pencil pakadna, akshar banana aur fine motor skills" },
+];
+
 export const kidsFaqs = [
   {
     question: "Wellfind Kids kis class ke bachchon ke liye hai?",
@@ -48,6 +65,18 @@ export const kidsFaqs = [
     question: "Bachchon ko kaise sikhaya jata hai?",
     answer:
       "Khel, kahani, rang aur gaano ke saath, hamari learning kit se. Teacher Didi pencil pakadna aur likhna bhi sikhati hain.",
+  },
+  {
+    question: "Kya Nursery, LKG ya UKG ke liye entry test hota hai?",
+    answer: "Nahin. Wellfind Kids mein assessment test ka step nahin hai.",
+  },
+  {
+    question: "UKG ke bachche ki class kitni der ki honi chahiye?",
+    answer: "Aam taur par 45 se 60 minute, taaki bachche ka dhyan bana rahe aur seekhna mazedaar rahe.",
+  },
+  {
+    question: "Kya school ke worksheet aur diary ke kaam mein madad milti hai?",
+    answer: "Haan, school ke worksheet aur homework mein teacher saath dete hain.",
   },
   {
     question: "Shuru kaise karein?",

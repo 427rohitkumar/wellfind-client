@@ -515,7 +515,7 @@ export function InquiryForm({
                     const selected = formData.studentClass === item.label;
                     return (
                       <button type="button" key={item.slug} aria-pressed={selected} onClick={() => updateField("studentClass", item.label)} className={`flex min-h-[62px] items-center justify-between rounded-xl border p-3 text-left transition-all ${selected ? "border-[#35D0BA] bg-[#EAF8F6] text-[#101D36] ring-2 ring-[#35D0BA]/25" : "border-[#D7E2EE] bg-white text-[#344054] hover:border-[#B8CCE0] hover:bg-[#F4F8FC]"}`}>
-                        <span><span className="block text-sm font-bold">{item.label}</span><span className="mt-0.5 block text-[10px] font-medium text-[#53647D]">{item.category.replace("-", " ")}</span></span>
+                        <span><span className="block text-sm font-bold">{item.label}</span><span className="mt-0.5 block text-[10px] font-medium text-[#53647D]">{item.division === "kids" ? "Wellfind Kids" : item.category}</span></span>
                         {selected && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#35D0BA]"><Check className="h-3 w-3 text-[#101D36]" strokeWidth={3} /></span>}
                       </button>
                     );

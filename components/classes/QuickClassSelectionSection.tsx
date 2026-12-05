@@ -23,23 +23,6 @@ interface ClassCardData {
 
 const CLASS_CARDS: ClassCardData[] = [
   {
-    badge: "Pre-Primary",
-    badgeBg: "bg-[#C7F1EB]",
-    badgeText: "text-[#0B7C6E]",
-    heading: "UKG",
-    description: "Foundational learning with phonics, early numbers and more.",
-    image: "/UKG.png",
-    imageWidth: 740,
-    imageHeight: 532,
-    footerLink: "View UKG Details",
-    href: "/classes/ukg/",
-    upperBg: "bg-[#E3F7F4]",
-    arrowCircleBg: "bg-[#D7F6F4]",
-    arrowIconColor: "text-[#00897B]",
-    hoverBorder: "hover:border-[#00897B]/50",
-    footerHoverText: "group-hover:text-[#00897B]",
-  },
-  {
     badge: "Primary School",
     badgeBg: "bg-[#CBE3FD]",
     badgeText: "text-[#1A6FC4]",
@@ -49,7 +32,7 @@ const CLASS_CARDS: ClassCardData[] = [
     imageWidth: 615,
     imageHeight: 527,
     footerLink: "View Classes 1 to 5",
-    href: "/classes/class-1/",
+    href: "/classes/class-1",
     upperBg: "bg-[#E4F1FE]",
     arrowCircleBg: "bg-[#DCECFE]",
     arrowIconColor: "text-[#1A6FC4]",
@@ -66,7 +49,7 @@ const CLASS_CARDS: ClassCardData[] = [
     imageWidth: 681,
     imageHeight: 502,
     footerLink: "View Classes 6 to 8",
-    href: "/classes/class-6/",
+    href: "/classes/class-6",
     upperBg: "bg-[#FFF0E4]",
     arrowCircleBg: "bg-[#FFE8D6]",
     arrowIconColor: "text-[#C76200]",
@@ -83,7 +66,7 @@ const CLASS_CARDS: ClassCardData[] = [
     imageWidth: 638,
     imageHeight: 499,
     footerLink: "View Classes 9 to 10",
-    href: "/classes/class-9/",
+    href: "/classes/class-9",
     upperBg: "bg-[#F1EDFE]",
     arrowCircleBg: "bg-[#ECE4FE]",
     arrowIconColor: "text-[#6C47C8]",
@@ -111,7 +94,7 @@ export function QuickClassSelectionSection() {
 
           {/* Title */}
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#101D36] tracking-tight leading-[1.16]">
-            Find Tutors by Class
+            Wellfind Academic: Find Tutors by Class
           </h2>
 
           {/* Subtitle */}
@@ -123,7 +106,7 @@ export function QuickClassSelectionSection() {
         {/* ======================================================== */}
         {/* FOUR CLASS SELECTION CARDS */}
         {/* ======================================================== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-10 sm:mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10 sm:mt-12">
           {CLASS_CARDS.map((card) => (
             <Link
               key={card.heading}
@@ -182,6 +165,18 @@ export function QuickClassSelectionSection() {
             </Link>
           ))}
         </div>
+
+        <Link
+          href="/kids"
+          className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-[#F5D36B] bg-[#FFF4CC] px-5 py-4 text-center transition-shadow hover:shadow-md sm:flex-row sm:text-left"
+        >
+          <span className="text-sm sm:text-base font-semibold text-[#101D36]">
+            <strong className="font-black">Nursery, LKG or UKG?</strong> Our younger learners are with Wellfind Kids: play-based learning at home.
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-[#101D36]">
+            Explore Wellfind Kids <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
     </section>
   );
