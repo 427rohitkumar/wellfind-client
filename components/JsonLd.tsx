@@ -34,6 +34,14 @@ export function buildOrganizationJsonLd(): JsonLdObject {
     "@type": ["EducationalOrganization", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    alternateName: siteConfig.alternateNames,
+    brand: [
+      { "@type": "Brand", name: siteConfig.name },
+      { "@type": "Brand", name: "Wellfind Kids", url: abs("/kids") },
+    ],
+    ...(siteConfig.socialLinks.length
+      ? { sameAs: siteConfig.socialLinks.map((profile) => profile.url) }
+      : {}),
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.svg`,
     image: siteConfig.ogImage,
@@ -80,6 +88,20 @@ export function buildOrganizationJsonLd(): JsonLdObject {
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },
+  };
+}
+
+/** Tells search engines the site name, so "Wellfind" is read as a brand and not a typo. */
+export function buildWebSiteJsonLd(): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    alternateName: siteConfig.alternateNames,
+    url: siteConfig.url,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 }
 

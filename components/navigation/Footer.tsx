@@ -28,6 +28,17 @@ export function Footer() {
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-sm">
               Wellfind Kids for Nursery, LKG and UKG. Wellfind Academic for Class 1 to 10. Teachers deliver the education, but Wellfind maintains the quality.
             </p>
+            {siteConfig.socialLinks.length > 0 && (
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm" aria-label="Wellfind on social media">
+                {siteConfig.socialLinks.map((profile) => (
+                  <li key={profile.url}>
+                    <a href={profile.url} target="_blank" rel="me noopener noreferrer" className="font-semibold text-slate-300 hover:text-[#35D0BA] transition-colors">
+                      {profile.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
 
           </div>
 

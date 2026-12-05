@@ -14,6 +14,10 @@ export interface SiteConfig {
   subTagline: string;
   description: string;
   url: string;
+  /** Other names people use for the brand; sent to search engines. */
+  alternateNames: string[];
+  /** Official profiles only. They appear in the footer and in structured data once added. */
+  socialLinks: Array<{ label: string; url: string }>;
   ogImage: string;
   contact: {
     // Contact details are strictly environment-configured to avoid publishing unconfirmed contact details
@@ -54,6 +58,14 @@ export const siteConfig: SiteConfig = {
   description:
     "Managed one-to-one home learning in Patna: Wellfind Kids for Nursery, LKG and UKG, and Wellfind Academic for Class 1 to 10.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.wellfindacademic.com",
+  alternateNames: ["Wellfind", "WellfindAcademic"],
+  socialLinks: [
+    { label: "Instagram", url: "https://www.instagram.com/wellfindacademic" },
+    { label: "Facebook", url: "https://www.facebook.com/wellfindacademic" },
+    { label: "YouTube", url: "https://www.youtube.com/@wellfindacademic" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/wellfind-academic" },
+    { label: "Google", url: "https://share.google/VYLvjHyg0EhdJQbeX" },
+  ],
   ogImage: "https://www.wellfindacademic.com/OG-Image-v2.png",
   contact: {
     // Single source of truth for contact details (do not hardcode elsewhere).

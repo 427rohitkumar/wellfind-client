@@ -7,7 +7,7 @@ import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/navigation/Footer";
 import { siteConfig } from "@/config/site";
 import { TutorEnquiryModalProvider } from "@/components/inquiry/modal/TutorEnquiryModalContext";
-import { JsonLd, buildOrganizationJsonLd } from "@/components/JsonLd";
+import { JsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/components/JsonLd";
 import { WhatsAppClickTracker } from "@/components/analytics/WhatsAppClickTracker";
 
 // Google Tag Manager container. Override per environment with NEXT_PUBLIC_GTM_ID.
@@ -94,7 +94,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} font-sans h-full antialiased`}>
       <head>
-        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={[buildOrganizationJsonLd(), buildWebSiteJsonLd()]} />
       </head>
       <body className="min-h-full flex flex-col bg-[#EAF0F8] text-[#344054]">
         {GTM_ID && (
