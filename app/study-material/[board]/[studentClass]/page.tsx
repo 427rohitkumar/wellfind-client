@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LOAD_FAILED, NoteList, StudyMessage, StudyShell } from "@/components/study/StudyParts";
-import { classPath, getStudyList, STUDY_BOARDS, STUDY_CLASSES, type StudyItem } from "@/lib/study";
+import { classPath, getStudyList, STUDY_BOARDS, STUDY_CLASSES, subjectPath, type StudyItem } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
 type Params = Promise<{ board: string; studentClass: string }>;
@@ -43,7 +43,7 @@ async function Notes({ board, studentClass }: { board: string; studentClass: str
 
   const subjects = new Map<string, StudyItem[]>();
   for (const item of items) {
-    const key = item.subject.trim().toLowerCase();
+    const key = item.subjectSlug;
     subjects.set(key, [...(subjects.get(key) ?? []), item]);
   }
   const groups = [...subjects.entries()].sort(([a], [b]) => a.localeCompare(b));
@@ -61,7 +61,7 @@ async function Notes({ board, studentClass }: { board: string; studentClass: str
       )}
       {groups.map(([key, list], i) => (
         <section key={key} id={`subject-${i}`} className="scroll-mt-28">
-          <h2 className="text-xl font-bold text-[#101D36] mb-3">{list[0].subject}</h2>
+          <h2 className="text-xl font-bold text-[#101D36] mb-3"><Link href={subjectPath(board, studentClass, key)} className="hover:text-[#0F766E]">{list[0].subject}</Link></h2>
           <NoteList items={list} unit="Chapter" />
         </section>
       ))}

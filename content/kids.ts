@@ -18,8 +18,9 @@ export const kidsPhotos = {
   writeSelf: "/kids/write-self.jpg", // child writing on her own (4:3)
 };
 
-/** Put the shot video in `public/kids/` and set `src`; `poster` is its still frame. */
+/** Put the shot video in `public/kids/` and set `src`, or set `youtubeId`; `poster` is its still frame. */
 export const kidsVideo = {
+  youtubeId: "XjRogR7B-qE",
   src: "",
   poster: "/kids/video-poster.jpg",
 };

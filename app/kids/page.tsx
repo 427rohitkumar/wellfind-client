@@ -12,7 +12,6 @@ import {
   Palette,
   PencilLine,
   Phone,
-  Play,
   NotebookPen,
   PenTool,
   Shapes,
@@ -33,6 +32,7 @@ import {
   kidsVideo,
 } from "@/content/kids";
 import { KidsEnquiryForm } from "@/components/kids/KidsEnquiryForm";
+import { KidsVideoPlayer } from "@/components/kids/KidsVideoPlayer";
 
 const TITLE = "Wellfind Kids | Nursery, LKG & UKG Home Learning in Patna";
 const DESCRIPTION =
@@ -286,30 +286,11 @@ export default function WellfindKidsPage() {
         <h2 id="video-title" className="text-center text-3xl font-extrabold text-white sm:text-4xl">
           Ek jhalak
         </h2>
-        <div className="mx-auto mt-8 aspect-video max-w-4xl overflow-hidden rounded-3xl bg-[#1E3154] shadow-2xl">
-          {kidsVideo.src ? (
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={kidsVideo.poster || undefined}
-              aria-label="Wellfind Kids video"
-              className="h-full w-full object-cover"
-            >
-              <source src={kidsVideo.src} />
-            </video>
-          ) : (
-            <div className="relative flex h-full flex-col items-center justify-center gap-4 text-white">
-              {kidsVideo.poster && (
-                <Image src={kidsVideo.poster} alt="" fill sizes="(min-width: 1024px) 56rem, 100vw" className="object-cover brightness-50" />
-              )}
-              <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#FF6B6B]">
-                <Play className="h-9 w-9 fill-white" aria-hidden="true" />
-              </span>
-              <p className="relative font-bold">Video jald aa raha hai</p>
-            </div>
-          )}
-        </div>
+        <KidsVideoPlayer
+          youtubeId={kidsVideo.youtubeId}
+          src={kidsVideo.src}
+          poster={kidsVideo.poster}
+        />
       </section>
 
       <section id="kids-kit" aria-labelledby="kit-title" className={section}>
