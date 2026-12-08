@@ -591,3 +591,90 @@ export async function verifyPublicCoursePayment(
     data: body?.data,
   };
 }
+
+export interface TuitionHistoryItem {
+  paymentId: number;
+  billingMonth: string;
+  monthLabel: string;
+  amount: number;
+  status: 'created' | 'paid' | 'failed' | 'refunded';
+  method: string | null;
+  collectionChannel: string | null;
+  referenceNumber: string | null;
+  paidAt: string | null;
+  paymentToken: string | null;
+  invoiceNumber: string;
+  receiptNumber: string | null;
+}
+
+export interface PublicTuitionPayment {
+  paymentId: number;
+  status: 'created' | 'paid' | 'failed' | 'refunded';
+  amount: number;
+  currency: string;
+  billingMonth: string;
+  monthLabel: string;
+  invoiceNumber: string;
+  receiptNumber: string | null;
+  parentName: string | null;
+  studentName: string;
+  studentClass: string;
+  subject: string;
+  teacherName: string;
+  paidAt: string | null;
+  method: string | null;
+  collectionChannel: string | null;
+  collectedByName: string | null;
+  referenceNumber: string | null;
+  razorpayPaymentId: string | null;
+  gatewayConfigured: boolean;
+  keyId: string | null;
+  mode: string;
+  history: TuitionHistoryItem[];
+}
+
+export async function getPublicTuitionPayment(token: string): Promise<ApiResponse<PublicTuitionPayment>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/tuition-payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Loaded' : 'Tuition payment link not found or expired.'),
+    data: body?.data,
+  };
+}
+
+export async function createPublicTuitionPaymentOrder(token: string): Promise<ApiResponse<{
+  orderId: string;
+  amount: number;
+  currency: string;
+  keyId: string;
+  mode: string;
+}>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/tuition-payments/${encodeURIComponent(token)}/order`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Order created' : 'Could not initiate payment.'),
+    data: body?.data,
+  };
+}
+
+export async function verifyPublicTuitionPayment(
+  token: string,
+  payload: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string },
+): Promise<ApiResponse<{ status: string; paymentId: number; razorpayPaymentId: string; receiptNumber: string; paidAt: string }>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/tuition-payments/${encodeURIComponent(token)}/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => null);
+  return {
+    success: !!body?.success && res.ok,
+    message: body?.message || (res.ok ? 'Payment verified' : 'Payment verification failed.'),
+    data: body?.data,
+  };
+}
