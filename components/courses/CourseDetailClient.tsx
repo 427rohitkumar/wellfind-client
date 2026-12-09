@@ -75,8 +75,15 @@ export function CourseDetailClient({
   const [studentEmail, setStudentEmail] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
   const [studentCity, setStudentCity] = useState("");
+  const [selectedHybridArea, setSelectedHybridArea] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  const isHybridCourse = /Mode:\s*Hybrid/i.test(course.hardwareReq || "");
+  const hybridAreaMatch = (course.hardwareReq || "").match(/Area:\s*([^|]+)/i);
+  const allowedHybridArea = hybridAreaMatch ? hybridAreaMatch[1].trim() : "Patna (Specified Offline Area)";
+  const hybridOutside = isHybridCourse && selectedHybridArea === "__outside__";
+  const hybridBlocked = isHybridCourse && (!selectedHybridArea || hybridOutside);
 
   const embedUrl = getYoutubeEmbedUrl(course.introVideoUrl);
   const reg = Number(course.regularPrice ?? 0);
@@ -98,6 +105,14 @@ export function CourseDetailClient({
     setError("");
     if (!studentName.trim() || !studentEmail.trim() || !studentPhone.trim()) {
       setError("Please enter your full name, email, and phone number.");
+      return;
+    }
+    if (hybridBlocked) {
+      setError(
+        hybridOutside
+          ? `This Hybrid course is exclusively for students in ${allowedHybridArea}.`
+          : `Please confirm your area (${allowedHybridArea}) before enrolling in this Hybrid course.`
+      );
       return;
     }
     setSubmitting(true);
@@ -566,10 +581,44 @@ export function CourseDetailClient({
                 />
               </div>
 
+              {isHybridCourse && (
+                <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+                  <p className="font-bold">Hybrid Mode Disclaimer — Area Restricted</p>
+                  <p className="mt-0.5 text-amber-900">
+                    This Hybrid (Online + Offline) batch is exclusively for students in{" "}
+                    <span className="font-bold">{allowedHybridArea}</span>. Please select your area to continue:
+                  </p>
+                  <select
+                    required
+                    value={selectedHybridArea}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setSelectedHybridArea(val);
+                      if (val && val !== "__outside__" && !studentCity.trim()) {
+                        setStudentCity(val);
+                      }
+                    }}
+                    className="mt-2 h-9 w-full rounded-lg border border-amber-300 bg-white px-2.5 text-xs font-semibold text-[#101D36] outline-none focus:border-[#0F6F63]"
+                  >
+                    <option value="">-- Select your area --</option>
+                    <option value={allowedHybridArea}>Yes, I am in {allowedHybridArea}</option>
+                    <option value="__outside__">Outside {allowedHybridArea} / Other City</option>
+                  </select>
+                  {hybridOutside && (
+                    <p className="mt-2 font-semibold text-rose-700">
+                      Sorry, this Hybrid course is only available for {allowedHybridArea} students.{" "}
+                      <Link href="/courses" className="underline">
+                        Browse Fully Online Courses
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              )}
+
               <button
                 type="submit"
-                disabled={submitting}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#101D36] text-sm font-bold text-white shadow-sm transition hover:bg-[#1E3154] disabled:opacity-60"
+                disabled={submitting || hybridBlocked}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#101D36] text-sm font-bold text-white shadow-sm transition hover:bg-[#1E3154] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? (
                   <>
