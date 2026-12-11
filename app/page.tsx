@@ -2,7 +2,13 @@ import React from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { generalFaqs } from "@/content/faqs";
-import { JsonLd, buildFaqJsonLd, buildVideoJsonLd } from "@/components/JsonLd";
+import { googleReviews, googleReviewsSummary } from "@/content/googleReviews";
+import {
+  JsonLd,
+  buildFaqJsonLd,
+  buildReviewsJsonLd,
+  buildVideoJsonLd,
+} from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,6 +25,7 @@ import { CampaignBannerSlider } from "@/components/home/CampaignBannerSlider";
 import { TrustMetricsSection } from "@/components/home/TrustMetricsSection";
 import { ProgressTrackingSection } from "@/components/home/ProgressTrackingSection";
 import { PatnaLocationsSection } from "@/components/home/PatnaLocationsSection";
+import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
 import { TeachersSection } from "@/components/home/TeachersSection";
 import { TeacherProfileReviewSection } from "@/components/home/TeacherProfileReviewSection";
 import { TeacherNetworkPreviewSection } from "@/components/home/TeacherNetworkPreviewSection";
@@ -37,6 +44,9 @@ export const metadata: Metadata = {
     "Wellfind Kids",
     "managed home education",
     "Wellfind Academic",
+    "Wellfind Academic reviews",
+    "home tutor in Patna reviews",
+    "best home tuition in Patna",
   ],
   alternates: {
     canonical: "https://www.wellfindacademic.com/",
@@ -73,6 +83,7 @@ export default function HomePage() {
       <JsonLd
         data={[
           buildFaqJsonLd(generalFaqs),
+          buildReviewsJsonLd(googleReviews, googleReviewsSummary),
           buildVideoJsonLd({
             name: "Home Tuition in Patna | Wellfind Academic (Wellfind Patna)",
             description:
@@ -120,6 +131,9 @@ export default function HomePage() {
 
       {/* SECTION 5: PATNA LOCATIONS (Wellfind Teachers Active Across Patna) */}
       <PatnaLocationsSection />
+
+      {/* SECTION 5B: GOOGLE REVIEWS (Verified Parent & Student Feedback) */}
+      <GoogleReviewsSection />
 
       {/* SECTION 6: PROGRESS TRACKING (Academic Growth & Infographic Cards) */}
       <ProgressTrackingSection />

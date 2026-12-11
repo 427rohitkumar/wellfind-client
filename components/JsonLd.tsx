@@ -1,5 +1,9 @@
 import { siteConfig, CONTACT_EMAIL, CONTACT_PHONE_SCHEMA } from "@/config/site";
 import { SEO_LOCALITIES, SEO_CITY, type SeoFaq } from "@/data/seo-locations";
+import {
+  googleReviewsSummary,
+  type GoogleReview,
+} from "@/content/googleReviews";
 
 type JsonLdObject = Record<string, unknown>;
 
@@ -50,6 +54,13 @@ export function buildOrganizationJsonLd(): JsonLdObject {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_SCHEMA,
     priceRange: "₹₹",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: googleReviewsSummary.averageRating,
+      reviewCount: googleReviewsSummary.totalReviews,
+      bestRating: 5,
+      worstRating: 1,
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Home learning divisions",
@@ -179,5 +190,40 @@ export function buildVideoJsonLd(params: {
     contentUrl: params.contentUrl,
     embedUrl: params.embedUrl,
     publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+export function buildReviewsJsonLd(
+  reviews: GoogleReview[],
+  summary: { averageRating: number; totalReviews: number }
+): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: summary.averageRating,
+      reviewCount: summary.totalReviews,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: r.reviewerName,
+      },
+      datePublished: r.createTime.split("T")[0],
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: r.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      ...(r.comment ? { reviewBody: r.comment } : {}),
+    })),
   };
 }
