@@ -196,6 +196,12 @@ export function Footer() {
               Terms &amp; Conditions
             </Link>
             <Link
+              href="/verify/"
+              className="hover:text-white transition-colors"
+            >
+              Verify Certificate
+            </Link>
+            <Link
               href="/delete-account/"
               className="hover:text-white transition-colors"
             >

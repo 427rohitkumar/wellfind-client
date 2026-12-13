@@ -678,3 +678,23 @@ export async function verifyPublicTuitionPayment(
     data: body?.data,
   };
 }
+
+export interface CertificateVerification {
+  status: 'VALID' | 'REVOKED';
+  certificateId: string;
+  studentName: string;
+  courseName: string;
+  completionDate: string;
+  issueDate: string;
+  issuedBy: string;
+}
+
+/** Public certificate check. `data` is missing when no certificate has this ID. */
+export async function verifyCertificate(certificateId: string): Promise<ApiResponse<CertificateVerification>> {
+  const res = await fetch(`${API_BASE_URL}/api/public/certificates/verify/${encodeURIComponent(certificateId)}`, {
+    cache: 'no-store',
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok && res.status !== 404) throw new Error(body?.message || 'Verification is unavailable right now.');
+  return { success: !!body?.success && res.ok, message: body?.message || '', data: body?.data };
+}
