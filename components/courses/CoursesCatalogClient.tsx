@@ -13,7 +13,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { formatInr, type PublicSkillCourse } from "@/lib/courses";
+import { formatInr, resolveCourseMediaUrl, type PublicSkillCourse } from "@/lib/courses";
 
 interface CoursesCatalogClientProps {
   initialCourses: PublicSkillCourse[];
@@ -316,6 +316,7 @@ export function CoursesCatalogClient({
           ) : (
             <div className="grid gap-6 md:grid-cols-2">
               {filtered.map((course) => {
+                const thumbnailUrl = resolveCourseMediaUrl(course.thumbnail);
                 const reg = Number(course.regularPrice ?? 0);
                 const sale = Number(course.salePrice ?? 0);
                 const discount =
@@ -332,10 +333,10 @@ export function CoursesCatalogClient({
                       href={`/courses/${course.slug}`}
                       className="relative block aspect-video w-full overflow-hidden bg-[#101D36]"
                     >
-                      {course.thumbnail ? (
+                      {thumbnailUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={course.thumbnail}
+                          src={thumbnailUrl}
                           alt={course.title}
                           className="h-full w-full object-cover"
                         />

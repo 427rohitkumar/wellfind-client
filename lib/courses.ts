@@ -1,5 +1,14 @@
 import { API_BASE_URL } from "./api";
 
+export function resolveCourseMediaUrl(url?: string): string {
+  const raw = String(url || "").trim();
+  if (!raw) return "";
+  if (/^(https?:)?\/\//i.test(raw) || raw.startsWith("data:") || raw.startsWith("blob:")) {
+    return raw;
+  }
+  return `${API_BASE_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
+}
+
 export interface PatnaLocationOption {
   name: string;
   type: string;
@@ -156,4 +165,150 @@ export async function enrollPublicCourse(
     paymentPath: json.data.paymentPath,
     paymentToken: json.data.paymentToken || "",
   };
+}
+
+export interface CourseReviewItem {
+  id: number | string;
+  studentName: string;
+  rating: number;
+  comment: string;
+  verifiedVia?: string;
+  createdAt?: string;
+}
+
+export interface CourseReviewsSummary {
+  averageRating: number;
+  totalReviews: number;
+  reviews: CourseReviewItem[];
+}
+
+export interface VerifiedReviewStudent {
+  enrollmentId: number;
+  studentName: string;
+  maskedPhone: string;
+  completionPercent: number;
+  alreadyReviewed: boolean;
+  existingReview: CourseReviewItem | null;
+}
+
+export async function fetchCourseReviews(
+  slug: string
+): Promise<CourseReviewsSummary> {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/courses/catalog/${encodeURIComponent(slug)}/reviews`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return { averageRating: 0, totalReviews: 0, reviews: [] };
+    const json = await res.json();
+    const d = json?.data || {};
+    return {
+      averageRating: Number(d.averageRating || 0),
+      totalReviews: Number(d.totalReviews || 0),
+      reviews: Array.isArray(d.reviews) ? d.reviews : [],
+    };
+  } catch {
+    return { averageRating: 0, totalReviews: 0, reviews: [] };
+  }
+}
+
+export async function lookupStudentForReview(
+  slug: string,
+  identifier: string
+): Promise<VerifiedReviewStudent> {
+  const res = await fetch(
+    `${API_BASE_URL}/api/courses/catalog/${encodeURIComponent(slug)}/reviews/lookup`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier }),
+    }
+  );
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json?.success || !json?.data) {
+    throw new Error(
+      json?.error || json?.message || "Could not verify student enrollment."
+    );
+  }
+  return json.data as VerifiedReviewStudent;
+}
+
+export async function submitVerifiedCourseReview(
+  slug: string,
+  input: {
+    enrollmentId: number;
+    identifier: string;
+    rating: number;
+    comment: string;
+  }
+): Promise<CourseReviewsSummary> {
+  const res = await fetch(
+    `${API_BASE_URL}/api/courses/catalog/${encodeURIComponent(slug)}/reviews`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  );
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json?.success || !json?.data) {
+    throw new Error(
+      json?.error || json?.message || "Could not submit review."
+    );
+  }
+  return {
+    averageRating: Number(json.data.averageRating || 0),
+    totalReviews: Number(json.data.totalReviews || 0),
+    reviews: Array.isArray(json.data.reviews) ? json.data.reviews : [],
+  };
+}
+
+export interface ReviewInviteDetails {
+  enrollmentId: number;
+  studentName: string;
+  maskedPhone: string;
+  completionPercent: number;
+  courseTitle: string;
+  courseSlug: string;
+  thumbnail: string;
+  instructorName: string;
+  alreadyReviewed: boolean;
+  existingReview: CourseReviewItem | null;
+}
+
+export async function fetchReviewInviteByToken(
+  token: string
+): Promise<ReviewInviteDetails> {
+  const res = await fetch(
+    `${API_BASE_URL}/api/courses/reviews/token/${encodeURIComponent(token)}`,
+    { cache: "no-store" }
+  );
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json?.success || !json?.data) {
+    throw new Error(
+      json?.error || json?.message || "Invalid or expired review link."
+    );
+  }
+  return json.data as ReviewInviteDetails;
+}
+
+export async function submitReviewInviteByToken(
+  token: string,
+  input: { identifier: string; rating: number; comment: string }
+): Promise<CourseReviewItem> {
+  const res = await fetch(
+    `${API_BASE_URL}/api/courses/reviews/token/${encodeURIComponent(token)}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  );
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json?.success || !json?.data?.review) {
+    throw new Error(
+      json?.error || json?.message || "Verification failed or could not save review."
+    );
+  }
+  return json.data.review as CourseReviewItem;
 }

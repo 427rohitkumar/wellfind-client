@@ -17,6 +17,7 @@ import {
   Layers,
   Loader2,
   MonitorPlay,
+  Play,
   ShieldCheck,
   Star,
   User,
@@ -27,6 +28,7 @@ import {
   fetchPatnaLocations,
   formatInr,
   getYoutubeEmbedUrl,
+  resolveCourseMediaUrl,
   type CourseSyllabusLesson,
   type PatnaLocationOption,
   type PublicSkillCourse,
@@ -36,36 +38,13 @@ import {
   isInteractivePlayerUrl,
 } from "./InteractiveIntroPlayer";
 import { CertificatePreviewSection } from "./CertificatePreviewSection";
+import { CourseReviewsSection } from "./CourseReviewsSection";
 
 interface CourseDetailClientProps {
   course: PublicSkillCourse;
   studyCourseDescription?: string;
   syllabus: CourseSyllabusLesson[];
 }
-
-const SAMPLE_REVIEWS = [
-  {
-    name: "Aman Kumar",
-    tag: "Class 10 Student · Patna",
-    rating: 5,
-    comment:
-      "Module-by-module structure aur Hinglish notes ki wajah se concepts ek baar mein clear ho jaate hain. Practice questions se confidence badh gaya.",
-  },
-  {
-    name: "Priya Sinha",
-    tag: "Beginner Learner",
-    rating: 5,
-    comment:
-      "Audio listener aur Quick Summary mode exam/revision ke time bahut kaam aata hai. Bilkul step-by-step aur distraction-free portal hai.",
-  },
-  {
-    name: "Rohit Verma",
-    tag: "College Fresher",
-    rating: 5,
-    comment:
-      "Real code examples aur logic building exercises kaafi practical hain. Self-paced hone ki wajah se apne schedule ke hisaab se padh paata hoon.",
-  },
-];
 
 export function CourseDetailClient({
   course,
@@ -137,7 +116,12 @@ export function CourseDetailClient({
     return Array.from(names).sort((a, b) => a.localeCompare(b));
   }, [patnaLocations, allowedHybridArea]);
 
-  const embedUrl = getYoutubeEmbedUrl(course.introVideoUrl);
+  const thumbnailUrl = resolveCourseMediaUrl(course.thumbnail);
+  const introVideoUrl = resolveCourseMediaUrl(course.introVideoUrl);
+  const embedUrl = getYoutubeEmbedUrl(introVideoUrl);
+  const hasIntroVideo = Boolean(embedUrl || introVideoUrl);
+  const [showIntroPlayer, setShowIntroPlayer] = useState(false);
+  const [thumbBroken, setThumbBroken] = useState(false);
   const reg = Number(course.regularPrice ?? 0);
   const sale = Number(course.salePrice ?? 0);
   const discount =
@@ -266,8 +250,33 @@ export function CourseDetailClient({
         <div className="space-y-8 lg:col-span-8">
           {/* Intro Video (YouTube, Interactive .player.js, Cloudinary MP4) or Thumbnail */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="aspect-video w-full bg-[#101D36]">
-              {embedUrl ? (
+            <div className="relative aspect-video w-full bg-[#101D36]">
+              {thumbnailUrl && !thumbBroken && (!hasIntroVideo || !showIntroPlayer) ? (
+                <div className="relative h-full w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={thumbnailUrl}
+                    alt={course.title}
+                    onError={() => setThumbBroken(true)}
+                    className="h-full w-full object-cover"
+                  />
+                  {hasIntroVideo && (
+                    <button
+                      type="button"
+                      onClick={() => setShowIntroPlayer(true)}
+                      aria-label="Play course intro video"
+                      className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#101D36]/35 transition hover:bg-[#101D36]/45"
+                    >
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#35D0BA] text-[#101D36] shadow-lg transition group-hover:scale-105">
+                        <Play className="ml-1 h-7 w-7 fill-current" />
+                      </span>
+                      <span className="rounded-full bg-[#101D36]/85 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                        Watch Course Intro
+                      </span>
+                    </button>
+                  )}
+                </div>
+              ) : embedUrl ? (
                 <iframe
                   src={embedUrl}
                   title={`${course.title} — Intro Video`}
@@ -275,25 +284,19 @@ export function CourseDetailClient({
                   allowFullScreen
                   className="h-full w-full border-0"
                 />
-              ) : isInteractivePlayerUrl(course.introVideoUrl) && course.introVideoUrl ? (
+              ) : isInteractivePlayerUrl(introVideoUrl) && introVideoUrl ? (
                 <InteractiveIntroPlayer
-                  playerUrl={course.introVideoUrl}
+                  playerUrl={introVideoUrl}
                   title={`${course.title} — Interactive Intro`}
                 />
-              ) : course.introVideoUrl ? (
+              ) : introVideoUrl ? (
                 <video
-                  src={course.introVideoUrl}
-                  poster={course.thumbnail || undefined}
+                  src={introVideoUrl}
+                  poster={thumbnailUrl && !thumbBroken ? thumbnailUrl : undefined}
+                  autoPlay={showIntroPlayer}
                   controls
                   playsInline
                   className="h-full w-full object-contain bg-black"
-                />
-              ) : course.thumbnail ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={course.thumbnail}
-                  alt={course.title}
-                  className="h-full w-full object-cover"
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-300">
@@ -498,40 +501,8 @@ export function CourseDetailClient({
             </section>
           )}
 
-          {/* Student Reviews */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-extrabold text-[#101D36]">
-                Student Reviews &amp; Feedback
-              </h2>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                4.9 / 5.0 Learner Rating
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {SAMPLE_REVIEWS.map((rev) => (
-                <div
-                  key={rev.name}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-4"
-                >
-                  <div className="flex items-center gap-0.5 text-amber-500">
-                    {Array.from({ length: rev.rating }, (_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
-                    &ldquo;{rev.comment}&rdquo;
-                  </p>
-                  <div className="mt-3 text-xs font-bold text-[#101D36]">
-                    {rev.name}
-                  </div>
-                  <div className="text-[11px] text-slate-500">{rev.tag}</div>
-                </div>
-              ))}
-            </div>
-          </section>
+          {/* Student Reviews (Verified Course Graduates Only) */}
+          <CourseReviewsSection courseSlug={course.slug} />
 
           {/* Certificate of Completion Preview */}
           {course.certificateIncluded !== false && (
