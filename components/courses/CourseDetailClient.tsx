@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -24,11 +24,18 @@ import {
 } from "lucide-react";
 import {
   enrollPublicCourse,
+  fetchPatnaLocations,
   formatInr,
   getYoutubeEmbedUrl,
   type CourseSyllabusLesson,
+  type PatnaLocationOption,
   type PublicSkillCourse,
 } from "@/lib/courses";
+import {
+  InteractiveIntroPlayer,
+  isInteractivePlayerUrl,
+} from "./InteractiveIntroPlayer";
+import { CertificatePreviewSection } from "./CertificatePreviewSection";
 
 interface CourseDetailClientProps {
   course: PublicSkillCourse;
@@ -76,14 +83,59 @@ export function CourseDetailClient({
   const [studentPhone, setStudentPhone] = useState("");
   const [studentCity, setStudentCity] = useState("");
   const [selectedHybridArea, setSelectedHybridArea] = useState("");
+  const [patnaLocations, setPatnaLocations] = useState<PatnaLocationOption[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const isHybridCourse = /Mode:\s*Hybrid/i.test(course.hardwareReq || "");
   const hybridAreaMatch = (course.hardwareReq || "").match(/Area:\s*([^|]+)/i);
   const allowedHybridArea = hybridAreaMatch ? hybridAreaMatch[1].trim() : "Patna (Specified Offline Area)";
-  const hybridOutside = isHybridCourse && selectedHybridArea === "__outside__";
-  const hybridBlocked = isHybridCourse && (!selectedHybridArea || hybridOutside);
+
+  useEffect(() => {
+    if (!isHybridCourse) return;
+    let active = true;
+    fetchPatnaLocations().then((list) => {
+      if (active && list.length > 0) setPatnaLocations(list);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isHybridCourse]);
+
+  const allowedAreaTokens = useMemo(() => {
+    return allowedHybridArea
+      .split(/[,/|]+/)
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
+  }, [allowedHybridArea]);
+
+  const isAreaEligible = useMemo(() => {
+    if (!isHybridCourse || !selectedHybridArea || selectedHybridArea === "__outside__") {
+      return false;
+    }
+    if (/patna\s*\(all\s*areas\)/i.test(allowedHybridArea)) {
+      return true;
+    }
+    const chosen = selectedHybridArea.trim().toLowerCase();
+    return allowedAreaTokens.some(
+      (token) => token === chosen || token.includes(chosen) || chosen.includes(token)
+    );
+  }, [isHybridCourse, selectedHybridArea, allowedHybridArea, allowedAreaTokens]);
+
+  const hybridOutside =
+    isHybridCourse && Boolean(selectedHybridArea) && !isAreaEligible;
+  const hybridBlocked = isHybridCourse && !isAreaEligible;
+
+  const hybridDropdownOptions = useMemo(() => {
+    const names = new Set<string>(patnaLocations.map((l) => l.name));
+    if (!/patna\s*\(all\s*areas\)/i.test(allowedHybridArea)) {
+      for (const raw of allowedHybridArea.split(/[,/]+/)) {
+        const clean = raw.trim();
+        if (clean) names.add(clean);
+      }
+    }
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  }, [patnaLocations, allowedHybridArea]);
 
   const embedUrl = getYoutubeEmbedUrl(course.introVideoUrl);
   const reg = Number(course.regularPrice ?? 0);
@@ -212,7 +264,7 @@ export function CourseDetailClient({
       <div className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Column: Intro Video, Overview, Curriculum, Tools, Reviews */}
         <div className="space-y-8 lg:col-span-8">
-          {/* Intro Video (YouTube Embed) or Thumbnail */}
+          {/* Intro Video (YouTube, Interactive .player.js, Cloudinary MP4) or Thumbnail */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="aspect-video w-full bg-[#101D36]">
               {embedUrl ? (
@@ -222,6 +274,19 @@ export function CourseDetailClient({
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="h-full w-full border-0"
+                />
+              ) : isInteractivePlayerUrl(course.introVideoUrl) && course.introVideoUrl ? (
+                <InteractiveIntroPlayer
+                  playerUrl={course.introVideoUrl}
+                  title={`${course.title} — Interactive Intro`}
+                />
+              ) : course.introVideoUrl ? (
+                <video
+                  src={course.introVideoUrl}
+                  poster={course.thumbnail || undefined}
+                  controls
+                  playsInline
+                  className="h-full w-full object-contain bg-black"
                 />
               ) : course.thumbnail ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -467,6 +532,15 @@ export function CourseDetailClient({
               ))}
             </div>
           </section>
+
+          {/* Certificate of Completion Preview */}
+          {course.certificateIncluded !== false && (
+            <CertificatePreviewSection
+              courseTitle={course.title}
+              instructorName={course.instructorName}
+              durationLabel={course.durationLabel}
+            />
+          )}
         </div>
 
         {/* Right Sticky Column: Price + Direct Onboarding & Razorpay Checkout */}
@@ -600,13 +674,27 @@ export function CourseDetailClient({
                     }}
                     className="mt-2 h-9 w-full rounded-lg border border-amber-300 bg-white px-2.5 text-xs font-semibold text-[#101D36] outline-none focus:border-[#0F6F63]"
                   >
-                    <option value="">-- Select your area --</option>
-                    <option value={allowedHybridArea}>Yes, I am in {allowedHybridArea}</option>
-                    <option value="__outside__">Outside {allowedHybridArea} / Other City</option>
+                    <option value="">-- Select your Patna area --</option>
+                    {hybridDropdownOptions.map((locName) => (
+                      <option key={locName} value={locName}>
+                        {locName}, Patna
+                      </option>
+                    ))}
+                    <option value="__outside__">Outside Patna / Other City</option>
                   </select>
+                  {selectedHybridArea && isAreaEligible && (
+                    <p className="mt-2 flex items-center gap-1.5 font-semibold text-emerald-700">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        Available in {selectedHybridArea}, Patna — you can enroll in this Hybrid batch.
+                      </span>
+                    </p>
+                  )}
                   {hybridOutside && (
                     <p className="mt-2 font-semibold text-rose-700">
-                      Sorry, this Hybrid course is only available for {allowedHybridArea} students.{" "}
+                      Sorry, Hybrid mode for this course is not available in{" "}
+                      {selectedHybridArea === "__outside__" ? "your city" : selectedHybridArea} yet
+                      (only available in {allowedHybridArea}).{" "}
                       <Link href="/courses" className="underline">
                         Browse Fully Online Courses
                       </Link>

@@ -1,5 +1,24 @@
 import { API_BASE_URL } from "./api";
 
+export interface PatnaLocationOption {
+  name: string;
+  type: string;
+}
+
+export async function fetchPatnaLocations(): Promise<PatnaLocationOption[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/locations/patna`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const list = json?.data?.locations || json?.locations;
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
 export interface PublicSkillCourse {
   id: number | string;
   title: string;
