@@ -62,17 +62,17 @@ export function CertificatePreviewSection({
       </div>
 
       <div className="mt-5">
-        {/* Outer Deep Navy Frame (A4 Landscape Rectangle) */}
+        {/* Outer Deep Navy Frame (A4 Landscape Rectangle on all viewports) */}
         <div
-          className="relative mx-auto w-full overflow-hidden rounded-lg bg-[#07253B] p-2 shadow-xl sm:aspect-[1.414/1] sm:p-3.5"
+          className="relative mx-auto aspect-[1.414/1] w-full overflow-hidden rounded-lg bg-[#07253B] p-1.5 shadow-xl sm:p-3.5"
           style={{ fontFamily: serifFont }}
         >
           {/* Thin White Reveal + Warm Ivory Body */}
-          <div className="relative flex h-full flex-col overflow-hidden border-[2.5px] border-white bg-gradient-to-br from-[#FDFCF9] via-[#FAF7F0] to-[#F3EFE4] p-1.5 sm:border-[3px] sm:p-3">
+          <div className="relative flex h-full flex-col overflow-hidden border-[1.5px] border-white bg-gradient-to-br from-[#FDFCF9] via-[#FAF7F0] to-[#F3EFE4] p-1 sm:border-[3px] sm:p-3">
             {/* Top-Left Sweeping Teal-Navy-Gold Corner Ribbon */}
             <svg
               viewBox="0 0 260 200"
-              className="pointer-events-none absolute top-0 left-0 h-20 w-28 sm:h-28 sm:w-40"
+              className="pointer-events-none absolute top-0 left-0 h-11 w-16 sm:h-28 sm:w-40"
               aria-hidden="true"
             >
               <defs>
@@ -95,7 +95,7 @@ export function CertificatePreviewSection({
             {/* Bottom-Right Sweeping Teal-Navy-Gold Corner Ribbon */}
             <svg
               viewBox="0 0 260 200"
-              className="pointer-events-none absolute right-0 bottom-0 h-20 w-28 sm:h-28 sm:w-40"
+              className="pointer-events-none absolute right-0 bottom-0 h-11 w-16 sm:h-28 sm:w-40"
               aria-hidden="true"
             >
               <defs>
@@ -116,23 +116,23 @@ export function CertificatePreviewSection({
             </svg>
 
             {/* Double Gold Notched Border */}
-            <div className="relative flex flex-1 flex-col border-[1.5px] border-[#C59B38] p-1">
+            <div className="relative flex flex-1 flex-col border border-[#C59B38] p-0.5 sm:border-[1.5px] sm:p-1">
               {/* Corner Notches */}
-              <span className="pointer-events-none absolute -top-[1.5px] -left-[1.5px] h-3.5 w-3.5 border-r-[1.5px] border-b-[1.5px] border-[#C59B38] bg-[#FAF7F0]/0 rounded-br-md" />
-              <span className="pointer-events-none absolute -top-[1.5px] -right-[1.5px] h-3.5 w-3.5 border-l-[1.5px] border-b-[1.5px] border-[#C59B38] rounded-bl-md" />
-              <span className="pointer-events-none absolute -bottom-[1.5px] -left-[1.5px] h-3.5 w-3.5 border-r-[1.5px] border-t-[1.5px] border-[#C59B38] rounded-tr-md" />
-              <span className="pointer-events-none absolute -bottom-[1.5px] -right-[1.5px] h-3.5 w-3.5 border-l-[1.5px] border-t-[1.5px] border-[#C59B38] rounded-tl-md" />
+              <span className="pointer-events-none absolute -top-[1.5px] -left-[1.5px] h-2 w-2 border-r border-b border-[#C59B38] rounded-br-sm sm:h-3.5 sm:w-3.5 sm:border-r-[1.5px] sm:border-b-[1.5px] sm:rounded-br-md" />
+              <span className="pointer-events-none absolute -top-[1.5px] -right-[1.5px] h-2 w-2 border-l border-b border-[#C59B38] rounded-bl-sm sm:h-3.5 sm:w-3.5 sm:border-l-[1.5px] sm:border-b-[1.5px] sm:rounded-bl-md" />
+              <span className="pointer-events-none absolute -bottom-[1.5px] -left-[1.5px] h-2 w-2 border-r border-t border-[#C59B38] rounded-tr-sm sm:h-3.5 sm:w-3.5 sm:border-r-[1.5px] sm:border-t-[1.5px] sm:rounded-tr-md" />
+              <span className="pointer-events-none absolute -bottom-[1.5px] -right-[1.5px] h-2 w-2 border-l border-t border-[#C59B38] rounded-tl-sm sm:h-3.5 sm:w-3.5 sm:border-l-[1.5px] sm:border-t-[1.5px] sm:rounded-tl-md" />
 
-              <div className="relative z-10 flex flex-1 flex-col justify-between border border-[#D4B257] px-3 py-3 sm:px-7 sm:py-5">
+              <div className="relative z-10 flex flex-1 flex-col justify-between border border-[#D4B257] px-2 py-1.5 sm:px-7 sm:py-5">
                 {/* Brand Header */}
                 <div className="text-center">
-                  <div className="text-sm font-bold tracking-[0.06em] sm:text-xl">
+                  <div className="text-[9.5px] font-bold tracking-[0.06em] sm:text-xl">
                     <span className="text-[#0A2239]">WELLFIND </span>
                     <span className="text-[#1B8A8F]">ACADEMIC</span>
                   </div>
-                  <div className="mx-auto mt-1 flex max-w-md items-center justify-center gap-2 sm:gap-3">
+                  <div className="mx-auto mt-0.5 flex max-w-[170px] items-center justify-center gap-1.5 sm:mt-1 sm:max-w-md sm:gap-3">
                     <span className="h-px flex-1 bg-[#7A949E]/70" />
-                    <span className="font-sans text-[7px] font-semibold tracking-[0.12em] text-[#243447] uppercase sm:text-[9.5px] sm:tracking-[0.2em]">
+                    <span className="font-sans text-[4.5px] font-semibold tracking-[0.08em] text-[#243447] uppercase sm:text-[9.5px] sm:tracking-[0.2em]">
                       Skill &amp; Academic Excellence · Patna
                     </span>
                     <span className="h-px flex-1 bg-[#7A949E]/70" />
@@ -140,89 +140,93 @@ export function CertificatePreviewSection({
                 </div>
 
                 {/* Ornamental Flourishes + Certificate Title */}
-                <div className="mt-1.5 text-center sm:mt-2">
-                  <GoldFlourish />
-                  <h3 className="my-0.5 text-xs font-bold tracking-[0.08em] text-[#0A2239] uppercase sm:text-xl">
+                <div className="mt-0.5 text-center sm:mt-2">
+                  <div className="origin-center scale-50 sm:scale-100">
+                    <GoldFlourish />
+                  </div>
+                  <h3 className="my-0 text-[8.5px] font-bold tracking-[0.06em] text-[#0A2239] uppercase sm:my-0.5 sm:text-xl sm:tracking-[0.08em]">
                     Certificate of Completion
                   </h3>
-                  <GoldFlourish flip />
+                  <div className="origin-center scale-50 sm:scale-100">
+                    <GoldFlourish flip />
+                  </div>
                 </div>
 
                 {/* Recipient */}
-                <div className="mt-1.5 text-center sm:mt-2">
-                  <p className="text-[10px] italic text-[#243447] sm:text-xs">
+                <div className="mt-0.5 text-center sm:mt-2">
+                  <p className="text-[6px] italic text-[#243447] sm:text-xs">
                     This is proudly presented to
                   </p>
                   <div
-                    className="mt-0.5 text-2xl font-bold text-[#0A2239] sm:text-3xl"
+                    className="mt-0 text-sm font-bold leading-tight text-[#0A2239] sm:mt-0.5 sm:text-3xl"
                     style={{ fontFamily: scriptFont }}
                   >
                     Student Name
                   </div>
-                  <div className="mx-auto my-1 h-[1.5px] w-3/4 max-w-md bg-gradient-to-r from-transparent via-[#C59B38] to-transparent sm:my-1.5" />
+                  <div className="mx-auto my-0.5 h-px w-3/4 max-w-md bg-gradient-to-r from-transparent via-[#C59B38] to-transparent sm:my-1.5 sm:h-[1.5px]" />
                 </div>
 
                 {/* Course Banner Plaque */}
-                <div className="mt-1 text-center">
-                  <p className="text-[10px] italic text-[#243447] sm:text-xs">
+                <div className="mt-0.5 text-center sm:mt-1">
+                  <p className="text-[6px] italic text-[#243447] sm:text-xs">
                     for successfully completing the skill program
                   </p>
-                  <div className="relative mx-auto mt-1.5 max-w-xl rounded-sm border border-[#1B8A8F]/40 bg-gradient-to-r from-[#D8ECEA] via-[#F2F8F7] to-[#D8ECEA] px-5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_rgba(10,34,57,0.06)] sm:mt-2 sm:px-9 sm:py-2.5">
+                  <div className="relative mx-auto mt-0.5 max-w-xl rounded-sm border border-[#1B8A8F]/40 bg-gradient-to-r from-[#D8ECEA] via-[#F2F8F7] to-[#D8ECEA] px-3 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_6px_rgba(10,34,57,0.06)] sm:mt-2 sm:px-9 sm:py-2.5">
                     {/* Inner Gold Hairline */}
-                    <div className="pointer-events-none absolute inset-[3px] border border-[#C59B38]/60" />
+                    <div className="pointer-events-none absolute inset-[2px] border border-[#C59B38]/60 sm:inset-[3px]" />
                     {/* Corner Gold Brackets */}
-                    <span className="pointer-events-none absolute -top-px -left-px h-2 w-2 border-t-2 border-l-2 border-[#C59B38]" />
-                    <span className="pointer-events-none absolute -top-px -right-px h-2 w-2 border-t-2 border-r-2 border-[#C59B38]" />
-                    <span className="pointer-events-none absolute -bottom-px -left-px h-2 w-2 border-b-2 border-l-2 border-[#C59B38]" />
-                    <span className="pointer-events-none absolute -bottom-px -right-px h-2 w-2 border-b-2 border-r-2 border-[#C59B38]" />
+                    <span className="pointer-events-none absolute -top-px -left-px h-1.5 w-1.5 border-t border-l border-[#C59B38] sm:h-2 sm:w-2 sm:border-t-2 sm:border-l-2" />
+                    <span className="pointer-events-none absolute -top-px -right-px h-1.5 w-1.5 border-t border-r border-[#C59B38] sm:h-2 sm:w-2 sm:border-t-2 sm:border-r-2" />
+                    <span className="pointer-events-none absolute -bottom-px -left-px h-1.5 w-1.5 border-b border-l border-[#C59B38] sm:h-2 sm:w-2 sm:border-b-2 sm:border-l-2" />
+                    <span className="pointer-events-none absolute -bottom-px -right-px h-1.5 w-1.5 border-b border-r border-[#C59B38] sm:h-2 sm:w-2 sm:border-b-2 sm:border-r-2" />
                     {/* Side Diamond Accents */}
-                    <span className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-[8px] text-[#C59B38] sm:left-3 sm:text-[10px]">
+                    <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2 text-[5px] text-[#C59B38] sm:left-3 sm:text-[10px]">
                       ◆
                     </span>
-                    <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-[8px] text-[#C59B38] sm:right-3 sm:text-[10px]">
+                    <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[5px] text-[#C59B38] sm:right-3 sm:text-[10px]">
                       ◆
                     </span>
-                    <div className="relative text-balance text-xs font-bold leading-snug text-[#0A2239] sm:text-[15px]">
+                    <div className="relative text-balance text-[7.5px] font-bold leading-tight text-[#0A2239] sm:text-[15px] sm:leading-snug">
                       {courseTitle}
                     </div>
                   </div>
                 </div>
 
                 {/* 3-Column Metadata Strip */}
-                <div className="mx-auto mt-2.5 grid w-full max-w-lg grid-cols-3 divide-x divide-[#C59B38] text-center sm:mt-3">
-                  <div className="px-1 sm:px-2">
-                    <div className="text-[10px] italic text-[#243447] sm:text-[11px]">
+                <div className="mx-auto mt-1 grid w-full max-w-lg grid-cols-3 divide-x divide-[#C59B38] text-center sm:mt-3">
+                  <div className="px-0.5 sm:px-2">
+                    <div className="text-[5.5px] italic text-[#243447] sm:text-[11px]">
                       Program Track
                     </div>
-                    <div className="mt-0.5 break-words text-[10px] font-bold text-[#0A2239] sm:text-xs">
+                    <div className="mt-0.5 break-words text-[6px] font-bold leading-tight text-[#0A2239] sm:text-xs">
                       {durationLabel || "3 Months Access"}
                     </div>
                   </div>
-                  <div className="px-1 sm:px-2">
-                    <div className="text-[10px] italic text-[#243447] sm:text-[11px]">
+                  <div className="px-0.5 sm:px-2">
+                    <div className="text-[5.5px] italic text-[#243447] sm:text-[11px]">
                       Performance
                     </div>
-                    <div className="mt-0.5 text-[10px] font-bold text-[#0A2239] sm:text-xs">
+                    <div className="mt-0.5 text-[6px] font-bold leading-tight text-[#0A2239] sm:text-xs">
                       Evaluated
                     </div>
                   </div>
-                  <div className="px-1 sm:px-2">
-                    <div className="text-[10px] italic text-[#243447] sm:text-[11px]">
+                  <div className="px-0.5 sm:px-2">
+                    <div className="text-[5.5px] italic text-[#243447] sm:text-[11px]">
                       Quiz
                     </div>
-                    <div className="mt-0.5 text-[10px] font-bold text-[#0A2239] sm:text-xs">
+                    <div className="mt-0.5 text-[6px] font-bold leading-tight text-[#0A2239] sm:text-xs">
                       Evaluated
                     </div>
                   </div>
                 </div>
 
                 {/* Footer: Signature (left) & Certificate ID + QR (right) */}
-                <div className="mt-2.5 flex flex-col items-center gap-3 pt-1 sm:mt-3 sm:flex-row sm:items-end sm:justify-between">
+                <div className="mt-1 flex flex-row items-end justify-between gap-1.5 pt-0.5 sm:mt-3 sm:gap-3 sm:pt-1">
                   {/* Left: Signature */}
                   <div className="flex flex-col items-center text-center">
                     <svg
                       viewBox="0 0 210 68"
-                      className="h-9 w-28 text-[#10253B] sm:h-11 sm:w-32"
+                      className="h-4 w-14 text-[#10253B] sm:h-11 sm:w-32"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2.8"
@@ -233,32 +237,32 @@ export function CertificatePreviewSection({
                       <path d="M 18,54 C 12,32 34,8 58,4 C 76,1 80,22 60,34 C 44,44 26,44 22,52 C 38,38 56,30 64,46 C 68,54 78,48 84,38 C 88,32 92,46 98,46 C 104,46 110,32 114,22 C 110,34 112,48 122,46 C 130,44 138,36 146,42 C 154,48 176,40 198,36" />
                       <path d="M 4,64 C 58,56 128,48 186,44" strokeWidth="1.8" opacity="0.85" />
                     </svg>
-                    <div className="h-px w-36 bg-[#8C9BA5]" />
-                    <div className="mt-1 text-xs font-bold text-[#0A2239] sm:text-sm">
+                    <div className="h-px w-16 bg-[#8C9BA5] sm:w-36" />
+                    <div className="mt-0.5 text-[6.5px] font-bold leading-tight text-[#0A2239] sm:mt-1 sm:text-sm">
                       {faculty}
                     </div>
-                    <div className="text-[10px] italic text-[#243447] sm:text-[11px]">
+                    <div className="text-[5px] italic text-[#243447] sm:text-[11px]">
                       Mentor / Academic Lead
                     </div>
                   </div>
 
                   {/* Right: Verify Text + QR */}
-                  <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end sm:pr-6">
-                    <div className="text-center sm:border-l sm:border-[#C59B38] sm:pl-4 sm:text-right">
-                      <div className="text-[10px] italic text-[#243447] sm:text-[11px]">
+                  <div className="flex items-center justify-end gap-1.5 pr-3 sm:gap-3 sm:pr-6">
+                    <div className="border-l border-[#C59B38] pl-1.5 text-right sm:pl-4">
+                      <div className="text-[5px] italic leading-tight text-[#243447] sm:text-[11px]">
                         Certificate ID:{" "}
                         <span className="font-sans font-bold not-italic text-[#0A2239]">
                           WF-CERT-XXXXXX
                         </span>
                       </div>
-                      <div className="mt-0.5 text-[10px] italic text-[#243447] sm:text-[11px]">
+                      <div className="mt-0.5 text-[5px] italic leading-tight text-[#243447] sm:text-[11px]">
                         Verify at: wellfindacademic.com/verify
                       </div>
                     </div>
-                    <div className="rounded border border-[#0A2239]/15 bg-white p-1 shadow-2xs">
+                    <div className="rounded border border-[#0A2239]/15 bg-white p-0.5 shadow-2xs sm:p-1">
                       <svg
                         viewBox="0 0 29 29"
-                        className="h-12 w-12 text-[#0A2239] sm:h-14 sm:w-14"
+                        className="h-6 w-6 text-[#0A2239] sm:h-14 sm:w-14"
                         shapeRendering="crispEdges"
                         aria-label="Certificate Verification QR Code"
                       >
