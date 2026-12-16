@@ -169,11 +169,11 @@ export function CourseDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen overflow-x-clip bg-slate-50">
       {/* Compact Dark Hero Banner */}
       <section className="border-b border-[#1E3154] bg-[#101D36] px-4 py-7 text-white sm:px-6 sm:py-9 lg:px-8">
-        <div className="mx-auto grid max-w-7xl lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-8">
             <Link
               href="/courses"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#35D0BA] hover:underline"
@@ -245,9 +245,9 @@ export function CourseDetailClient({
       </section>
 
       {/* Main 2-Column Layout */}
-      <div className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
         {/* Left Column: Intro Video, Overview, Curriculum, Tools, Reviews */}
-        <div className="space-y-8 lg:col-span-8">
+        <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
           {/* Intro Video (YouTube, Interactive .player.js, Cloudinary MP4) or Thumbnail */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="relative aspect-video w-full bg-[#101D36]">
@@ -309,11 +309,11 @@ export function CourseDetailClient({
 
           {/* What You Will Learn / Highlights */}
           {Array.isArray(course.highlights) && course.highlights.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-extrabold text-[#101D36]">
                 What you will learn in this course
               </h2>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {course.highlights.map((item, idx) => (
                   <li
                     key={idx}
@@ -328,11 +328,11 @@ export function CourseDetailClient({
           )}
 
           {/* Learning Modes & Features */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-extrabold text-[#101D36]">
               Course Material &amp; Learning Mode
             </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <FileText className="h-5 w-5 text-[#0F6F63]" />
                 <div className="mt-2 text-sm font-bold text-[#101D36]">
@@ -364,7 +364,7 @@ export function CourseDetailClient({
           </section>
 
           {/* Course Curriculum / Lectures (from StudyCourses + StudyMaterials) */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-extrabold text-[#101D36]">
                 Course Curriculum &amp; Lectures
@@ -393,8 +393,8 @@ export function CourseDetailClient({
                         aria-expanded={isOpen}
                         className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-slate-50"
                       >
-                        <div className="min-w-0">
-                          <div className="text-sm font-bold text-[#101D36]">
+                        <div className="min-w-0 flex-1">
+                          <div className="break-words text-sm font-bold text-[#101D36]">
                             {idx + 1}. {lesson.title}
                           </div>
                           {lesson.summary && (
@@ -453,7 +453,7 @@ export function CourseDetailClient({
           {(course.toolsCovered?.length ||
             course.hardwareReq ||
             course.instructorName) && (
-            <section className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2">
+            <section className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 sm:p-6">
               {Array.isArray(course.toolsCovered) &&
                 course.toolsCovered.length > 0 && (
                   <div>
@@ -515,8 +515,8 @@ export function CourseDetailClient({
         </div>
 
         {/* Right Sticky Column: Price + Direct Onboarding & Razorpay Checkout */}
-        <aside className="relative z-20 lg:sticky lg:top-24 lg:col-span-4 lg:-mt-48">
-          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#35D0BA] bg-white p-6 shadow-xl">
+        <aside className="relative z-20 min-w-0 lg:sticky lg:top-24 lg:col-span-4 lg:-mt-48">
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#35D0BA] bg-white p-4 shadow-xl sm:p-6">
             <div className="flex items-baseline gap-2.5">
               <span className="text-3xl font-extrabold text-[#101D36]">
                 {formatInr(sale)}
