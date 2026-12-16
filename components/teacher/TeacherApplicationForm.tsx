@@ -12,7 +12,8 @@ import {
   Loader2,
   Send,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { PATNA_LOCALITIES } from "@/data/patna-localities";
+import { SearchableLocalitySelect } from "@/components/ui/SearchableLocalitySelect";
 import { submitTeacherApplication } from "@/lib/api";
 import { trackTutorLeadSubmitted } from "@/lib/analytics";
 
@@ -362,14 +363,16 @@ export function TeacherApplicationForm() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="teacher-locality" className="mb-1.5 block text-sm font-bold text-[#101D36]">Teaching locality <span className="text-red-500">*</span></label>
-              <div className="relative">
-                <select id="teacher-locality" value={formData.locality} onChange={(event) => updateField("locality", event.target.value)} className={`${inputClass} appearance-none pr-10 ${!formData.locality ? "text-[#53647D]/70" : ""}`}>
-                  <option value="">Select locality in Patna</option>
-                  {siteConfig.serviceAreas.map((area) => <option key={area.slug} value={area.name}>{area.name}</option>)}
-                  <option value="Other Patna locality">Other Patna locality</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#53647D]" />
-              </div>
+              <SearchableLocalitySelect
+                id="teacher-locality"
+                value={formData.locality}
+                onChange={(val) => updateField("locality", val)}
+                options={PATNA_LOCALITIES}
+                otherOptionLabel="Other Patna locality"
+                hasError={Boolean(errors.locality)}
+                placeholder="Select locality in Patna"
+                ariaLabel="Teaching locality in Patna"
+              />
               {errorText("locality")}
             </div>
             <div>

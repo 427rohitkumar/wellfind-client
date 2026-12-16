@@ -21,6 +21,8 @@ import {
   User,
 } from "lucide-react";
 import { siteConfig, isKidsClass } from "@/config/site";
+import { PATNA_LOCALITIES } from "@/data/patna-localities";
+import { SearchableLocalitySelect } from "@/components/ui/SearchableLocalitySelect";
 import { KidsEnquiryHandover } from "@/components/kids/KidsEnquiryHandover";
 import { submitStudentEnquiry } from "@/lib/api";
 import { trackTutorFormStep, trackTutorLeadSubmitted } from "@/lib/analytics";
@@ -592,19 +594,16 @@ export function InquiryForm({
                 <div className="mt-6 space-y-5">
                   <div>
                     <label htmlFor="inquiry-locality" className="mb-1.5 block text-sm font-bold text-[#101D36]">Preferred locality <span className="text-red-500">*</span></label>
-                    <div className="relative">
-                      <select id="inquiry-locality" value={formData.locality} onChange={(event) => updateField("locality", event.target.value)} className={`${inputClass} cursor-pointer appearance-none pr-10 ${!formData.locality ? "text-[#53647D]/70" : ""}`}>
-                        <option value="">Select locality in Patna</option>
-                        {formData.locality &&
-                          !siteConfig.serviceAreas.some((area) => area.name === formData.locality) &&
-                          formData.locality !== "Other Patna Locality" && (
-                            <option value={formData.locality}>{formData.locality}</option>
-                          )}
-                        {siteConfig.serviceAreas.map((area) => <option key={area.slug} value={area.name}>{area.name}</option>)}
-                        <option value="Other Patna Locality">Other Patna Locality</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#53647D]" />
-                    </div>
+                    <SearchableLocalitySelect
+                      id="inquiry-locality"
+                      value={formData.locality}
+                      onChange={(val) => updateField("locality", val)}
+                      options={PATNA_LOCALITIES}
+                      otherOptionLabel="Other Patna Locality"
+                      hasError={Boolean(errors.locality)}
+                      placeholder="Select locality in Patna"
+                      ariaLabel="Preferred locality in Patna"
+                    />
                     {renderError("locality")}
                   </div>
                   {formData.locality === "Other Patna Locality" && (

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react
 import { submitStudentEnquiry } from "@/lib/api";
 import { trackTutorFormStep, trackTutorLeadSubmitted } from "@/lib/analytics";
 import { LOCALITY_OPTIONS } from "@/components/inquiry/modal/formSchema";
+import { SearchableLocalitySelect } from "@/components/ui/SearchableLocalitySelect";
 
 const OTHER_LOCALITY = "Patna (Other Locality)";
 
@@ -247,12 +248,15 @@ export function KidsEnquiryForm({
       {step === 3 && (
         <div className="space-y-3">
           <label htmlFor="kids-locality" className="block text-center text-xl font-extrabold text-[#101D36]">📍 Aapka area?</label>
-          <select id="kids-locality" value={data.locality} onChange={(e) => update({ locality: e.target.value })} className={inputClass}>
-            <option value="">Area chuniye</option>
-            {LOCALITY_OPTIONS.map((item) => (
-              <option key={item} value={item}>{item}</option>
-            ))}
-          </select>
+          <SearchableLocalitySelect
+            id="kids-locality"
+            value={data.locality}
+            onChange={(val) => update({ locality: val })}
+            options={LOCALITY_OPTIONS.filter((item) => item !== OTHER_LOCALITY)}
+            otherOptionLabel={OTHER_LOCALITY}
+            placeholder="Area chuniye"
+            ariaLabel="Patna area"
+          />
           {data.locality === OTHER_LOCALITY && (
             <input aria-label="Area ka naam" placeholder="Area ka naam" maxLength={200} value={data.customLocality} onChange={(e) => update({ customLocality: e.target.value })} className={inputClass} />
           )}

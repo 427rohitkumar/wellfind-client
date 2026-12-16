@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Accordion } from "@/components/ui/Accordion";
 import { InquiryForm } from "@/components/inquiry/InquiryForm";
+import { InquiryPhysicsBackdrop } from "@/components/inquiry/InquiryPhysicsBackdrop";
 import { WhatsAppCTA } from "@/components/inquiry/WhatsAppCTA";
 import { HowItWorksProcess } from "@/components/home/HowItWorksProcess";
 import { WellfindOverviewVideoSection } from "@/components/home/WellfindOverviewVideoSection";
@@ -176,24 +177,22 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 7: FINAL INQUIRY CTA & EMBEDDED FORM */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-[#EAF0F8] to-white" id="inquire">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <Badge variant="subtle" size="md" className="mb-3">
-              Get Started Today
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#101D36] tracking-tight">
-              Looking for a Suitable Home Tutor?
-            </h2>
-            <p className="mt-3 text-base sm:text-lg text-[#53647D] max-w-xl mx-auto">
-              Share your requirements with Wellfind Academic. We will review
-              teacher availability in your Patna locality and connect with you.
-            </p>
-          </div>
-
-          <InquiryForm />
+      <InquiryPhysicsBackdrop>
+        <div className="text-center mb-10">
+          <Badge variant="subtle" size="md" className="mb-3">
+            Get Started Today
+          </Badge>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#101D36] tracking-tight">
+            Looking for a Suitable Home Tutor?
+          </h2>
+          <p className="mt-3 text-base sm:text-lg text-[#53647D] max-w-xl mx-auto">
+            Share your requirements with Wellfind Academic. We will review
+            teacher availability in your Patna locality and connect with you.
+          </p>
         </div>
-      </section>
+
+        <InquiryForm />
+      </InquiryPhysicsBackdrop>
     </div>
   );
 }

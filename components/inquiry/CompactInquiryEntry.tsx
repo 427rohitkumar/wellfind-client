@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { siteConfig, kidsClasses, academicClasses } from "@/config/site";
+import { kidsClasses, academicClasses } from "@/config/site";
+import { PATNA_LOCALITIES } from "@/data/patna-localities";
 import { Button } from "@/components/ui/Button";
+import { SearchableLocalitySelect } from "@/components/ui/SearchableLocalitySelect";
 import { useTutorEnquiryModal } from "./modal/TutorEnquiryModalContext";
 
 interface CompactInquiryEntryProps {
@@ -65,23 +67,15 @@ export function CompactInquiryEntry({
         </div>
 
         <div>
-          <label htmlFor="compact-locality" className="sr-only">
-            Select Locality
-          </label>
-          <select
+          <SearchableLocalitySelect
             id="compact-locality"
             value={selectedLocality}
-            onChange={(e) => setSelectedLocality(e.target.value)}
-            className="w-full px-3.5 py-3 rounded-lg border border-[#D7E2EE] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#35D0BA]/50 focus:border-[#35D0BA] text-[#344054]"
-          >
-            <option value="">Preferred Area in Patna</option>
-            {siteConfig.serviceAreas.map((area) => (
-              <option key={area.slug} value={area.name}>
-                {area.name}
-              </option>
-            ))}
-            <option value="Other Patna Locality">Other Area</option>
-          </select>
+            onChange={setSelectedLocality}
+            options={PATNA_LOCALITIES}
+            otherOptionLabel="Patna (Other Locality)"
+            placeholder="Preferred Area in Patna"
+            ariaLabel="Select Locality"
+          />
         </div>
 
         <div>

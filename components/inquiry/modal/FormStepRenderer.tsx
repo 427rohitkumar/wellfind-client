@@ -23,6 +23,7 @@ import {
   BUDGET_OPTIONS,
   BOARD_OPTIONS,
 } from "./formSchema";
+import { SearchableLocalitySelect } from "@/components/ui/SearchableLocalitySelect";
 
 interface FormStepRendererProps {
   currentStep: number;
@@ -359,23 +360,16 @@ export function FormStepRenderer({
               >
                 Patna Locality / Area <span className="text-red-500">*</span>
               </label>
-              <select
+              <SearchableLocalitySelect
                 id="localitySelect"
                 value={formData.locality}
-                onChange={(e) => onChange({ locality: e.target.value })}
-                className={`w-full px-3.5 py-3 rounded-xl border text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-[#35D0BA]/50 focus:border-[#35D0BA] ${
-                  errorField === "locality" && !formData.locality
-                    ? "border-red-400 bg-red-50/50"
-                    : "border-[#D7E2EE] text-[#101D36]"
-                }`}
-              >
-                <option value="">-- Choose Your Patna Area --</option>
-                {LOCALITY_OPTIONS.map((loc) => (
-                  <option key={loc} value={loc}>
-                    {loc}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => onChange({ locality: val })}
+                options={LOCALITY_OPTIONS.filter((loc) => loc !== "Patna (Other Locality)")}
+                otherOptionLabel="Patna (Other Locality)"
+                hasError={errorField === "locality" && !formData.locality}
+                placeholder="-- Choose Your Patna Area --"
+                ariaLabel="Patna Locality / Area"
+              />
 
               {formData.locality === "Patna (Other Locality)" && (
                 <div className="mt-2.5">

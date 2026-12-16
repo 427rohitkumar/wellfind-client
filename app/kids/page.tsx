@@ -16,7 +16,6 @@ import {
   PenTool,
   Shapes,
   Smile,
-  Sparkles,
   MessageCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -32,6 +31,8 @@ import {
   kidsVideo,
 } from "@/content/kids";
 import { KidsEnquiryForm } from "@/components/kids/KidsEnquiryForm";
+import { KidsBottomToyDrop } from "@/components/kids/KidsBottomToyDrop";
+import { KidsHeroSection } from "@/components/kids/KidsHeroSection";
 import { KidsVideoPlayer } from "@/components/kids/KidsVideoPlayer";
 
 const TITLE = "Wellfind Kids | Nursery, LKG & UKG Home Learning in Patna";
@@ -199,31 +200,7 @@ export default function WellfindKidsPage() {
         ]}
       />
 
-      <section id="kids-hero" className={section}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
-          <div className="space-y-6 text-center">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#FFE08A] px-4 py-1.5 text-sm font-bold text-[#101D36]">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Nursery · LKG · UKG
-            </p>
-            <h1 className="text-4xl font-extrabold leading-tight text-[#101D36] sm:text-6xl">
-              Wellfind Kids
-              <span className="mt-2 block text-2xl text-[#0F6F63] sm:text-3xl">
-                Ghar par play-based learning, Patna
-              </span>
-            </h1>
-            <KidsCta location="kids_hero" />
-          </div>
-          <Photo
-            src={kidsPhotos.hero}
-            alt="Wellfind Kids: Teacher Didi, bachcha aur maa ghar par saath seekhte hue"
-            icon={HandHeart}
-            tone="bg-gradient-to-br from-[#FFC9C9] via-[#FFE08A] to-[#B8F0E6]"
-            className="mx-auto aspect-[4/5] w-full max-w-md rounded-[3rem] shadow-xl"
-            priority
-          />
-        </div>
-      </section>
+      <KidsHeroSection />
 
       <section id="kids-bond" aria-labelledby="bond-title" className={`${section} bg-white`}>
         <h2 id="bond-title" className={heading}>Teen dil, ek rishta</h2>
@@ -390,17 +367,15 @@ export default function WellfindKidsPage() {
         </div>
       </section>
 
-      <section id="kids-cta" aria-labelledby="cta-title" className={`${section} bg-[#FFE08A]`}>
-        <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <h2 id="cta-title" className={heading}>Padhai se pehla rishta, pyaar ka</h2>
-          <KidsCta location="kids_final" />
-          <p className="font-semibold text-[#101D36]">
-            Bachcha Class 1 se 10 mein hai?{" "}
-            <Link href="/classes" className="underline">Wellfind Academic dekhein</Link>
-          </p>
-          <p className="text-xs text-[#344054]">Tasveerein sirf samjhane ke liye hain (illustrative images).</p>
-        </div>
-      </section>
+      <KidsBottomToyDrop>
+        <h2 id="cta-title" className={heading}>Padhai se pehla rishta, pyaar ka</h2>
+        <KidsCta location="kids_final" />
+        <p className="font-semibold text-[#101D36]">
+          Bachcha Class 1 se 10 mein hai?{" "}
+          <Link href="/classes" className="underline">Wellfind Academic dekhein</Link>
+        </p>
+        <p className="text-xs text-[#344054]">Tasveerein sirf samjhane ke liye hain (illustrative images).</p>
+      </KidsBottomToyDrop>
 
       {/* Always-visible CTA on phones */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 p-2 md:hidden">

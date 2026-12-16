@@ -1,0 +1,108 @@
+.heroScene {
+  --teacher-width: 360px;
+  --student-width: 270px;
+  --mother-width: 265px;
+}
+
+@media (min-width: 640px) {
+  .heroScene {
+    --teacher-width: clamp(320px, 39vw, 560px);
+    --student-width: clamp(235px, 28.5vw, 405px);
+    --mother-width: clamp(230px, 27.5vw, 390px);
+  }
+}
+
+.teacherLayer {
+  width: var(--teacher-width);
+  filter: drop-shadow(0 8px 10px rgba(40, 25, 12, 0.14));
+}
+
+.studentLayer {
+  width: var(--student-width);
+  filter: drop-shadow(0 8px 10px rgba(40, 25, 12, 0.14));
+}
+
+.motherLayer {
+  width: var(--mother-width);
+  filter: drop-shadow(0 6px 8px rgba(40, 25, 12, 0.12));
+}
+
+@keyframes characterRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toyGravityDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--drop-y, -240px), 0) rotate(var(--start-rot, -12deg)) scale(0.95);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.2);
+  }
+  14% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--mid-rot, 3deg)) scale(1.03, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  75% {
+    transform: translate3d(0, var(--bounce-1, -20px), 0) rotate(var(--bounce-rot, -2deg)) scale(0.99, 1.02);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.2);
+  }
+  87% {
+    transform: translate3d(0, 0, 0) rotate(var(--end-rot, 0deg)) scale(1.01, 0.98);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  94% {
+    transform: translate3d(0, -6px, 0) rotate(var(--end-rot, 0deg)) scale(1);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.75, 0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--end-rot, 0deg)) scale(1);
+  }
+}
+
+.characterHidden {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.characterEnter {
+  animation-name: characterRise;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.toyHidden {
+  opacity: 0;
+  transform: translate3d(0, var(--drop-y, -240px), 0) rotate(var(--start-rot, -12deg));
+}
+
+.toyDrop {
+  animation-name: toyGravityDrop;
+  animation-duration: var(--drop-duration, 1.15s);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .characterHidden,
+  .characterEnter,
+  .toyHidden,
+  .toyDrop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

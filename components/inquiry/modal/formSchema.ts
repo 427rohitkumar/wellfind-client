@@ -75,19 +75,10 @@ export const TIMING_OPTIONS = [
   { label: "Flexible / Mutually Agreed", desc: "Teacher & parent decide together" },
 ];
 
+import { PATNA_LOCALITIES } from "@/data/patna-localities";
+
 export const LOCALITY_OPTIONS = [
-  "Kankarbagh",
-  "Boring Road",
-  "Danapur",
-  "Raja Bazar",
-  "Rajendra Nagar",
-  "Bailey Road",
-  "Patliputra",
-  "Kadamkuan",
-  "Khagaul",
-  "Phulwari Sharif",
-  "Rajapull",
-  "Hartali Mor",
+  ...PATNA_LOCALITIES,
   "Patna (Other Locality)",
 ];
 
