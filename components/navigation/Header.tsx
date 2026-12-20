@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle, ArrowUpRight, ChevronDown, Baby, GraduationCap, Laptop, ClipboardCheck, Info, Phone, MessageSquareHeart, type LucideIcon } from "lucide-react";
+import { Menu, X, MessageCircle, ArrowUpRight, ChevronDown, Baby, GraduationCap, Laptop, ClipboardCheck, Info, Newspaper, Phone, MessageSquareHeart, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useTutorEnquiryModal } from "@/components/inquiry/modal/TutorEnquiryModalContext";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
@@ -80,6 +80,7 @@ const MENU_ART: Record<string, { icon: LucideIcon; tone: string }> = {
   "/classes": { icon: GraduationCap, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
   "/courses": { icon: Laptop, tone: "bg-[#E8EEFB] text-[#1E3A8A]" },
   "/student-growth-checkup": { icon: ClipboardCheck, tone: "bg-[#FFF1D6] text-[#8A5A00]" },
+  "/blogs": { icon: Newspaper, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
   "/about": { icon: Info, tone: "bg-[#E8EEFB] text-[#1E3A8A]" },
   "/contact": { icon: Phone, tone: "bg-[#E3F8F3] text-[#0F6F63]" },
   "/feedback": { icon: MessageSquareHeart, tone: "bg-[#FFE9E9] text-[#C2413B]" },

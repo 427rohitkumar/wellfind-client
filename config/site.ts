@@ -84,6 +84,7 @@ export const siteConfig: SiteConfig = {
         { title: "Academic Classes", href: "/classes", description: "Class 1 se 10 home tuition" },
         { title: "Skill-Based Courses", href: "/courses", description: "Coding, video editing & career skills" },
         { title: "Growth Checkup", href: "/student-growth-checkup", description: "Bachche ka level jaanein" },
+        { title: "Blogs", href: "/blogs", description: "Study tips, exam guides & parenting" },
       ],
     },
     { title: "Teacher", href: "/join-as-teacher" },
