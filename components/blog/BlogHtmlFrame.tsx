@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 function buildSrcDoc(html: string): string {
   if (/<!doctype|<html[\s>]/i.test(html)) {
@@ -38,6 +38,8 @@ export function BlogHtmlFrame({
       ? window.localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`) || ""
       : "");
 
+  const srcDoc = useMemo(() => buildSrcDoc(renderedHtml), [renderedHtml]);
+
   useEffect(() => {
     if (!html || typeof window === "undefined" || !cacheKey) return;
     try {
@@ -54,8 +56,35 @@ export function BlogHtmlFrame({
       doc.documentElement?.scrollHeight || 0,
       doc.body?.scrollHeight || 0,
     );
-    if (h > 200) setHeight(h);
+    if (h > 200) setHeight((prev) => (prev === h ? prev : h));
   }, []);
+
+  const handleLoad = useCallback(() => {
+    syncHeight();
+    const iframe = iframeRef.current;
+    const doc = iframe?.contentWindow?.document;
+    if (!iframe || !doc) return;
+
+    doc.addEventListener("click", (e) => {
+      const anchor = (e.target as HTMLElement | null)?.closest?.("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        const target = doc.getElementById(href.slice(1)) || doc.querySelector(`[name="${href.slice(1)}"]`);
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          const iframeTop = iframe.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: Math.max(0, iframeTop + rect.top - 16), behavior: "smooth" });
+        }
+        return;
+      }
+      if (/^https?:\/\//i.test(href)) {
+        e.preventDefault();
+        window.open(href, "_blank", "noopener,noreferrer");
+      }
+    });
+  }, [syncHeight]);
 
   useEffect(() => {
     const timer = setInterval(syncHeight, 600);
@@ -66,8 +95,8 @@ export function BlogHtmlFrame({
     <iframe
       ref={iframeRef}
       title={title}
-      srcDoc={buildSrcDoc(renderedHtml)}
-      onLoad={syncHeight}
+      srcDoc={srcDoc}
+      onLoad={handleLoad}
       style={{ width: "100%", height: `${height}px`, border: "none", display: "block" }}
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
     />
