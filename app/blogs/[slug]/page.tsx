@@ -5,34 +5,15 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { BlogHtmlFrame } from "@/components/blog/BlogHtmlFrame";
-import { absoluteImage, getStudyList, getStudyNote, withApiImages } from "@/lib/study";
+import { getPublicBlogBySlug } from "@/lib/blog";
+import { absoluteImage, withApiImages } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
 export const instant = false;
 
-const slugOf = (titleOrSlug: string) =>
-  (titleOrSlug || "post")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "post";
-
-async function findBlogBySlug(slug: string) {
-  const normalized = slugOf(slug);
-  const posts = await getStudyList({ track: "course", courseName: "Public Blog" }).catch(() => []);
-  const matched = posts.find(
-    (p) => slugOf(p.slug || "") === normalized || slugOf(p.title) === normalized,
-  );
-  if (matched) {
-    const res = await getStudyNote(String(matched.id)).catch(() => null);
-    if (res?.doc) return res.doc;
-  }
-  const fallback = await getStudyNote(slug).catch(() => null);
-  return fallback?.doc?.courseName === "Public Blog" ? fallback.doc : null;
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const doc = await findBlogBySlug(slug);
+  const doc = await getPublicBlogBySlug(slug);
   if (!doc) {
     return { title: "Blog Post | Wellfind Academic" };
   }
@@ -61,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 async function BlogDetailContent({ params }: { params: Promise<{ slug: string }> }) {
   await connection();
   const { slug } = await params;
-  const doc = await findBlogBySlug(slug);
+  const doc = await getPublicBlogBySlug(slug);
 
   if (!doc) {
     notFound();
@@ -81,7 +62,7 @@ async function BlogDetailContent({ params }: { params: Promise<{ slug: string }>
       </div>
 
       {isHtml ? (
-        <BlogHtmlFrame html={withApiImages(rawBody)} title={doc.title} />
+        <BlogHtmlFrame html={withApiImages(rawBody)} title={doc.title} cacheKey={slug} />
       ) : (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 text-[#1E293B] whitespace-pre-wrap leading-relaxed">
           {rawBody}
@@ -93,7 +74,17 @@ async function BlogDetailContent({ params }: { params: Promise<{ slug: string }>
 
 export default function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white p-12 text-center text-sm text-[#53647D]">Loading…</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#0B1120] p-6 sm:p-10">
+          <div className="max-w-5xl mx-auto space-y-4 animate-pulse">
+            <div className="h-6 w-36 rounded bg-white/10" />
+            <div className="h-10 w-3/4 rounded bg-white/10" />
+            <div className="h-64 w-full rounded-2xl bg-white/5" />
+          </div>
+        </div>
+      }
+    >
       <BlogDetailContent params={params} />
     </Suspense>
   );

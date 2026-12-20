@@ -19,9 +19,33 @@ function buildSrcDoc(html: string): string {
 </html>`;
 }
 
-export function BlogHtmlFrame({ html, title }: { html: string; title: string }) {
+const CACHE_PREFIX = "wf_blog_html_v1:";
+
+export function BlogHtmlFrame({
+  html,
+  title,
+  cacheKey,
+}: {
+  html: string;
+  title: string;
+  cacheKey?: string;
+}) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(900);
+  const renderedHtml =
+    html ||
+    (typeof window !== "undefined" && cacheKey
+      ? window.localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`) || ""
+      : "");
+
+  useEffect(() => {
+    if (!html || typeof window === "undefined" || !cacheKey) return;
+    try {
+      window.localStorage.setItem(`${CACHE_PREFIX}${cacheKey}`, html);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [html, cacheKey]);
 
   const syncHeight = useCallback(() => {
     const doc = iframeRef.current?.contentWindow?.document;
@@ -42,7 +66,7 @@ export function BlogHtmlFrame({ html, title }: { html: string; title: string }) 
     <iframe
       ref={iframeRef}
       title={title}
-      srcDoc={buildSrcDoc(html)}
+      srcDoc={buildSrcDoc(renderedHtml)}
       onLoad={syncHeight}
       style={{ width: "100%", height: `${height}px`, border: "none", display: "block" }}
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"

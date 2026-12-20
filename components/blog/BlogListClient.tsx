@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calendar, Clock, Search } from "lucide-react";
 import type { StudyItem } from "@/lib/study";
@@ -9,6 +9,9 @@ export interface BlogCardItem extends StudyItem {
   thumbnailUrl?: string;
   cleanSlug?: string;
 }
+
+const PAGE_SIZE = 9;
+const LIST_CACHE_KEY = "wf_blogs_list_v1";
 
 const slugOf = (item: BlogCardItem) =>
   (item.cleanSlug || item.title || "post")
@@ -24,23 +27,47 @@ const fmtDate = (iso: string) =>
 export function BlogListClient({ items }: { items: BlogCardItem[] }) {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [fallbackItems] = useState<BlogCardItem[]>(() => {
+    if (items.length > 0 || typeof window === "undefined") return [];
+    try {
+      const raw = window.localStorage.getItem(LIST_CACHE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as BlogCardItem[]) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const cachedItems = items.length > 0 ? items : fallbackItems;
+
+  useEffect(() => {
+    if (items.length === 0) return;
+    try {
+      window.localStorage.setItem(LIST_CACHE_KEY, JSON.stringify(items));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [items]);
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
-    items.forEach((i) => {
+    cachedItems.forEach((i) => {
       if (i.courseCategory) set.add(i.courseCategory);
     });
     return Array.from(set);
-  }, [items]);
+  }, [cachedItems]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
+    return cachedItems.filter((item) => {
       const catOk = category === "All" || item.courseCategory === category;
       const textOk = !q || `${item.title} ${item.summary} ${item.courseCategory}`.toLowerCase().includes(q);
       return catOk && textOk;
     });
-  }, [items, category, query]);
+  }, [cachedItems, category, query]);
+
+  const visible = filtered.slice(0, visibleCount);
+  const hasMore = visibleCount < filtered.length;
 
   return (
     <div className="space-y-8">
@@ -86,8 +113,9 @@ export function BlogListClient({ items }: { items: BlogCardItem[] }) {
           </p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => {
+        <>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((item) => {
             const href = `/blogs/${slugOf(item)}`;
             return (
               <Link
@@ -144,7 +172,20 @@ export function BlogListClient({ items }: { items: BlogCardItem[] }) {
               </Link>
             );
           })}
-        </div>
+          </div>
+
+          {hasMore ? (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                className="rounded-xl border border-[#D5DEEC] bg-white px-6 py-2.5 text-sm font-bold text-[#101D36] hover:border-[#35D0BA] transition-colors"
+              >
+                Load More Articles ({filtered.length - visible.length} remaining)
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BlogListClient, type BlogCardItem } from "@/components/blog/BlogListClient";
-import { absoluteImage, getStudyList, getStudyNote } from "@/lib/study";
+import { getPublicBlogById, getPublicBlogs } from "@/lib/blog";
+import { absoluteImage } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
 export const instant = false;
@@ -33,11 +34,11 @@ async function BlogFeed() {
   let loadError = false;
 
   try {
-    const raw = await getStudyList({ track: "course", courseName: "Public Blog" });
+    const raw = await getPublicBlogs();
     posts = await Promise.all(
       raw.map(async (item) => {
-        const res = await getStudyNote(String(item.id)).catch(() => null);
-        const shareImage = res?.doc?.shareImage || "";
+        const doc = await getPublicBlogById(item.id).catch(() => null);
+        const shareImage = doc?.shareImage || "";
         return {
           ...item,
           thumbnailUrl: shareImage ? absoluteImage(shareImage) : "",
