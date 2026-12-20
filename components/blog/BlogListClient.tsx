@@ -5,8 +5,13 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Calendar, Clock, Search } from "lucide-react";
 import type { StudyItem } from "@/lib/study";
 
-const slugOf = (item: StudyItem) =>
-  (item.slug || item.title || "post")
+export interface BlogCardItem extends StudyItem {
+  thumbnailUrl?: string;
+  cleanSlug?: string;
+}
+
+const slugOf = (item: BlogCardItem) =>
+  (item.cleanSlug || item.title || "post")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "") || "post";
@@ -16,7 +21,7 @@ const fmtDate = (iso: string) =>
     ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })
     : "";
 
-export function BlogListClient({ items }: { items: StudyItem[] }) {
+export function BlogListClient({ items }: { items: BlogCardItem[] }) {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
 
@@ -88,33 +93,46 @@ export function BlogListClient({ items }: { items: StudyItem[] }) {
               <Link
                 key={item.id}
                 href={href}
-                className="group flex flex-col justify-between rounded-2xl border border-[#D5DEEC] bg-white p-6 hover:border-[#35D0BA] hover:shadow-md transition-all"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D5DEEC] bg-white hover:border-[#35D0BA] hover:shadow-md transition-all"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-block rounded-full bg-[#F0FDFA] border border-[#99F6E4] px-3 py-0.5 text-[11px] font-bold text-[#0F766E]">
-                      {item.courseCategory || "Blog"}
-                    </span>
-                    {item.readingMinutes ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
-                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                        {item.readingMinutes} min read
+                  {item.thumbnailUrl ? (
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[#0F172A] border-b border-[#E2E8F0]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.thumbnailUrl}
+                        alt={item.title}
+                        className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                    </div>
+                  ) : null}
+
+                  <div className="p-6 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="inline-block rounded-full bg-[#F0FDFA] border border-[#99F6E4] px-3 py-0.5 text-[11px] font-bold text-[#0F766E]">
+                        {item.courseCategory || "Blog"}
                       </span>
+                      {item.readingMinutes ? (
+                        <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
+                          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                          {item.readingMinutes} min read
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <h2 className="text-lg font-bold text-[#101D36] group-hover:text-[#0D9488] transition-colors line-clamp-2">
+                      {item.title}
+                    </h2>
+
+                    {item.summary ? (
+                      <p className="mt-2.5 text-sm text-[#53647D] leading-relaxed line-clamp-3">
+                        {item.summary}
+                      </p>
                     ) : null}
                   </div>
-
-                  <h2 className="text-lg font-bold text-[#101D36] group-hover:text-[#0D9488] transition-colors line-clamp-2">
-                    {item.title}
-                  </h2>
-
-                  {item.summary ? (
-                    <p className="mt-2.5 text-sm text-[#53647D] leading-relaxed line-clamp-3">
-                      {item.summary}
-                    </p>
-                  ) : null}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between text-xs font-semibold text-[#53647D]">
+                <div className="mx-6 mt-5 mb-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between text-xs font-semibold text-[#53647D]">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />
                     {fmtDate(item.publishedAt || item.updatedAt)}

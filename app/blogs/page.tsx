@@ -2,8 +2,8 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { BlogListClient } from "@/components/blog/BlogListClient";
-import { getStudyList, type StudyItem } from "@/lib/study";
+import { BlogListClient, type BlogCardItem } from "@/components/blog/BlogListClient";
+import { absoluteImage, getStudyList, getStudyNote } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
 export const instant = false;
@@ -29,11 +29,22 @@ export const metadata: Metadata = {
 
 async function BlogFeed() {
   await connection();
-  let posts: StudyItem[] = [];
+  let posts: BlogCardItem[] = [];
   let loadError = false;
 
   try {
-    posts = await getStudyList({ track: "course", courseName: "Public Blog" });
+    const raw = await getStudyList({ track: "course", courseName: "Public Blog" });
+    posts = await Promise.all(
+      raw.map(async (item) => {
+        const res = await getStudyNote(String(item.id)).catch(() => null);
+        const shareImage = res?.doc?.shareImage || "";
+        return {
+          ...item,
+          thumbnailUrl: shareImage ? absoluteImage(shareImage) : "",
+          cleanSlug: item.title,
+        };
+      }),
+    );
   } catch {
     loadError = true;
   }
