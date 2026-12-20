@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, Calendar, CheckCircle2, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { absoluteImage, getStudyNote, withApiImages } from "@/lib/study";
+import { absoluteImage, getStudyList, getStudyNote, withApiImages } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
 export const instant = false;
@@ -15,11 +15,30 @@ const fmtDate = (iso: string) =>
     ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
     : "";
 
+const slugOf = (titleOrSlug: string) =>
+  (titleOrSlug || "post")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "post";
+
+async function findBlogBySlug(slug: string) {
+  const normalized = slugOf(slug);
+  const posts = await getStudyList({ track: "course", courseName: "Public Blog" }).catch(() => []);
+  const matched = posts.find(
+    (p) => slugOf(p.slug || "") === normalized || slugOf(p.title) === normalized,
+  );
+  if (matched) {
+    const res = await getStudyNote(String(matched.id)).catch(() => null);
+    if (res?.doc) return res.doc;
+  }
+  const fallback = await getStudyNote(slug).catch(() => null);
+  return fallback?.doc?.courseName === "Public Blog" ? fallback.doc : null;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const res = await getStudyNote(slug).catch(() => null);
-  const doc = res?.doc;
-  if (!doc || doc.courseName !== "Public Blog") {
+  const doc = await findBlogBySlug(slug);
+  if (!doc) {
     return { title: "Blog Post | Wellfind Academic" };
   }
   const title = doc.metaTitle || `${doc.title} | Wellfind Blogs`;
@@ -47,10 +66,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 async function BlogDetailContent({ params }: { params: Promise<{ slug: string }> }) {
   await connection();
   const { slug } = await params;
-  const res = await getStudyNote(slug).catch(() => null);
-  const doc = res?.doc;
+  const doc = await findBlogBySlug(slug);
 
-  if (!doc || doc.courseName !== "Public Blog") {
+  if (!doc) {
     notFound();
   }
 

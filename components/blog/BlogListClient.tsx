@@ -83,7 +83,7 @@ export function BlogListClient({ items }: { items: StudyItem[] }) {
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => {
-            const href = `/blogs/${slugOf(item)}-${item.id}`;
+            const href = `/blogs/${slugOf(item)}`;
             return (
               <Link
                 key={item.id}
