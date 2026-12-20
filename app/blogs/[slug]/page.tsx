@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
+import { BlogHtmlFrame } from "@/components/blog/BlogHtmlFrame";
 import { absoluteImage, getStudyList, getStudyNote, withApiImages } from "@/lib/study";
 import { siteConfig } from "@/config/site";
 
@@ -80,7 +81,7 @@ async function BlogDetailContent({ params }: { params: Promise<{ slug: string }>
       </div>
 
       {isHtml ? (
-        <div dangerouslySetInnerHTML={{ __html: withApiImages(rawBody) }} />
+        <BlogHtmlFrame html={withApiImages(rawBody)} title={doc.title} />
       ) : (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 text-[#1E293B] whitespace-pre-wrap leading-relaxed">
           {rawBody}
